@@ -15,11 +15,13 @@ import numpy as np
 import pandas as pd
 
 from ml import config
+from ml.adaptive.layer import attach_attributions, build_adaptive
 from ml.anomaly.changepoint import detect_change_points
 from ml.anomaly.detectors import InsufficientTrainingData, UnsupervisedDetector
 from ml.anomaly.ensemble import combine
 from ml.anomaly.explain import LABELS, contributing_features
 from ml.anomaly.statistical import statistical_scores
+from ml.correlation.agreement import assess_agreement
 from ml.correlation.correlate import correlate
 from ml.data import store
 from ml.data.market_data import capability_profile, load_series
@@ -34,6 +36,7 @@ from ml.pipelines import artifacts
 from ml.providers import registry
 from ml.risk.scoring import compute_risk
 from ml.temporal.analysis import lead_lag
+from ml.temporal.escalation import EscalationMonitor, describe
 
 logger = logging.getLogger(__name__)
 DISCLAIMER = "Aventra provides analytical signals and evidence, not financial advice or guaranteed predictions."
@@ -77,6 +80,8 @@ def benchmark_for(instrument: dict) -> str | None:
         return "IDX:NSE-NIFTY"           # Nifty 50 (Upstox index listing)
     if exchange == "BINANCE" and not instrument["instrument_id"].startswith("CRYPTO:BTC-"):
         return "CRYPTO:BTC-USDT"
+    if exchange == "COINBASE" and instrument["instrument_id"] != "CRYPTO:CB-BTC-USD":
+        return "CRYPTO:CB-BTC-USD"
     if exchange == "COINGECKO" and instrument["instrument_id"] != "CRYPTO:CG-bitcoin":
         return "CRYPTO:CG-bitcoin"
     return None
@@ -119,8 +124,29 @@ def _scoring_window(n: int) -> int:
     return max(n - config.SCORING_WINDOW, min(config.MIN_TRAIN_BARS + config.ROLLING_WINDOW, n))
 
 
+def escalation_view(fp: pd.DataFrame, start: int, dates: pd.Series) -> tuple[dict, list[dict | None]]:
+    """Build-up of unusual behaviour over several observations. Centres, scales and the alert limit come only from rows before the scoring window."""
+    method = {"statistic": config.ESCALATION_METHOD, "reference": config.ESCALATION_REFERENCE, "clip": config.ESCALATION_CLIP, "cap": config.ESCALATION_CAP, "alert_rate": config.ESCALATION_ALERT_RATE,
+              "in_risk_score": False, "semantics": "accumulated deviation relative to the alert limit (alert at 1.00); not a probability and not a forecast"}
+    try:
+        rows = EscalationMonitor().fit(fp.iloc[:start]).run(fp)
+    except ValueError as error:
+        return {"status": "insufficient_history", "reason": str(error), "current": None, "alerts": [], "series": [], "method": method}, [None] * len(fp)
+    views = [describe(rows.iloc[i], dates) if i >= start else None for i in range(len(rows))]
+    alerts: list[dict] = []
+    for i in range(start, len(rows)):
+        if views[i]["stage"] == "alert":
+            date = dates.iloc[i].strftime("%Y-%m-%d")
+            if i > start and views[i - 1]["stage"] == "alert":
+                alerts[-1]["until"] = date
+            else:
+                alerts.append({"date": date, "until": date, **views[i]})
+    series = [{"date": dates.iloc[i].strftime("%Y-%m-%d"), "level": views[i]["level"]} for i in range(start, len(rows))]
+    return {"status": "ok", "current": views[-1], "alerts": alerts[::-1], "series": series, "method": method}, views
+
+
 # --- per-bar assessment -------------------------------------------------------------------------------
-def assess_bar(i: int, instrument: dict, feats, fp, stat, ens, dims, news_items, news_status, market_source, change_points) -> dict:
+def assess_bar(i: int, instrument: dict, feats, fp, stat, ens, dims, news_items, news_status, market_source, change_points, escalation=None) -> dict:
     iid, calendar = instrument["instrument_id"], instrument.get("calendar_code")
     key = ids.safe_key(iid)
     row_fp = fp.iloc[i].to_dict()
@@ -130,6 +156,7 @@ def assess_bar(i: int, instrument: dict, feats, fp, stat, ens, dims, news_items,
     anomaly = {
         "anomaly_id": f"AN-{key}-{stamp}", "trading_date": date_str,
         "timestamp": iso(session_bounds(trading_date, calendar)[0]), "anomaly_score": _num(ens["anomaly_score"].iloc[i], 4) or 0.0,
+        "score_status": "not_scored" if _num(ens["anomaly_score"].iloc[i]) is None else "scored",
         "severity": ens["severity"].iloc[i] or "LOW", "is_anomaly": bool(ens["is_anomaly"].iloc[i]),
         "scores": {"statistical": _num(stat["statistical_score"].iloc[i], 4), "fingerprint": _num(fp["fingerprint_score"].iloc[i], 4), "isolation_forest": _num(ens["_if"].iloc[i], 4)},
         "model_agreement": _num(ens["model_agreement"].iloc[i], 4) or 0.0, "contributing_features": contributing,
@@ -140,9 +167,15 @@ def assess_bar(i: int, instrument: dict, feats, fp, stat, ens, dims, news_items,
         correlation = {"status": "news_unavailable", "window": {"session_open": iso(open_utc), "session_close": iso(close_utc), "start": None, "end": None}, "best_score": 0.0, "matches": []}
     else:
         correlation = correlate(trading_date, anomaly["anomaly_score"], contributing, news_items, iid, instrument["name"], calendar)
+    moved = "return_1" if "return_1" in feats and "z_return_1" in row_fp else None
+    correlation["agreement"] = assess_agreement(correlation, instrument["asset_class"], _num(feats[moved].iloc[i]) if moved else None, _num(row_fp[f"z_{moved}"]) if moved else None)
     risk = compute_risk(anomaly["anomaly_score"], anomaly["scores"]["fingerprint"], anomaly["model_agreement"], correlation, "ok" if news_status != "unavailable" else "unavailable")
     assessment = {"event_id": f"EV-{key}-{stamp}", "trading_date": date_str, "anomaly": anomaly, "correlation": correlation,
                   "risk": risk, "fingerprint_score": anomaly["scores"]["fingerprint"], "window": {"start": correlation["window"]["start"], "end": correlation["window"]["end"]}}
+    build_up = escalation[i] if escalation else None
+    if build_up and build_up["started"]:
+        build_up = {**build_up, "started_at": iso(session_bounds(pd.Timestamp(build_up["started"]), calendar)[0])}
+    assessment["escalation"] = build_up
     assessment["evidence"] = build_evidence(assessment, market_source, change_points)
     assessment["explanation"] = build_explanation(assessment, instrument["name"])
     anomaly["explanation"] = assessment["explanation"]["signals"]
@@ -195,11 +228,19 @@ def run_intelligence(instrument_id: str, persist: bool = True, force_refresh: bo
     t = tick("news_and_sentiment", t)
 
     dims = fp_meta["dimensions"]
+    escalation, build_ups = escalation_view(fp, start, feats["trading_date"])
     flagged = [i for i in range(start, n) if bool(ens["is_anomaly"].iloc[i])]
-    args = (instrument, feats, fp, stat, ens, dims, news["items"], news["status"], market_source, change.get("change_points", []))
+    args = (instrument, feats, fp, stat, ens, dims, news["items"], news["status"], market_source, change.get("change_points", []), build_ups)
     events = [assess_bar(i, *args) for i in reversed(flagged)]
     current = assess_bar(n - 1, *args)
     t = tick("correlation_risk_evidence", t)
+
+    # Additional signals only: nothing above depends on this block, and a failure inside it is reported in its own status.
+    assessed = [*zip(reversed(flagged), events), (n - 1, current)]
+    attach_attributions(assessed, feats, fp, dims, fp_meta["weights"], stat, ens, detector, start)
+    adaptive = build_adaptive(instrument, feats, fp, dims, stat, ens, detector, feature_set, start, escalation, build_ups, news, lambda i: assess_bar(i, *args),
+                              dict(assessed), market_source["provider"])
+    t = tick("adaptive_layer", t)
 
     trading_dates = list(feats["trading_date"])
     daily_sentiment: dict = {}
@@ -254,10 +295,12 @@ def run_intelligence(instrument_id: str, persist: bool = True, force_refresh: bo
             "ensemble_weights": config.ENSEMBLE_WEIGHTS, "weights_status": "heuristic, configurable (ml/config.py)",
             "severity_bands": [{"min": floor, "label": label} for floor, label in config.SEVERITY_BANDS], "change_points": change,
         },
+        "escalation": escalation,
         "news": {"status": news["status"], "message": news.get("message"), "items": [_news_view(item, iid) for item in news["items"][:40]],
                  "sentiment_summary": _sentiment_summary(news["items"])},
         "current_assessment": current,
         "events": events,
+        "adaptive": adaptive,
         "lead_lag": lead_lag_result,
         "models": {"isolation_forest": detector_meta, "finbert": {"model": "ProsusAI/finBERT", "status": news.get("sentiment_status")},
                    "semantic": next((e["correlation"].get("semantic_model") for e in [current, *events] if e["correlation"].get("semantic_model")), None)},
@@ -268,6 +311,8 @@ def run_intelligence(instrument_id: str, persist: bool = True, force_refresh: bo
         "timings_ms": {**timings, "total": round((time.perf_counter() - started) * 1000, 1)},
         "disclaimer": DISCLAIMER,
     }
+    for alert in adaptive.get("alerts", []):
+        alert["first_seen_at"] = result["generated_at"]
     if persist:
         store.save_run(result)
     return result

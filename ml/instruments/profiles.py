@@ -25,7 +25,7 @@ PROFILES: dict[str, dict] = {
 # (verified in Phase 0: differences only on Muhurat/special sessions), so it is used as a documented proxy.
 CALENDAR_BY_EXCHANGE = {
     "XNSE": "XBOM", "XBOM": "XBOM", "XNAS": "XNYS", "XNYS": "XNYS", "XASE": "XNYS", "ARCX": "XNYS", "BATS": "XNYS",
-    "BINANCE": "24/7", "COINGECKO": "24/7", "FX": "24/5", "AMFI": "XBOM", "FRED": "XNYS", "NSE_INDEX": "XBOM", "BSE_INDEX": "XBOM",
+    "BINANCE": "24/7", "COINBASE": "24/7", "COINGECKO": "24/7", "FX": "24/5", "AMFI": "XBOM", "FRED": "XNYS", "NSE_INDEX": "XBOM", "BSE_INDEX": "XBOM",
 }
 TIMEZONE_BY_CALENDAR = {"XBOM": "Asia/Kolkata", "XNYS": "America/New_York", "24/7": "UTC", "24/5": "UTC"}
 

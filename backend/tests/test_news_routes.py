@@ -1,12 +1,22 @@
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from backend.app import create_app
 from backend.services.news_analysis_service import FinBertUnavailable
+from ml import config
+from ml.data import db
 
 
 class NewsRouteTests(unittest.TestCase):
     def setUp(self):
+        tmp = tempfile.TemporaryDirectory()                     # never the developer's own database
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(db.dispose_engines)
+        path = patch.object(config, "DB_PATH", Path(tmp.name) / "news.sqlite3")
+        path.start()
+        self.addCleanup(path.stop)
         self.client = create_app({"TESTING": True}).test_client()
 
     def test_missing_text_is_rejected(self):

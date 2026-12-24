@@ -92,10 +92,12 @@ def fail(job_id: int, error: str, retryable: bool = True, detail: dict | None = 
 
 
 def recover_stale() -> int:
-    cutoff = _now() - STALE_AFTER
+    """Re-queue jobs whose worker died; a job that has used all its attempts fails instead of being retried forever. Returns how many were re-queued."""
+    stale = and_(db.jobs.c.status == "running", db.jobs.c.locked_at < _now() - STALE_AFTER)
     with store.begin() as conn:
-        return conn.execute(update(db.jobs).where(and_(db.jobs.c.status == "running", db.jobs.c.locked_at < cutoff))
-                            .values(status="queued", locked_by=None, locked_at=None, updated_at=_now())).rowcount
+        conn.execute(update(db.jobs).where(and_(stale, db.jobs.c.attempts >= db.jobs.c.max_attempts))
+                     .values(status="failed", error="The worker stopped while running this job and no attempts are left.", locked_by=None, locked_at=None, updated_at=_now()))
+        return conn.execute(update(db.jobs).where(stale).values(status="queued", locked_by=None, locked_at=None, updated_at=_now())).rowcount
 
 
 def get(job_id: int) -> dict | None:

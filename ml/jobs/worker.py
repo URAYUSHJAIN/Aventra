@@ -3,9 +3,9 @@
     py -3.12 -m ml.jobs.worker            # long-running worker (Docker `worker` service)
     py -3.12 -m ml.jobs.worker --once     # process everything that is ready, then exit
 
-Handlers: analyze, refresh_prices, refresh_news, sync_listings, enrich_crypto, refine_classes.
+Handlers: analyze, refresh_prices, refresh_news, refresh_gdelt, sync_listings, enrich_crypto, refine_classes.
 Scheduler (worker only): listing sync every 24 h; tracked instruments (default watchlist + instruments analysed in the
-last 7 days) re-analysed once per day. Provider limits are enforced by ml/providers/http.py for every call, and a
+last 7 days) re-analysed once per day; with AVENTRA_GDELT=1 also one GDELT download per quarter hour for all of them. Provider limits are enforced by ml/providers/http.py for every call, and a
 job that hits PROVIDER_UNAVAILABLE / RATE_LIMITED is retried with backoff rather than hammering the provider.
 FinBERT and the semantic model load once per worker process (module-level singletons).
 """
@@ -56,6 +56,16 @@ def _refresh_news(job: dict) -> dict:
     return {"status": report["status"], "items": len(report["items"])}
 
 
+def _refresh_gdelt(job: dict) -> dict:
+    """Once for all tracked instruments, never per instrument."""
+    from ml.news import gdelt
+    from ml.providers.base import ProviderUnavailable
+    report = gdelt.refresh_tracked()
+    if report["error"] and not report["slots"]:
+        raise ProviderUnavailable(report["error"], gdelt.PROVIDER)
+    return report
+
+
 def _sync_listings(job: dict) -> dict:
     from ml.instruments.sync import sync_all
     return {"results": sync_all((job.get("payload") or {}).get("providers"))}
@@ -71,7 +81,7 @@ def _refine_classes(job: dict) -> dict:
     return refine_with_openfigi(int((job.get("payload") or {}).get("limit", 250)))
 
 
-HANDLERS = {"analyze": _analyze, "refresh_prices": _refresh_prices, "refresh_news": _refresh_news, "sync_listings": _sync_listings,
+HANDLERS = {"analyze": _analyze, "refresh_prices": _refresh_prices, "refresh_news": _refresh_news, "refresh_gdelt": _refresh_gdelt, "sync_listings": _sync_listings,
             "enrich_crypto": _enrich_crypto, "refine_classes": _refine_classes}
 NON_RETRYABLE = {"INSTRUMENT_NOT_FOUND", "NO_PROVIDER_FOR_ASSET", "INSUFFICIENT_HISTORY", "INVALID_INSTRUMENT_ID", "INSUFFICIENT_SOURCE_DATA"}
 TYPED_CODE = re.compile(r"[A-Z][A-Z_]{2,63}")
@@ -129,6 +139,12 @@ def schedule() -> dict:
         if done_today is None:
             queue.enqueue("analyze", iid, {"scheduled": True}, dedupe_key=f"analyze:{iid}:{day}", priority=150)
             enqueued["analyze"] += 1
+    if config.gdelt_mode() == "scheduled":
+        from ml.news import gdelt
+        key = f"refresh_gdelt:{gdelt.closed_slots(1)[0]}"
+        if queue.latest_for(key) is None:
+            queue.enqueue("refresh_gdelt", dedupe_key=key, priority=120)
+            enqueued["refresh_gdelt"] = 1
     return enqueued
 
 

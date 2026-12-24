@@ -4,7 +4,8 @@ Namespaces
   XNSE, XBOM, XNAS, XNYS, XASE, ARCX, BATS, …  exchange MIC → equities, ETFs, REITs      XNSE:RELIANCE, XBOM:500325
   IDX       indices                                                                 IDX:NSE-NIFTY50
   FX        forex pair BASEQUOTE                                                    FX:USDINR
-  CRYPTO    exchange pair BASE-QUOTE (Binance) or CG-<coingecko id> (USD series)    CRYPTO:BTC-USDT, CRYPTO:CG-bitcoin
+  CRYPTO    exchange pair BASE-QUOTE (Binance), CB-BASE-USD (Coinbase)              CRYPTO:BTC-USDT, CRYPTO:CB-BTC-USD
+            or CG-<coingecko id> (USD series)                                       CRYPTO:CG-bitcoin
   MF-IN     Indian mutual fund, AMFI scheme code                                    MF-IN:119551
   RATE      interest-rate / yield series (FRED id)                                  RATE:DGS10
   CMDTY     commodity spot series (FRED id)                                         CMDTY:DCOILWTICO
@@ -71,6 +72,12 @@ def parse(raw: str, allow_legacy: bool = True) -> InstrumentId:
 
 def make(namespace: str, code: str) -> str:
     return str(parse(f"{namespace}:{code}", allow_legacy=False))
+
+
+def crypto_base(instrument_id: str) -> str:
+    """Base asset of an exchange pair: CRYPTO:BTC-USDT → BTC, CRYPTO:CB-BTC-USD → BTC."""
+    parts = instrument_id.split(":", 1)[1].split("-")
+    return (parts[1] if parts[0] == "CB" and len(parts) == 3 else parts[0]).upper()
 
 
 def safe_key(instrument_id: str) -> str:

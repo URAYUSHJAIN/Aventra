@@ -6,7 +6,7 @@ Path segments that start with AN-/EV- are anomaly/event IDs; anything else is a 
 from flask import Blueprint, request
 
 from backend.services import intelligence_service as svc
-from backend.utils.responses import ApiError, int_arg, ok, require_instrument_id
+from backend.utils.responses import ApiError, choice_arg, int_arg, ok, require_instrument_id
 from ml.data import store
 
 intelligence_api = Blueprint("intelligence", __name__)
@@ -40,7 +40,15 @@ def job_status(job_id: int):
 
 @intelligence_api.get("/intelligence/<instrument_id>")
 def intelligence(instrument_id: str):
-    return ok(_result(instrument_id))
+    view = choice_arg(request.args.get("view"), {"summary"}, "view")
+    if view is None:
+        return ok(_result(instrument_id))
+    try:
+        return ok(svc.summary_view(_result(instrument_id)))
+    except svc.AnalysisPending as pending:      # the older result sent with a 202 is shortened too
+        if pending.previous:
+            pending.previous = svc.summary_view(pending.previous)
+        raise
 
 
 @intelligence_api.get("/fingerprint/<instrument_id>")

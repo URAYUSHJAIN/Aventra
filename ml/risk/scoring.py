@@ -39,6 +39,7 @@ DESCRIPTIONS = {
 
 
 UNGATED = {"anomaly", "fingerprint"}
+NEWS_TERMS = {"sentiment", "correlation", "temporal"}
 
 
 def _safe(value) -> float | None:
@@ -80,8 +81,11 @@ def compute_risk(anomaly_score, fingerprint_score, model_agreement, correlation:
     else:
         basis = "market_only_news_unavailable"
     score = round(total, 1)
+    # Without an aligned article the three news terms are zero, so part of the 0-100 scale cannot be reached.
+    reachable = 100.0 if news_context else round(sum(w for name, w in config.RISK_WEIGHTS.items() if name not in NEWS_TERMS) * 100, 1)
     return {
         "score": score, "level": config.risk_level_for(score), "basis": basis, "components": components,
+        "max_reachable": reachable, "max_reachable_level": config.risk_level_for(reachable), "max_reachable_reason": None if news_context else "no_news_context",
         "method": "weighted sum with context terms gated by the anomaly score (ML Pipeline §27 + documented gate); weights are uncalibrated defaults",
         "disclaimer": "Analytical signal only; not a price prediction or financial advice.",
     }

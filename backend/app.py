@@ -4,14 +4,19 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
+from backend.routes.alert_routes import alert_api
+from backend.routes.company_routes import company_api
 from backend.routes.instrument_routes import instrument_api
 from backend.routes.intelligence_routes import intelligence_api
 from backend.routes.market_routes import market_api
 from backend.routes.news_routes import news_api
+from backend.routes.orderbook_routes import orderbook_api
+from backend.routes.replay_routes import replay_api
+from backend.routes.today_routes import today_api
 from backend.services.intelligence_service import AnalysisFailed, AnalysisPending
 from backend.utils.responses import ApiError
 from ml import config as ml_config
-from ml.data import migrate, store
+from ml.data import db, migrate, store
 from ml.data.validation import MarketDataError
 from ml.instruments import ids
 from ml.news.finbert import DEFAULT_MODEL_PATH
@@ -34,7 +39,7 @@ def create_app(test_config=None):
     app = Flask(__name__)
     configured_origins = os.getenv("CORS_ORIGINS", "*")
     origins = "*" if configured_origins == "*" else [origin.strip() for origin in configured_origins.split(",") if origin.strip()]
-    app.config.from_mapping(MAX_NEWS_TEXT_LENGTH=12000, CORS_ORIGINS=origins)
+    app.config.from_mapping(MAX_NEWS_TEXT_LENGTH=12000, MAX_CONTENT_LENGTH=128 * 1024, CORS_ORIGINS=origins)
     if test_config:
         app.config.update(test_config)
 
@@ -44,6 +49,11 @@ def create_app(test_config=None):
     app.register_blueprint(market_api, url_prefix="/api")
     app.register_blueprint(instrument_api, url_prefix="/api")
     app.register_blueprint(intelligence_api, url_prefix="/api")
+    app.register_blueprint(orderbook_api, url_prefix="/api")
+    app.register_blueprint(alert_api, url_prefix="/api")
+    app.register_blueprint(company_api, url_prefix="/api")
+    app.register_blueprint(today_api, url_prefix="/api")
+    app.register_blueprint(replay_api, url_prefix="/api")
     _register_error_handlers(app)
 
     @app.get("/api/health")
@@ -56,7 +66,7 @@ def create_app(test_config=None):
             instruments, database = None, "unavailable"
         return jsonify(success=True, data={
             "status": "ok" if database == "ok" else "degraded",
-            "database": database, "database_backend": "postgresql" if os.getenv("AVENTRA_DATABASE_URL", "").startswith("postgresql") else "sqlite",
+            "database": database, "database_backend": "postgresql" if db.database_url().startswith("postgresql") else "sqlite",
             "instrument_master_size": instruments,
             "finbert_model_files": "present" if os.path.isfile(os.path.join(model_path, "pytorch_model.bin")) else "missing",
             "synthetic_test_data": ml_config.synthetic_test_data_enabled(),
@@ -124,4 +134,4 @@ def _register_error_handlers(app: Flask) -> None:
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     # Local development server only; containers use gunicorn with debug disabled (see docker/backend.Dockerfile).
-    create_app().run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=os.getenv("FLASK_DEBUG", "1") == "1")
+    create_app().run(host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "5000")), debug=os.getenv("FLASK_DEBUG", "0") == "1")

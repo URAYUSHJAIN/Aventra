@@ -8,6 +8,9 @@ sentiment is not used: Aventra runs FinBERT on every headline.
 Google News RSS was removed (Phase 7): news.google.com/robots.txt disallows /rss/search for all user agents, and
 it was never part of the Phase 0 verified provider set (AGENTS.md C23). Assets without a permitted news source get
 an explicit "news unavailable" state — never substituted content.
+
+GDELT (keyless, all instruments with a usable name, Indian equities included) is deliberately NOT returned by `news_provider_for`:
+its times are the times at which GDELT saw an article. It is reached only through ml.news.ingest.gdelt_context.
 """
 from __future__ import annotations
 
@@ -17,6 +20,8 @@ import os
 import pandas as pd
 
 from ml import config
+from ml.instruments import ids
+from ml.news import gdelt
 from ml.news.preprocessing import clean_text, news_id_for
 from ml.providers import http
 from ml.providers.base import ProviderError
@@ -47,7 +52,7 @@ def av_tickers(instrument: dict) -> list[str] | None:
     if cls in {"equity", "etf", "reit"} and exchange in US_VENUES:
         return [symbol]
     if cls == "crypto":
-        base = iid.split(":", 1)[1].split("-")[0] if exchange == "BINANCE" else symbol
+        base = ids.crypto_base(iid) if exchange in {"BINANCE", "COINBASE"} else symbol
         return [f"CRYPTO:{base.upper()}"] if base else None
     if cls == "forex" and len(symbol) == 6:
         return [f"FOREX:{symbol[:3]}", f"FOREX:{symbol[3:]}"]
@@ -91,6 +96,16 @@ class AlphaVantageNewsProvider(NewsProvider):
         return items
 
 
+class GdeltGalProvider(NewsProvider):
+    """GDELT Article List. One download serves every instrument (ml/news/gdelt.py); `search` adds what is missing for this one, within hard limits."""
+
+    name = gdelt.PROVIDER
+
+    def search(self, instrument: dict) -> list[dict]:
+        self.last_run = gdelt.refresh([instrument], hours=config.GDELT_ON_DEMAND_HOURS, limits=config.GDELT_ON_DEMAND_LIMITS)
+        return gdelt.stored_items(instrument["instrument_id"])[0]
+
+
 class DemoNewsProvider(NewsProvider):
     """SYNTHETIC headlines from data/demo/news.json — automated tests only (TEST:DEMO), never user-facing."""
 
@@ -114,4 +129,4 @@ def news_provider_for(instrument: dict) -> tuple[NewsProvider | None, str | None
     return AlphaVantageNewsProvider(), None
 
 
-__all__ = ["NewsProvider", "NewsProviderError", "AlphaVantageNewsProvider", "DemoNewsProvider", "news_provider_for", "av_tickers", "ProviderError"]
+__all__ = ["NewsProvider", "NewsProviderError", "AlphaVantageNewsProvider", "GdeltGalProvider", "DemoNewsProvider", "news_provider_for", "av_tickers", "ProviderError"]

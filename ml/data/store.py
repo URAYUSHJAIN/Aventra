@@ -116,10 +116,23 @@ def instruments_by_ids(ids: list[str]) -> dict[str, dict]:
     return {row["instrument_id"]: dict(row) for row in rows}
 
 
-def find_by_provider_symbol(provider: str, provider_symbol: str) -> str | None:
+def provider_mappings(ids: list[str]) -> dict[str, list[dict]]:
+    """Stored provider symbols of several instruments in one query."""
+    out: dict[str, list[dict]] = {}
+    if not ids:
+        return out
     with db.get_engine().connect() as conn:
-        return conn.execute(select(db.provider_symbols.c.instrument_id).where(and_(db.provider_symbols.c.provider == provider,
-                                                                                  db.provider_symbols.c.provider_symbol == provider_symbol))).scalar()
+        for row in conn.execute(select(db.provider_symbols).where(db.provider_symbols.c.instrument_id.in_(ids))).mappings():
+            out.setdefault(row["instrument_id"], []).append(dict(row))
+    return out
+
+
+def instruments_with_runs(ids: list[str]) -> set[str]:
+    """Those of `ids` that have at least one stored analysis."""
+    if not ids:
+        return set()
+    with db.get_engine().connect() as conn:
+        return set(conn.execute(select(db.analysis_runs.c.instrument_id).where(db.analysis_runs.c.instrument_id.in_(ids)).distinct()).scalars())
 
 
 def mark_provider_symbol(instrument_id: str, provider: str, ok: bool, error: str | None = None) -> None:
@@ -312,6 +325,70 @@ def save_run(result: dict) -> None:
                     for seq, item in enumerate(event["evidence"])]
             if rows:
                 conn.execute(insert(db.evidence), rows)
+        adaptive = result.get("adaptive") or {}
+        judged = {day["date"]: bool(day["triggers"]) for day in adaptive.get("series") or []} if adaptive.get("status") == "ok" else {}
+        _save_alerts(conn, instrument_id, run_id, adaptive.get("alerts") or [], judged)
+
+
+def _save_alerts(conn, instrument_id: str, run_id: str, alerts: list[dict], covered: dict[str, bool] | None = None) -> None:
+    """Insert or refresh the alerts of one run. `first_seen_at` is the time of the first storage and is never overwritten; an alert that
+    the latest run no longer raises for its last day stays in the history, but is not current any more. `covered`: every day this run judged →
+    was a rule triggered? An older alert on a judged day without a trigger is marked as withdrawn. (Absence from `alerts` proves nothing: a run lists at most ALERTS_MAX.)"""
+    stamp = now_utc().replace(microsecond=0)
+    conn.execute(update(db.alerts).where(db.alerts.c.instrument_id == instrument_id).values(is_current=False))
+    _upsert(conn, db.alerts, [{"alert_id": a["alert_id"], "run_id": run_id, "instrument_id": instrument_id, "trading_date": a["trading_date"], "is_current": a["is_current"],
+                               "first_seen_at": stamp, "detail": a} for a in alerts], ["alert_id"], ["run_id", "is_current", "detail"])
+    if covered:
+        a = db.alerts
+        for row in conn.execute(select(a.c.alert_id, a.c.trading_date, a.c.detail).where(a.c.instrument_id == instrument_id)).mappings().all():
+            triggered = covered.get(str(row["trading_date"])[:10])
+            if triggered is not None and bool(row["detail"].get("withdrawn")) == triggered:
+                conn.execute(update(a).where(a.c.alert_id == row["alert_id"]).values(detail={**row["detail"], "withdrawn": not triggered}))
+
+
+def _alert_row(row) -> dict:
+    return {"withdrawn": False, **row["detail"], "is_current": bool(row["is_current"]), "first_seen_at": iso(row["first_seen_at"])}
+
+
+def list_alerts(instrument_id: str | None = None, limit: int = 20, include_test: bool = False) -> list[dict]:
+    """Stored alerts: those for the latest day of their instrument first, then newest `first_seen_at` (then newest trading day)."""
+    a = db.alerts
+    stmt = select(a)
+    if instrument_id:
+        stmt = stmt.where(a.c.instrument_id == instrument_id)
+    if not include_test:
+        stmt = stmt.where(a.c.instrument_id.notlike("TEST:%"))
+    with db.get_engine().connect() as conn:
+        return [_alert_row(r) for r in conn.execute(stmt.order_by(a.c.is_current.desc(), a.c.first_seen_at.desc(), a.c.trading_date.desc(), a.c.alert_id.desc()).limit(limit)).mappings()]
+
+
+def current_alerts_since(first_seen: datetime, include_test: bool = False, limit: int = 200) -> list[dict]:
+    """Alerts for the latest day of their instrument, first stored at or after `first_seen`, oldest first (the order of the event stream)."""
+    a = db.alerts
+    stmt = select(a).where(and_(a.c.is_current.is_(True), a.c.first_seen_at >= first_seen))
+    if not include_test:
+        stmt = stmt.where(a.c.instrument_id.notlike("TEST:%"))
+    with db.get_engine().connect() as conn:
+        return [_alert_row(r) for r in conn.execute(stmt.order_by(a.c.first_seen_at, a.c.alert_id).limit(limit)).mappings()]
+
+
+def get_alert(alert_id: str) -> dict | None:
+    with db.get_engine().connect() as conn:
+        row = conn.execute(select(db.alerts).where(db.alerts.c.alert_id == alert_id)).mappings().first()
+    return _alert_row(row) if row else None
+
+
+def latest_alert_key(instrument_id: str | None = None, include_test: bool = False) -> tuple[str, str] | None:
+    """(first_seen_at, alert_id) of the newest alert in stream order."""
+    a = db.alerts
+    stmt = select(a.c.first_seen_at, a.c.alert_id)
+    if instrument_id:
+        stmt = stmt.where(a.c.instrument_id == instrument_id)
+    if not include_test:
+        stmt = stmt.where(a.c.instrument_id.notlike("TEST:%"))
+    with db.get_engine().connect() as conn:
+        row = conn.execute(stmt.order_by(a.c.first_seen_at.desc(), a.c.alert_id.desc()).limit(1)).first()
+    return (iso(row[0]), row[1]) if row else None
 
 
 def latest_run(instrument_id: str) -> dict | None:

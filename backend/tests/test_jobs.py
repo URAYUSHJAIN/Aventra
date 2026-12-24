@@ -73,6 +73,15 @@ class QueueTests(JobTestCase):
         self.assertEqual(queue.recover_stale(), 1)
         self.assertEqual(queue.get(job["id"])["status"], "queued")
 
+    def test_stale_job_without_attempts_left_fails_instead_of_looping(self):
+        job = queue.enqueue("analyze", "TEST:DEMO", max_attempts=1)
+        queue.claim("dead-worker")
+        with store.begin() as conn:
+            conn.execute(update(db.jobs).values(locked_at=datetime.now(timezone.utc) - timedelta(hours=1)))
+        self.assertEqual(queue.recover_stale(), 0)
+        self.assertEqual(queue.get(job["id"])["status"], "failed")
+        self.assertIsNone(queue.claim("w"))
+
     def test_missing_credentials_is_not_retried(self):
         job = queue.enqueue("analyze", "XNAS:AAPL")
         self.assertEqual(run_job(queue.claim("w")), "failed")

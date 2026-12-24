@@ -14,7 +14,7 @@ from ml import config
 from ml.providers import http
 from ml.providers.alpha_vantage import AlphaVantageProvider
 from ml.providers.base import InstrumentNotSupported, MalformedResponse, Provider, ProviderError, ProviderUnavailable, RateLimited, Series
-from ml.providers.crypto import BinanceProvider, CoinGeckoProvider
+from ml.providers.crypto import BinanceProvider, CoinbaseProvider, CoinGeckoProvider
 from ml.providers.funds_and_reference import AmfiProvider, MfapiProvider, OpenFigiProvider, SecListingProvider
 from ml.providers.reference_rates import EcbProvider, FredProvider, FrankfurterProvider
 from ml.providers.upstox import UpstoxProvider
@@ -31,7 +31,7 @@ class DataUnavailable(RuntimeError):
 
 
 def _build() -> dict[str, Provider]:
-    providers: list[Provider] = [UpstoxProvider(), AlphaVantageProvider(), BinanceProvider(), CoinGeckoProvider(), FrankfurterProvider(), EcbProvider(),
+    providers: list[Provider] = [UpstoxProvider(), AlphaVantageProvider(), BinanceProvider(), CoinbaseProvider(), CoinGeckoProvider(), FrankfurterProvider(), EcbProvider(),
                                  FredProvider(), MfapiProvider(), AmfiProvider(), OpenFigiProvider(), SecListingProvider()]
     if config.synthetic_test_data_enabled():
         from ml.providers.synthetic_test import SyntheticTestProvider

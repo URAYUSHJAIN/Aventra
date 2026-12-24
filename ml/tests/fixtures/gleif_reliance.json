@@ -1,0 +1,929 @@
+{
+ "_note": "Shortened real answers of api.gleif.org (CC0), fetched 2026-12-24. The pagination totals are those of the full answers.",
+ "search": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   },
+   "pagination": {
+    "currentPage": 1,
+    "perPage": 5,
+    "from": 1,
+    "to": 5,
+    "total": 5,
+    "lastPage": 1
+   }
+  },
+  "data": [
+   {
+    "type": "lei-records",
+    "id": "5493003UOETFYRONLG31",
+    "attributes": {
+     "lei": "5493003UOETFYRONLG31",
+     "entity": {
+      "legalName": {
+       "name": "RELIANCE INDUSTRIES LIMITED",
+       "language": "en"
+      },
+      "otherNames": [],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "MUMBAI",
+       "region": "IN-MH",
+       "country": "IN"
+      },
+      "jurisdiction": "IN",
+      "category": "GENERAL",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-11-02T14:52:35Z",
+      "status": "ISSUED",
+      "corroborationLevel": "FULLY_CORROBORATED"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5493003UOETFYRONLG31/direct-parent-reporting-exception"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5493003UOETFYRONLG31/ultimate-parent-reporting-exception"
+      }
+     }
+    }
+   },
+   {
+    "type": "lei-records",
+    "id": "335800FL1E55CQSY7C42",
+    "attributes": {
+     "lei": "335800FL1E55CQSY7C42",
+     "entity": {
+      "legalName": {
+       "name": "RELIANCE CHEMOTEX INDUSTRIES LIMITED",
+       "language": "en"
+      },
+      "otherNames": [],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "UDAIPUR",
+       "region": "IN-RJ",
+       "country": "IN"
+      },
+      "jurisdiction": "IN",
+      "category": "GENERAL",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-04-06T12:31:33Z",
+      "status": "ISSUED",
+      "corroborationLevel": "FULLY_CORROBORATED"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/335800FL1E55CQSY7C42/direct-parent-reporting-exception"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/335800FL1E55CQSY7C42/ultimate-parent-reporting-exception"
+      }
+     }
+    }
+   },
+   {
+    "type": "lei-records",
+    "id": "3358001EWYELEJACEV40",
+    "attributes": {
+     "lei": "3358001EWYELEJACEV40",
+     "entity": {
+      "legalName": {
+       "name": "RELIANCE INDUSTRIES HOLDING PRIVATE LIMITED",
+       "language": "en"
+      },
+      "otherNames": [],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "MUMBAI",
+       "region": "IN-MH",
+       "country": "IN"
+      },
+      "jurisdiction": "IN",
+      "category": "GENERAL",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-03-31T06:52:16Z",
+      "status": "ISSUED",
+      "corroborationLevel": "FULLY_CORROBORATED"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/3358001EWYELEJACEV40/direct-parent-reporting-exception"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/3358001EWYELEJACEV40/ultimate-parent-reporting-exception"
+      }
+     }
+    }
+   },
+   {
+    "type": "lei-records",
+    "id": "3358002GX7DZU37OEI61",
+    "attributes": {
+     "lei": "3358002GX7DZU37OEI61",
+     "entity": {
+      "legalName": {
+       "name": "RELIANCE INDUSTRIES LIMITED EMPLOYEES GRATUITY FUND",
+       "language": "en"
+      },
+      "otherNames": [],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "MUMBAI",
+       "region": "IN-MH",
+       "country": "IN"
+      },
+      "jurisdiction": "IN",
+      "category": "GENERAL",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-12-04T05:56:19Z",
+      "status": "ISSUED",
+      "corroborationLevel": "ENTITY_SUPPLIED_ONLY"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/3358002GX7DZU37OEI61/direct-parent-reporting-exception"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/3358002GX7DZU37OEI61/ultimate-parent-reporting-exception"
+      }
+     }
+    }
+   },
+   {
+    "type": "lei-records",
+    "id": "335800ZCHXENFPIKUQ19",
+    "attributes": {
+     "lei": "335800ZCHXENFPIKUQ19",
+     "entity": {
+      "legalName": {
+       "name": "RELIANCE INDUSTRIES LIMITED VADODARA UNIT EMPLOYEES PROVIDENT FUND",
+       "language": "en"
+      },
+      "otherNames": [
+       {
+        "name": "IPCL EPF TRUST",
+        "language": "en",
+        "type": "PREVIOUS_LEGAL_NAME"
+       }
+      ],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "MUMBAI",
+       "region": "IN-MH",
+       "country": "IN"
+      },
+      "jurisdiction": "IN",
+      "category": "FUND",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-08-25T11:13:46Z",
+      "status": "ISSUED",
+      "corroborationLevel": "ENTITY_SUPPLIED_ONLY"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/335800ZCHXENFPIKUQ19/direct-parent-reporting-exception"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/335800ZCHXENFPIKUQ19/ultimate-parent-reporting-exception"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "record": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   }
+  },
+  "data": {
+   "type": "lei-records",
+   "id": "5493003UOETFYRONLG31",
+   "attributes": {
+    "lei": "5493003UOETFYRONLG31",
+    "entity": {
+     "legalName": {
+      "name": "RELIANCE INDUSTRIES LIMITED",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "city": "MUMBAI",
+      "region": "IN-MH",
+      "country": "IN"
+     },
+     "jurisdiction": "IN",
+     "category": "GENERAL",
+     "status": "ACTIVE"
+    },
+    "registration": {
+     "lastUpdateDate": "2026-11-02T14:52:35Z",
+     "status": "ISSUED",
+     "corroborationLevel": "FULLY_CORROBORATED"
+    }
+   },
+   "relationships": {
+    "direct-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5493003UOETFYRONLG31/direct-parent-reporting-exception"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "reporting-exception": "https://api.gleif.org/api/v1/lei-records/5493003UOETFYRONLG31/ultimate-parent-reporting-exception"
+     }
+    }
+   }
+  }
+ },
+ "children": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   },
+   "pagination": {
+    "currentPage": 1,
+    "perPage": 100,
+    "from": 1,
+    "to": 85,
+    "total": 85,
+    "lastPage": 1
+   }
+  },
+  "data": [
+   {
+    "type": "lei-records",
+    "id": "98450001H86WFAE59894",
+    "attributes": {
+     "lei": "98450001H86WFAE59894",
+     "entity": {
+      "legalName": {
+       "name": "ريلاينس إندستريز (ميدل إيست) ش.م.ح",
+       "language": "ar"
+      },
+      "otherNames": [
+       {
+        "name": "ريلاينس إندستريز (ميدل إيست) م.د.م.س",
+        "language": "ar",
+        "type": "PREVIOUS_LEGAL_NAME"
+       },
+       {
+        "name": "RELIANCE INDUSTRIES (MIDDLE EAST) DMCC",
+        "language": "en",
+        "type": "TRADING_OR_OPERATING_NAME"
+       }
+      ],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "دبي",
+       "region": "AE-DU",
+       "country": "AE"
+      },
+      "jurisdiction": "AE-DU",
+      "category": "GENERAL",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-11-26T11:31:26Z",
+      "status": "ISSUED",
+      "corroborationLevel": "FULLY_CORROBORATED"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "relationship-record": "https://api.gleif.org/api/v1/lei-records/98450001H86WFAE59894/direct-parent-relationship",
+       "lei-record": "https://api.gleif.org/api/v1/lei-records/98450001H86WFAE59894/direct-parent"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "relationship-record": "https://api.gleif.org/api/v1/lei-records/98450001H86WFAE59894/ultimate-parent-relationship",
+       "lei-record": "https://api.gleif.org/api/v1/lei-records/98450001H86WFAE59894/ultimate-parent"
+      }
+     }
+    }
+   },
+   {
+    "type": "lei-records",
+    "id": "254900WB9F3303L38961",
+    "attributes": {
+     "lei": "254900WB9F3303L38961",
+     "entity": {
+      "legalName": {
+       "name": "RELIANCE GLOBAL ENERGY SERVICES LIMITED",
+       "language": "en"
+      },
+      "otherNames": [],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "London",
+       "region": null,
+       "country": "GB"
+      },
+      "jurisdiction": "GB",
+      "category": "GENERAL",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-04-07T16:17:04Z",
+      "status": "ISSUED",
+      "corroborationLevel": "FULLY_CORROBORATED"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "relationship-record": "https://api.gleif.org/api/v1/lei-records/254900WB9F3303L38961/direct-parent-relationship",
+       "lei-record": "https://api.gleif.org/api/v1/lei-records/254900WB9F3303L38961/direct-parent"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "relationship-record": "https://api.gleif.org/api/v1/lei-records/254900WB9F3303L38961/ultimate-parent-relationship",
+       "lei-record": "https://api.gleif.org/api/v1/lei-records/254900WB9F3303L38961/ultimate-parent"
+      }
+     }
+    }
+   },
+   {
+    "type": "lei-records",
+    "id": "335800S5SYPCMLLC7V60",
+    "attributes": {
+     "lei": "335800S5SYPCMLLC7V60",
+     "entity": {
+      "legalName": {
+       "name": "DRONAGIRI FUNDE NORTH INFRA LIMITED",
+       "language": "en"
+      },
+      "otherNames": [],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "MUMBAI",
+       "region": "IN-MH",
+       "country": "IN"
+      },
+      "jurisdiction": "IN",
+      "category": "GENERAL",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-01-29T07:12:52Z",
+      "status": "ISSUED",
+      "corroborationLevel": "FULLY_CORROBORATED"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "relationship-record": "https://api.gleif.org/api/v1/lei-records/335800S5SYPCMLLC7V60/direct-parent-relationship",
+       "lei-record": "https://api.gleif.org/api/v1/lei-records/335800S5SYPCMLLC7V60/direct-parent"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "relationship-record": "https://api.gleif.org/api/v1/lei-records/335800S5SYPCMLLC7V60/ultimate-parent-relationship",
+       "lei-record": "https://api.gleif.org/api/v1/lei-records/335800S5SYPCMLLC7V60/ultimate-parent"
+      }
+     }
+    }
+   },
+   {
+    "type": "lei-records",
+    "id": "9845003D2F3A1086DA06",
+    "attributes": {
+     "lei": "9845003D2F3A1086DA06",
+     "entity": {
+      "legalName": {
+       "name": "SAAVN MEDIA LIMITED",
+       "language": "en"
+      },
+      "otherNames": [],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "Ahmedabad",
+       "region": "IN-GJ",
+       "country": "IN"
+      },
+      "jurisdiction": "IN",
+      "category": "GENERAL",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-02-10T11:04:09Z",
+      "status": "ISSUED",
+      "corroborationLevel": "FULLY_CORROBORATED"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "relationship-record": "https://api.gleif.org/api/v1/lei-records/9845003D2F3A1086DA06/direct-parent-relationship",
+       "lei-record": "https://api.gleif.org/api/v1/lei-records/9845003D2F3A1086DA06/direct-parent"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "relationship-record": "https://api.gleif.org/api/v1/lei-records/9845003D2F3A1086DA06/ultimate-parent-relationship",
+       "lei-record": "https://api.gleif.org/api/v1/lei-records/9845003D2F3A1086DA06/ultimate-parent"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "relations": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   },
+   "pagination": {
+    "currentPage": 1,
+    "perPage": 100,
+    "from": 1,
+    "to": 85,
+    "total": 85,
+    "lastPage": 1
+   }
+  },
+  "data": [
+   {
+    "type": "relationship-records",
+    "id": "98450001H86WFAE59894|LEI|IS_DIRECTLY_CONSOLIDATED_BY|0|ab0a0fd122661afe2acb12f7dce5a753b9c973d6be284d8dbc33d57fba664ce4|",
+    "attributes": {
+     "validFrom": "2026-11-27T00:00:00Z",
+     "validTo": null,
+     "relationship": {
+      "startNode": {
+       "id": "98450001H86WFAE59894",
+       "type": "LEI"
+      },
+      "endNode": {
+       "id": "5493003UOETFYRONLG31",
+       "type": "LEI"
+      },
+      "type": "IS_DIRECTLY_CONSOLIDATED_BY",
+      "status": "ACTIVE",
+      "periods": [
+       {
+        "startDate": "2006-03-04T00:00:00Z",
+        "type": "RELATIONSHIP_PERIOD"
+       },
+       {
+        "startDate": "2025-04-01T00:00:00Z",
+        "endDate": "2026-03-31T00:00:00Z",
+        "type": "ACCOUNTING_PERIOD"
+       }
+      ]
+     },
+     "registration": {
+      "initialRegistrationDate": "2026-11-26T11:10:24Z",
+      "lastUpdateDate": "2026-11-26T11:31:26Z",
+      "status": "PUBLISHED",
+      "nextRenewalDate": "2027-10-28T12:21:41Z",
+      "managingLou": "529900T8BM49AURSDO55",
+      "corroborationLevel": "ENTITY_SUPPLIED_ONLY",
+      "corroborationDocuments": "ACCOUNTS_FILING",
+      "corroborationReference": null
+     },
+     "extension": {
+      "deletedAt": null
+     }
+    }
+   },
+   {
+    "type": "relationship-records",
+    "id": "254900WB9F3303L38961|LEI|IS_DIRECTLY_CONSOLIDATED_BY|2|bcb420d2208982f84a614a51c8f8f48290bbdcdb6b1194c640d27ca090426193|",
+    "attributes": {
+     "validFrom": "2026-04-08T00:00:00Z",
+     "validTo": null,
+     "relationship": {
+      "startNode": {
+       "id": "254900WB9F3303L38961",
+       "type": "LEI"
+      },
+      "endNode": {
+       "id": "5493003UOETFYRONLG31",
+       "type": "LEI"
+      },
+      "type": "IS_DIRECTLY_CONSOLIDATED_BY",
+      "status": "ACTIVE",
+      "periods": [
+       {
+        "startDate": "2016-06-15T00:00:00Z",
+        "type": "RELATIONSHIP_PERIOD"
+       },
+       {
+        "startDate": "2016-04-01T00:00:00Z",
+        "endDate": "2017-03-31T00:00:00Z",
+        "type": "ACCOUNTING_PERIOD"
+       }
+      ]
+     },
+     "registration": {
+      "initialRegistrationDate": "2024-06-13T15:31:41Z",
+      "lastUpdateDate": "2026-04-07T16:17:04Z",
+      "status": "PUBLISHED",
+      "nextRenewalDate": "2027-04-13T15:31:41Z",
+      "managingLou": "5493001KJTIIGC8Y1R12",
+      "corroborationLevel": "ENTITY_SUPPLIED_ONLY",
+      "corroborationDocuments": "OTHER_OFFICIAL_DOCUMENTS",
+      "corroborationReference": null
+     },
+     "extension": {
+      "deletedAt": null
+     }
+    }
+   },
+   {
+    "type": "relationship-records",
+    "id": "335800S5SYPCMLLC7V60|LEI|IS_DIRECTLY_CONSOLIDATED_BY|3|2a8821d7f945f35642dd7379737ecf83aeb3755bcbbe4ec1c54525c3a2024ff7|",
+    "attributes": {
+     "validFrom": "2026-06-27T16:00:00Z",
+     "validTo": null,
+     "relationship": {
+      "startNode": {
+       "id": "335800S5SYPCMLLC7V60",
+       "type": "LEI"
+      },
+      "endNode": {
+       "id": "5493003UOETFYRONLG31",
+       "type": "LEI"
+      },
+      "type": "IS_DIRECTLY_CONSOLIDATED_BY",
+      "status": "ACTIVE",
+      "periods": [
+       {
+        "startDate": "2019-01-30T18:30:00Z",
+        "type": "RELATIONSHIP_PERIOD"
+       },
+       {
+        "startDate": "2024-03-31T18:30:00Z",
+        "endDate": "2025-03-30T18:30:00Z",
+        "type": "ACCOUNTING_PERIOD"
+       }
+      ]
+     },
+     "registration": {
+      "initialRegistrationDate": "2026-01-29T07:12:43Z",
+      "lastUpdateDate": "2026-01-29T07:12:43Z",
+      "status": "PUBLISHED",
+      "nextRenewalDate": "2027-03-29T18:30:00Z",
+      "managingLou": "335800FVH4MOKZS9VH40",
+      "corroborationLevel": "FULLY_CORROBORATED",
+      "corroborationDocuments": "ACCOUNTS_FILING",
+      "corroborationReference": null
+     },
+     "extension": {
+      "deletedAt": null
+     }
+    }
+   },
+   {
+    "type": "relationship-records",
+    "id": "9845003D2F3A1086DA06|LEI|IS_DIRECTLY_CONSOLIDATED_BY|12|082113fc2fbe9eab71682e3d7c1f62d43e08293fa4e5dc63b77c85337c96e969|",
+    "attributes": {
+     "validFrom": "2026-02-11T00:00:00Z",
+     "validTo": null,
+     "relationship": {
+      "startNode": {
+       "id": "9845003D2F3A1086DA06",
+       "type": "LEI"
+      },
+      "endNode": {
+       "id": "5493003UOETFYRONLG31",
+       "type": "LEI"
+      },
+      "type": "IS_DIRECTLY_CONSOLIDATED_BY",
+      "status": "ACTIVE",
+      "periods": [
+       {
+        "startDate": "2024-04-01T00:00:00Z",
+        "endDate": "2025-03-31T00:00:00Z",
+        "type": "ACCOUNTING_PERIOD"
+       },
+       {
+        "startDate": "2019-04-05T00:00:00Z",
+        "type": "RELATIONSHIP_PERIOD"
+       }
+      ]
+     },
+     "registration": {
+      "initialRegistrationDate": "2021-02-07T00:00:00Z",
+      "lastUpdateDate": "2026-02-10T11:04:09Z",
+      "status": "PUBLISHED",
+      "nextRenewalDate": "2027-02-10T11:03:55Z",
+      "managingLou": "529900T8BM49AURSDO55",
+      "corroborationLevel": "ENTITY_SUPPLIED_ONLY",
+      "corroborationDocuments": "ACCOUNTS_FILING",
+      "corroborationReference": null
+     },
+     "extension": {
+      "deletedAt": null
+     }
+    }
+   }
+  ]
+ },
+ "ultimate": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   },
+   "pagination": {
+    "currentPage": 1,
+    "perPage": 100,
+    "from": 1,
+    "to": 100,
+    "total": 114,
+    "lastPage": 2
+   }
+  },
+  "data": []
+ },
+ "isins": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   }
+  },
+  "data": [
+   {
+    "type": "isins",
+    "attributes": {
+     "lei": "5493003UOETFYRONLG31",
+     "isin": "USY72570AT43"
+    }
+   },
+   {
+    "type": "isins",
+    "attributes": {
+     "lei": "5493003UOETFYRONLG31",
+     "isin": "USY72596BT83"
+    }
+   },
+   {
+    "type": "isins",
+    "attributes": {
+     "lei": "5493003UOETFYRONLG31",
+     "isin": "US759470AN70"
+    }
+   }
+  ]
+ },
+ "exception": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   }
+  },
+  "data": {
+   "type": "reporting-exceptions",
+   "id": "5493003UOETFYRONLG31|4|5a9682efea3a7192727baaa780e89ddeee60b08e2a43634f26b1437dc3db7711|DIRECT_ACCOUNTING_CONSOLIDATION_PARENT|",
+   "attributes": {
+    "validFrom": null,
+    "validTo": null,
+    "lei": "5493003UOETFYRONLG31",
+    "category": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+    "reason": "NON_CONSOLIDATING",
+    "reference": null
+   },
+   "relationships": {
+    "lei-record": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/5493003UOETFYRONLG31"
+     }
+    }
+   }
+  }
+ },
+ "child_record": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   }
+  },
+  "data": {
+   "type": "lei-records",
+   "id": "9845003D2F3A1086DA06",
+   "attributes": {
+    "lei": "9845003D2F3A1086DA06",
+    "entity": {
+     "legalName": {
+      "name": "SAAVN MEDIA LIMITED",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "city": "Ahmedabad",
+      "region": "IN-GJ",
+      "country": "IN"
+     },
+     "jurisdiction": "IN",
+     "category": "GENERAL",
+     "status": "ACTIVE"
+    },
+    "registration": {
+     "lastUpdateDate": "2026-02-10T11:04:09Z",
+     "status": "ISSUED",
+     "corroborationLevel": "FULLY_CORROBORATED"
+    }
+   },
+   "relationships": {
+    "direct-parent": {
+     "links": {
+      "relationship-record": "https://api.gleif.org/api/v1/lei-records/9845003D2F3A1086DA06/direct-parent-relationship",
+      "lei-record": "https://api.gleif.org/api/v1/lei-records/9845003D2F3A1086DA06/direct-parent"
+     }
+    },
+    "ultimate-parent": {
+     "links": {
+      "relationship-record": "https://api.gleif.org/api/v1/lei-records/9845003D2F3A1086DA06/ultimate-parent-relationship",
+      "lei-record": "https://api.gleif.org/api/v1/lei-records/9845003D2F3A1086DA06/ultimate-parent"
+     }
+    }
+   }
+  }
+ },
+ "child_relation": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   }
+  },
+  "data": {
+   "type": "relationship-records",
+   "id": "9845003D2F3A1086DA06|LEI|IS_DIRECTLY_CONSOLIDATED_BY|12|082113fc2fbe9eab71682e3d7c1f62d43e08293fa4e5dc63b77c85337c96e969|",
+   "attributes": {
+    "validFrom": "2026-02-11T00:00:00Z",
+    "validTo": null,
+    "relationship": {
+     "startNode": {
+      "id": "9845003D2F3A1086DA06",
+      "type": "LEI"
+     },
+     "endNode": {
+      "id": "5493003UOETFYRONLG31",
+      "type": "LEI"
+     },
+     "type": "IS_DIRECTLY_CONSOLIDATED_BY",
+     "status": "ACTIVE",
+     "periods": [
+      {
+       "startDate": "2024-04-01T00:00:00Z",
+       "endDate": "2025-03-31T00:00:00Z",
+       "type": "ACCOUNTING_PERIOD"
+      },
+      {
+       "startDate": "2019-04-05T00:00:00Z",
+       "type": "RELATIONSHIP_PERIOD"
+      }
+     ]
+    },
+    "registration": {
+     "initialRegistrationDate": "2021-02-07T00:00:00Z",
+     "lastUpdateDate": "2026-02-10T11:04:09Z",
+     "status": "PUBLISHED",
+     "nextRenewalDate": "2027-02-10T11:03:55Z",
+     "managingLou": "529900T8BM49AURSDO55",
+     "corroborationLevel": "ENTITY_SUPPLIED_ONLY",
+     "corroborationDocuments": "ACCOUNTS_FILING",
+     "corroborationReference": null
+    },
+    "extension": {
+     "deletedAt": null
+    }
+   },
+   "relationships": {
+    "start-node": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/9845003D2F3A1086DA06"
+     }
+    },
+    "end-node": {
+     "links": {
+      "related": "https://api.gleif.org/api/v1/lei-records/5493003UOETFYRONLG31"
+     }
+    }
+   }
+  }
+ },
+ "apple_isin": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   },
+   "pagination": {
+    "currentPage": 1,
+    "perPage": 15,
+    "from": 1,
+    "to": 1,
+    "total": 1,
+    "lastPage": 1
+   }
+  },
+  "data": [
+   {
+    "type": "lei-records",
+    "id": "HWUPKR0MPOU8FGXBT394",
+    "attributes": {
+     "lei": "HWUPKR0MPOU8FGXBT394",
+     "entity": {
+      "legalName": {
+       "name": "Apple Inc.",
+       "language": "en"
+      },
+      "otherNames": [
+       {
+        "name": "Apple Computer, Inc.",
+        "language": "en",
+        "type": "PREVIOUS_LEGAL_NAME"
+       }
+      ],
+      "transliteratedOtherNames": [],
+      "legalAddress": {
+       "city": "Glendale",
+       "region": "US-CA",
+       "country": "US"
+      },
+      "jurisdiction": "US-CA",
+      "category": "GENERAL",
+      "status": "ACTIVE"
+     },
+     "registration": {
+      "lastUpdateDate": "2026-03-03T16:34:33Z",
+      "status": "ISSUED",
+      "corroborationLevel": "FULLY_CORROBORATED"
+     }
+    },
+    "relationships": {
+     "direct-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/direct-parent-reporting-exception"
+      }
+     },
+     "ultimate-parent": {
+      "links": {
+       "reporting-exception": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394/ultimate-parent-reporting-exception"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "empty": {
+  "meta": {
+   "goldenCopy": {
+    "publishDate": "2026-12-24T08:00:00Z"
+   },
+   "pagination": {
+    "currentPage": 1,
+    "perPage": 15,
+    "from": null,
+    "to": null,
+    "total": 0,
+    "lastPage": 1
+   }
+  },
+  "links": {
+   "first": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=INE002A01018&page%5Bnumber%5D=1&page%5Bsize%5D=15",
+   "last": "https://api.gleif.org/api/v1/lei-records?filter%5Bisin%5D=INE002A01018&page%5Bnumber%5D=1&page%5Bsize%5D=15"
+  },
+  "data": []
+ }
+}

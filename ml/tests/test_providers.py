@@ -6,15 +6,17 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import pandas as pd
 import requests
 
 from ml import config
 from ml.data import db, migrate, store
-from ml.instruments import master
+from ml.instruments import ids, master
+from ml.pipelines.intelligence import benchmark_for
 from ml.providers import http, registry
 from ml.providers.alpha_vantage import AlphaVantageProvider
 from ml.providers.base import InstrumentNotSupported, MalformedResponse, ProviderUnavailable, RateLimited
-from ml.providers.crypto import BinanceProvider
+from ml.providers.crypto import BinanceProvider, CoinbaseProvider
 from ml.providers.funds_and_reference import AmfiProvider, MfapiProvider, refine_class_from_figi
 from ml.providers.reference_rates import FredProvider, FrankfurterProvider
 from ml.providers.upstox import UpstoxProvider, classify
@@ -52,6 +54,47 @@ class ParsingTests(ProviderTestCase):
         self.assertEqual(len(series.frame), 2)
         self.assertEqual(str(series.frame["timestamp"].dt.tz), "UTC")
         self.assertEqual(series.frame["close"].tolist(), [1.5, 1.8])
+
+    def test_binance_uses_the_data_only_host_and_states_non_commercial_terms(self):
+        with patch("requests.request", return_value=response(body={"symbols": []})) as call:
+            BinanceProvider().list_instruments()
+        self.assertEqual(call.call_args.args[1], f"{config.BINANCE_BASE_URL}/exchangeInfo")
+        self.assertNotIn("api.binance.com", config.BINANCE_BASE_URL)
+        self.assertIn("NON-COMMERCIAL", BinanceProvider.capability.terms)
+
+    def test_coinbase_candles_normalised_and_paged(self):
+        day, calls = 86400, []
+
+        def fake(method, url, params=None, **_):
+            calls.append((params["start"], params["end"]))
+            last = int(pd.Timestamp(params["end"]).timestamp())
+            return response(body=[[last, 0.5, 2, 1, 1.5, 10], [last - day, 0.4, 1.8, 0.9, 1.0, 12]])      # newest first: [time, low, high, open, close, volume]
+
+        start = (pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=399)).date()                 # 400 days → two requests of at most 300 candles
+        with patch("requests.request", side_effect=fake):
+            series = CoinbaseProvider().history({"currency": "USD"}, "BTC-USD", start)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual((pd.Timestamp(calls[0][1]) - pd.Timestamp(calls[0][0])).days + 1, 300)
+        self.assertEqual((pd.Timestamp(calls[1][0]) - pd.Timestamp(calls[0][1])).days, 1)               # no gap, no overlap
+        last = series.frame.iloc[-1]
+        self.assertEqual([last["open"], last["high"], last["low"], last["close"], last["volume"]], [1, 2, 0.5, 1.5, 10])
+        self.assertTrue(series.frame["timestamp"].is_monotonic_increasing)
+        self.assertEqual(str(series.frame["timestamp"].dt.tz), "UTC")
+
+    def test_coinbase_listing_keeps_usd_pairs_with_their_own_ids(self):
+        products = [{"id": "BTC-USD", "base_currency": "BTC", "quote_currency": "USD", "status": "online", "trading_disabled": False},
+                    {"id": "BTC-EUR", "base_currency": "BTC", "quote_currency": "EUR", "status": "online", "trading_disabled": False},
+                    {"id": "OLD-USD", "base_currency": "OLD", "quote_currency": "USD", "status": "delisted", "trading_disabled": True}]
+        with patch("requests.request", return_value=response(body=products)):
+            rows, _, maps = CoinbaseProvider().list_instruments()
+        self.assertEqual([(r["instrument_id"], r["calendar_code"], r["currency"]) for r in rows], [("CRYPTO:CB-BTC-USD", "24/7", "USD")])
+        self.assertEqual(maps[0]["provider_symbol"], "BTC-USD")
+        self.assertEqual([ids.crypto_base(i) for i in ("CRYPTO:CB-BTC-USD", "CRYPTO:BTC-USDT", "CRYPTO:CB-USDT")], ["BTC", "BTC", "CB"])
+
+    def test_coinbase_benchmark_is_bitcoin_on_the_same_venue(self):
+        row = {"asset_class": "crypto", "exchange": "COINBASE"}
+        self.assertEqual(benchmark_for({**row, "instrument_id": "CRYPTO:CB-ETH-USD"}), "CRYPTO:CB-BTC-USD")
+        self.assertIsNone(benchmark_for({**row, "instrument_id": "CRYPTO:CB-BTC-USD"}))
 
     def test_frankfurter_close_only_series(self):
         body = {"rates": {"2026-09-24": {"INR": 83.1}, "2026-09-25": {"INR": 83.3}}}
@@ -124,6 +167,9 @@ class FailureTests(ProviderTestCase):
         with patch("requests.request", return_value=response(400, {"code": -1121, "msg": "Invalid symbol."})):
             with self.assertRaises(InstrumentNotSupported):
                 BinanceProvider().history({}, "NOPEUSDT")
+        with patch("requests.request", return_value=response(404, {"message": "NotFound"})):
+            with self.assertRaises(InstrumentNotSupported):
+                CoinbaseProvider().history({}, "NOPE-USD")
 
     def test_alpha_vantage_messages(self):
         with patch.dict("os.environ", {"ALPHAVANTAGE_API_KEY": "k"}):

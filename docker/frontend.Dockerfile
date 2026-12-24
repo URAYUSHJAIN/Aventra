@@ -7,6 +7,9 @@ COPY frontend/ ./
 # Empty = same origin (nginx proxies /api). Set only when the API is hosted elsewhere.
 ARG VITE_API_BASE_URL=
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+# Public address for the contact form. Empty = the contact page shows the repository link instead.
+ARG VITE_CONTACT_EMAIL=
+ENV VITE_CONTACT_EMAIL=${VITE_CONTACT_EMAIL}
 RUN npm run build
 
 FROM nginx:1.27-alpine

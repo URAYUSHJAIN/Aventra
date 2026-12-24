@@ -153,7 +153,7 @@ def amfi_and_mfapi():
 
 # ---------------------------------------------------------------- crypto
 def crypto():
-    r = get("https://api.binance.com/api/v3/exchangeInfo")
+    r = get(f"{config.BINANCE_BASE_URL}/exchangeInfo")
     symbols = r.json().get("symbols", []) if r.ok else []
     trading = [s for s in symbols if s.get("status") == "TRADING"]
     quotes = {}
@@ -161,7 +161,7 @@ def crypto():
         quotes[s["quoteAsset"]] = quotes.get(s["quoteAsset"], 0) + 1
     record("binance", "exchangeInfo", bool(trading), http=r.status_code, symbols=len(symbols), trading=len(trading),
            top_quote_assets=sorted(quotes.items(), key=lambda kv: -kv[1])[:6], used_weight=r.headers.get("x-mbx-used-weight-1m"))
-    r = get("https://api.binance.com/api/v3/klines", params={"symbol": "BTCUSDT", "interval": "1d", "startTime": epoch("2017-01-01") * 1000, "limit": 1000})
+    r = get(f"{config.BINANCE_BASE_URL}/klines", params={"symbol": "BTCUSDT", "interval": "1d", "startTime": epoch("2017-01-01") * 1000, "limit": 1000})
     rows = r.json() if r.ok else []
     record("binance", "klines 1d from 2017 (1000/request)", len(rows) == 1000, http=r.status_code, bars=len(rows),
            first=datetime.fromtimestamp(rows[0][0] / 1000, timezone.utc).date() if rows else None, fields="open,high,low,close,volume,quote_volume,trades",
