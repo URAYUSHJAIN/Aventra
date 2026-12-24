@@ -49,7 +49,7 @@
   --fs-lead: clamp(1.02rem, 1.3vw, 1.16rem);
   --fs-body: .95rem;
   --fs-small: .84rem;
-  --fs-label: .7rem;
+  --fs-label: .75rem;
   --tracking-label: .14em;
 
   /* Space (4-based) and layout. */

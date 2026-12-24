@@ -17,6 +17,12 @@ export function FingerprintGlyph({ dimensions, selected }: { dimensions: Fingerp
   const measured = dimensions.map((d, i) => ({ d, i })).filter(({ d }) => typeof d.robust_z === 'number')
   const shape = measured.map(({ d, i }) => at(i, radius(d.robust_z as number)).join(',')).join(' ')
   const worst = Math.max(0, ...measured.map(({ d }) => Math.abs(d.robust_z as number)))
+  // Text grows on narrow drawings (charts.css), so labels sit outside the ring in em steps; labels at the sides break at spaces.
+  const label = (d: FingerprintDimension, i: number) => {
+    const cos = Math.cos(angle(i)), side = Math.abs(cos) >= 0.2, words = side ? d.label.split(' ') : [d.label]
+    const [x, y] = at(i, OUTER + (side ? 14 : 8))
+    return { x, y, words, anchor: side ? (cos > 0 ? 'start' as const : 'end' as const) : 'middle' as const, first: side ? 0.35 - words.length * 0.575 : Math.sin(angle(i)) < 0 ? -1.15 : 1 }
+  }
   const summary = dimensions.map((d) => `${d.label} ${d.robust_z === null ? 'unavailable' : `${fmtSigned(d.robust_z, 1)} robust z`}`).join('; ')
 
   return <figure className="fp-glyph">
@@ -27,9 +33,9 @@ export function FingerprintGlyph({ dimensions, selected }: { dimensions: Fingerp
       {shape && <polygon className={`fp-shape tone-${zTone(worst)}`} points={shape} />}
       {measured.map(({ d, i }) => { const [x, y] = at(i, radius(d.robust_z as number)); return <circle key={d.feature} className={`fp-point tone-${zTone(d.robust_z as number)}${d.feature === selected ? ' is-selected' : ''}`} cx={x} cy={y} r={d.feature === selected ? 6 : 4.5} /> })}
       {dimensions.map((d, i) => {
-        const [x, y] = at(i, OUTER + 18), cos = Math.cos(angle(i)), anchor = Math.abs(cos) < 0.2 ? 'middle' : cos > 0 ? 'start' : 'end'
-        return <text key={d.feature} className={`fp-label${d.feature === selected ? ' is-selected' : ''}`} x={x} y={y} textAnchor={anchor} dominantBaseline="middle">
-          <tspan x={x}>{d.label}</tspan><tspan x={x} dy="13" className={`fp-label-z tone-${d.robust_z === null ? 'neutral' : zTone(d.robust_z)}`}>{d.robust_z === null ? 'n/a' : `z ${fmtSigned(d.robust_z, 1)}`}</tspan></text>
+        const { x, y, words, anchor, first } = label(d, i)
+        return <text key={d.feature} className={`fp-label${d.feature === selected ? ' is-selected' : ''}`} x={x} y={y} textAnchor={anchor}>
+          {words.map((word, k) => <tspan key={k} x={x} dy={`${k ? 1.15 : first}em`}>{word}{k < words.length - 1 ? ' ' : ''}</tspan>)}<tspan x={x} dy="1.15em" className={`fp-label-z tone-${d.robust_z === null ? 'neutral' : zTone(d.robust_z)}`}>{d.robust_z === null ? 'n/a' : `z ${fmtSigned(d.robust_z, 1)}`}</tspan></text>
       })}
     </svg>
     <figcaption>Distance from centre = |robust z| against this asset’s own baseline. Shaded band: |z| &lt; 2 (normal).</figcaption>

@@ -74,3 +74,9 @@ export const ASSET_CLASS_LABEL: Record<string, string> = {
   equity: 'Equity', etf: 'ETF', reit: 'REIT', invit: 'InvIT', bond: 'Bond', index: 'Index', mutual_fund: 'Mutual fund', forex: 'Forex',
   crypto: 'Crypto', rate: 'Rate', commodity: 'Commodity',
 }
+
+/** Exchange codes from the Instrument Master as the names people use. Show the code itself when it is not listed here. */
+export const EXCHANGE_LABEL: Record<string, string> = {
+  XNSE: 'NSE', NSE_INDEX: 'NSE index', XBOM: 'BSE', BSE_INDEX: 'BSE index', XNAS: 'Nasdaq', XNYS: 'NYSE', XASE: 'NYSE American', ARCX: 'NYSE Arca', BATS: 'Cboe BZX',
+  BINANCE: 'Binance', COINBASE: 'Coinbase', COINGECKO: 'CoinGecko',
+}

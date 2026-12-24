@@ -1,5 +1,5 @@
 {
- "run_id": "RUN-TEST_DEMO-20260927T181955828774",
+ "run_id": "RUN-TEST_DEMO-20261223T182433483873",
  "instrument_id": "TEST:DEMO",
  "symbol": "DEMO",
  "asset": {
@@ -32,13 +32,13 @@
   "thresholds": "heuristic-v1-a4546e42",
   "model": "0.1.0+2025-07-15"
  },
- "generated_at": "2026-09-27T18:19:55Z",
+ "generated_at": "2026-12-23T18:24:33Z",
  "pipeline_version": "0.1.0",
  "data_source": {
   "market": {
    "stale": false,
    "notes": [
-    "The latest observation is 89 days old."
+    "The latest observation is 176 days old."
    ],
    "attempts": [
     {
@@ -57,7 +57,7 @@
    "timezone": "Asia/Kolkata",
    "adjusted": false,
    "value_kind": "price",
-   "fetched_at": "2026-09-27T18:19:53Z",
+   "fetched_at": "2026-12-23T18:24:27Z",
    "calendar": "XBOM",
    "is_demo": true
   },
@@ -67,9 +67,10 @@
   "news": {
    "provider": "aventra_demo_dataset",
    "is_demo": true,
-   "fetched_at": "2026-09-27T18:19:55Z",
+   "fetched_at": "2026-12-23T18:24:29Z",
    "status": "ok",
    "message": "FinBERT is unavailable; using stored FinBERT outputs for the test headlines.",
+   "window_start": "2024-12-02T05:50:00Z",
    "duplicates_removed": 0,
    "unlinked_dropped": 0,
    "sentiment_status": "cached_demo_outputs",
@@ -109,7 +110,7 @@
   "calendar_gaps_over_5_days": 0,
   "rows_out": 620,
   "last_observation": "2026-06-30T03:45:00Z",
-  "age_days": 89,
+  "age_days": 176,
   "stale": true
  },
  "market": {
@@ -12980,6 +12981,7 @@
    "trading_date": "2026-06-30",
    "timestamp": "2026-06-30T03:45:00Z",
    "anomaly_score": 0.07,
+   "score_status": "scored",
    "severity": "LOW",
    "is_anomaly": false,
    "scores": {
@@ -13046,6 +13048,1031 @@
    ],
    "retrospective": true,
    "change_points": []
+  }
+ },
+ "escalation": {
+  "status": "ok",
+  "current": {
+   "level": 0.4038,
+   "stage": "quiet",
+   "driver": null,
+   "driver_label": null,
+   "signal_group": null,
+   "started": null,
+   "observations": null,
+   "explanation": "No build-up of unusual behaviour over several observations."
+  },
+  "alerts": [],
+  "series": [
+   {
+    "date": "2025-07-16",
+    "level": 0.1427
+   },
+   {
+    "date": "2025-07-17",
+    "level": 0.1217
+   },
+   {
+    "date": "2025-07-18",
+    "level": 0.4198
+   },
+   {
+    "date": "2025-07-21",
+    "level": 0.2332
+   },
+   {
+    "date": "2025-07-22",
+    "level": 0.0819
+   },
+   {
+    "date": "2025-07-23",
+    "level": 0.0835
+   },
+   {
+    "date": "2025-07-24",
+    "level": 0.2548
+   },
+   {
+    "date": "2025-07-25",
+    "level": 0.437
+   },
+   {
+    "date": "2025-07-28",
+    "level": 0.8209
+   },
+   {
+    "date": "2025-07-29",
+    "level": 0.7142
+   },
+   {
+    "date": "2025-07-30",
+    "level": 0.5315
+   },
+   {
+    "date": "2025-07-31",
+    "level": 0.406
+   },
+   {
+    "date": "2025-08-01",
+    "level": 0.3337
+   },
+   {
+    "date": "2025-08-04",
+    "level": 0.4096
+   },
+   {
+    "date": "2025-08-05",
+    "level": 0.8045
+   },
+   {
+    "date": "2025-08-06",
+    "level": 0.7394
+   },
+   {
+    "date": "2025-08-07",
+    "level": 0.224
+   },
+   {
+    "date": "2025-08-08",
+    "level": 0.6119
+   },
+   {
+    "date": "2025-08-11",
+    "level": 0.4109
+   },
+   {
+    "date": "2025-08-12",
+    "level": 0.62
+   },
+   {
+    "date": "2025-08-13",
+    "level": 0.9307
+   },
+   {
+    "date": "2025-08-14",
+    "level": 0.3383
+   },
+   {
+    "date": "2025-08-15",
+    "level": 0.3648
+   },
+   {
+    "date": "2025-08-18",
+    "level": 0.431
+   },
+   {
+    "date": "2025-08-19",
+    "level": 0.8173
+   },
+   {
+    "date": "2025-08-20",
+    "level": 0.4806
+   },
+   {
+    "date": "2025-08-21",
+    "level": 0.4784
+   },
+   {
+    "date": "2025-08-22",
+    "level": 0.4788
+   },
+   {
+    "date": "2025-08-25",
+    "level": 0.6129
+   },
+   {
+    "date": "2025-08-26",
+    "level": 0.4429
+   },
+   {
+    "date": "2025-08-27",
+    "level": 0.2954
+   },
+   {
+    "date": "2025-08-28",
+    "level": 0.3259
+   },
+   {
+    "date": "2025-08-29",
+    "level": 0.2138
+   },
+   {
+    "date": "2025-09-01",
+    "level": 0.1588
+   },
+   {
+    "date": "2025-09-02",
+    "level": 0.3135
+   },
+   {
+    "date": "2025-09-03",
+    "level": 0.1472
+   },
+   {
+    "date": "2025-09-04",
+    "level": 0.1948
+   },
+   {
+    "date": "2025-09-05",
+    "level": 0.3436
+   },
+   {
+    "date": "2025-09-08",
+    "level": 0.1234
+   },
+   {
+    "date": "2025-09-09",
+    "level": 0.1447
+   },
+   {
+    "date": "2025-09-10",
+    "level": 0.6155
+   },
+   {
+    "date": "2025-09-11",
+    "level": 0.3184
+   },
+   {
+    "date": "2025-09-12",
+    "level": 0.3271
+   },
+   {
+    "date": "2025-09-15",
+    "level": 0.6378
+   },
+   {
+    "date": "2025-09-16",
+    "level": 0.5934
+   },
+   {
+    "date": "2025-09-17",
+    "level": 0.4527
+   },
+   {
+    "date": "2025-09-18",
+    "level": 0.2694
+   },
+   {
+    "date": "2025-09-19",
+    "level": 0.3809
+   },
+   {
+    "date": "2025-09-22",
+    "level": 0.2579
+   },
+   {
+    "date": "2025-09-23",
+    "level": 0.4068
+   },
+   {
+    "date": "2025-09-24",
+    "level": 0.6678
+   },
+   {
+    "date": "2025-09-25",
+    "level": 0.4681
+   },
+   {
+    "date": "2025-09-26",
+    "level": 0.5068
+   },
+   {
+    "date": "2025-09-29",
+    "level": 0.108
+   },
+   {
+    "date": "2025-09-30",
+    "level": 0.1202
+   },
+   {
+    "date": "2025-10-01",
+    "level": 0.4131
+   },
+   {
+    "date": "2025-10-02",
+    "level": 0.0285
+   },
+   {
+    "date": "2025-10-03",
+    "level": 0.158
+   },
+   {
+    "date": "2025-10-06",
+    "level": 0.2129
+   },
+   {
+    "date": "2025-10-07",
+    "level": 0.1882
+   },
+   {
+    "date": "2025-10-08",
+    "level": 0.4429
+   },
+   {
+    "date": "2025-10-09",
+    "level": 0.13
+   },
+   {
+    "date": "2025-10-10",
+    "level": 0.5473
+   },
+   {
+    "date": "2025-10-13",
+    "level": 0.5257
+   },
+   {
+    "date": "2025-10-14",
+    "level": 0.5348
+   },
+   {
+    "date": "2025-10-15",
+    "level": 0.1704
+   },
+   {
+    "date": "2025-10-16",
+    "level": 0.5207
+   },
+   {
+    "date": "2025-10-17",
+    "level": 0.3504
+   },
+   {
+    "date": "2025-10-20",
+    "level": 0.307
+   },
+   {
+    "date": "2025-10-21",
+    "level": 0.523
+   },
+   {
+    "date": "2025-10-22",
+    "level": 0.9009
+   },
+   {
+    "date": "2025-10-23",
+    "level": 0.8689
+   },
+   {
+    "date": "2025-10-24",
+    "level": 0.8556
+   },
+   {
+    "date": "2025-10-27",
+    "level": 0.7729
+   },
+   {
+    "date": "2025-10-28",
+    "level": 0.3724
+   },
+   {
+    "date": "2025-10-29",
+    "level": 0.397
+   },
+   {
+    "date": "2025-10-30",
+    "level": 0.1956
+   },
+   {
+    "date": "2025-10-31",
+    "level": 0.449
+   },
+   {
+    "date": "2025-11-03",
+    "level": 0.5899
+   },
+   {
+    "date": "2025-11-04",
+    "level": 0.4265
+   },
+   {
+    "date": "2025-11-05",
+    "level": 0.5928
+   },
+   {
+    "date": "2025-11-06",
+    "level": 0.1477
+   },
+   {
+    "date": "2025-11-07",
+    "level": 0.4048
+   },
+   {
+    "date": "2025-11-10",
+    "level": 0.2569
+   },
+   {
+    "date": "2025-11-11",
+    "level": 0.3389
+   },
+   {
+    "date": "2025-11-12",
+    "level": 0.0499
+   },
+   {
+    "date": "2025-11-13",
+    "level": 0.2223
+   },
+   {
+    "date": "2025-11-14",
+    "level": 0.0526
+   },
+   {
+    "date": "2025-11-17",
+    "level": 0.1027
+   },
+   {
+    "date": "2025-11-18",
+    "level": 0.0866
+   },
+   {
+    "date": "2025-11-19",
+    "level": 0.2646
+   },
+   {
+    "date": "2025-11-20",
+    "level": 0.224
+   },
+   {
+    "date": "2025-11-21",
+    "level": 0.3244
+   },
+   {
+    "date": "2025-11-24",
+    "level": 0.3819
+   },
+   {
+    "date": "2025-11-25",
+    "level": 0.4163
+   },
+   {
+    "date": "2025-11-26",
+    "level": 0.0319
+   },
+   {
+    "date": "2025-11-27",
+    "level": 0.3485
+   },
+   {
+    "date": "2025-11-28",
+    "level": 0.3162
+   },
+   {
+    "date": "2025-12-01",
+    "level": 0.2772
+   },
+   {
+    "date": "2025-12-02",
+    "level": 0.5926
+   },
+   {
+    "date": "2025-12-03",
+    "level": 0.9143
+   },
+   {
+    "date": "2025-12-04",
+    "level": 0.5841
+   },
+   {
+    "date": "2025-12-05",
+    "level": 0.2791
+   },
+   {
+    "date": "2025-12-08",
+    "level": 0.1728
+   },
+   {
+    "date": "2025-12-09",
+    "level": 0.518
+   },
+   {
+    "date": "2025-12-10",
+    "level": 0.2458
+   },
+   {
+    "date": "2025-12-11",
+    "level": 0.2571
+   },
+   {
+    "date": "2025-12-12",
+    "level": 0.2164
+   },
+   {
+    "date": "2025-12-15",
+    "level": 0.44
+   },
+   {
+    "date": "2025-12-16",
+    "level": 0.348
+   },
+   {
+    "date": "2025-12-17",
+    "level": 0.583
+   },
+   {
+    "date": "2025-12-18",
+    "level": 0.6323
+   },
+   {
+    "date": "2025-12-19",
+    "level": 0.3555
+   },
+   {
+    "date": "2025-12-22",
+    "level": 0.023
+   },
+   {
+    "date": "2025-12-23",
+    "level": 0.2983
+   },
+   {
+    "date": "2025-12-24",
+    "level": 0.7584
+   },
+   {
+    "date": "2025-12-25",
+    "level": 0.8531
+   },
+   {
+    "date": "2025-12-26",
+    "level": 0.7378
+   },
+   {
+    "date": "2025-12-29",
+    "level": 0.3763
+   },
+   {
+    "date": "2025-12-30",
+    "level": 0.3352
+   },
+   {
+    "date": "2025-12-31",
+    "level": 0.197
+   },
+   {
+    "date": "2026-01-01",
+    "level": 0.0751
+   },
+   {
+    "date": "2026-01-02",
+    "level": 0.3157
+   },
+   {
+    "date": "2026-01-05",
+    "level": 0.17
+   },
+   {
+    "date": "2026-01-06",
+    "level": 0.0085
+   },
+   {
+    "date": "2026-01-07",
+    "level": 0.0802
+   },
+   {
+    "date": "2026-01-08",
+    "level": 0.4002
+   },
+   {
+    "date": "2026-01-09",
+    "level": 0.5579
+   },
+   {
+    "date": "2026-01-12",
+    "level": 0.3101
+   },
+   {
+    "date": "2026-01-13",
+    "level": 0.504
+   },
+   {
+    "date": "2026-01-14",
+    "level": 0.5272
+   },
+   {
+    "date": "2026-01-15",
+    "level": 0.1665
+   },
+   {
+    "date": "2026-01-16",
+    "level": 0.1203
+   },
+   {
+    "date": "2026-01-19",
+    "level": 0.3815
+   },
+   {
+    "date": "2026-01-20",
+    "level": 0.5018
+   },
+   {
+    "date": "2026-01-21",
+    "level": 0.4143
+   },
+   {
+    "date": "2026-01-22",
+    "level": 0.5649
+   },
+   {
+    "date": "2026-01-23",
+    "level": 0.4849
+   },
+   {
+    "date": "2026-01-26",
+    "level": 0.1804
+   },
+   {
+    "date": "2026-01-27",
+    "level": 0.2364
+   },
+   {
+    "date": "2026-01-28",
+    "level": 0.4778
+   },
+   {
+    "date": "2026-01-29",
+    "level": 0.3775
+   },
+   {
+    "date": "2026-01-30",
+    "level": 0.4262
+   },
+   {
+    "date": "2026-02-02",
+    "level": 0.5275
+   },
+   {
+    "date": "2026-02-03",
+    "level": 0.1861
+   },
+   {
+    "date": "2026-02-04",
+    "level": 0.2121
+   },
+   {
+    "date": "2026-02-05",
+    "level": 0.2564
+   },
+   {
+    "date": "2026-02-06",
+    "level": 0.2636
+   },
+   {
+    "date": "2026-02-09",
+    "level": 0.0376
+   },
+   {
+    "date": "2026-02-10",
+    "level": 0.3239
+   },
+   {
+    "date": "2026-02-11",
+    "level": 0.1344
+   },
+   {
+    "date": "2026-02-12",
+    "level": 0.3196
+   },
+   {
+    "date": "2026-02-13",
+    "level": 0.6448
+   },
+   {
+    "date": "2026-02-16",
+    "level": 0.5293
+   },
+   {
+    "date": "2026-02-17",
+    "level": 0.3713
+   },
+   {
+    "date": "2026-02-18",
+    "level": 0.6599
+   },
+   {
+    "date": "2026-02-19",
+    "level": 0.7025
+   },
+   {
+    "date": "2026-02-20",
+    "level": 0.3105
+   },
+   {
+    "date": "2026-02-23",
+    "level": 0.3621
+   },
+   {
+    "date": "2026-02-24",
+    "level": 0.1946
+   },
+   {
+    "date": "2026-02-25",
+    "level": 0.4767
+   },
+   {
+    "date": "2026-02-26",
+    "level": 0.4176
+   },
+   {
+    "date": "2026-02-27",
+    "level": 0.3166
+   },
+   {
+    "date": "2026-03-02",
+    "level": 0.3458
+   },
+   {
+    "date": "2026-03-03",
+    "level": 0.1756
+   },
+   {
+    "date": "2026-03-04",
+    "level": 0.4589
+   },
+   {
+    "date": "2026-03-05",
+    "level": 0.3781
+   },
+   {
+    "date": "2026-03-06",
+    "level": 0.4963
+   },
+   {
+    "date": "2026-03-09",
+    "level": 0.7316
+   },
+   {
+    "date": "2026-03-10",
+    "level": 0.4056
+   },
+   {
+    "date": "2026-03-11",
+    "level": 0.3689
+   },
+   {
+    "date": "2026-03-12",
+    "level": 0.2574
+   },
+   {
+    "date": "2026-03-13",
+    "level": 0.3138
+   },
+   {
+    "date": "2026-03-16",
+    "level": 0.0702
+   },
+   {
+    "date": "2026-03-17",
+    "level": 0.1385
+   },
+   {
+    "date": "2026-03-18",
+    "level": 0.2587
+   },
+   {
+    "date": "2026-03-19",
+    "level": 0.2278
+   },
+   {
+    "date": "2026-03-20",
+    "level": 0.1734
+   },
+   {
+    "date": "2026-03-23",
+    "level": 0.454
+   },
+   {
+    "date": "2026-03-24",
+    "level": 0.3973
+   },
+   {
+    "date": "2026-03-25",
+    "level": 0.1734
+   },
+   {
+    "date": "2026-03-26",
+    "level": 0.1112
+   },
+   {
+    "date": "2026-03-27",
+    "level": 0.3948
+   },
+   {
+    "date": "2026-03-30",
+    "level": 0.2901
+   },
+   {
+    "date": "2026-03-31",
+    "level": 0.4033
+   },
+   {
+    "date": "2026-04-01",
+    "level": 0.6177
+   },
+   {
+    "date": "2026-04-02",
+    "level": 0.8293
+   },
+   {
+    "date": "2026-04-03",
+    "level": 0.4701
+   },
+   {
+    "date": "2026-04-06",
+    "level": 0.374
+   },
+   {
+    "date": "2026-04-07",
+    "level": 0.6137
+   },
+   {
+    "date": "2026-04-08",
+    "level": 0.3338
+   },
+   {
+    "date": "2026-04-09",
+    "level": 0.3313
+   },
+   {
+    "date": "2026-04-10",
+    "level": 0.5672
+   },
+   {
+    "date": "2026-04-13",
+    "level": 0.1969
+   },
+   {
+    "date": "2026-04-14",
+    "level": 0.2057
+   },
+   {
+    "date": "2026-04-15",
+    "level": 0.058
+   },
+   {
+    "date": "2026-04-16",
+    "level": 0.3048
+   },
+   {
+    "date": "2026-04-17",
+    "level": 0.4219
+   },
+   {
+    "date": "2026-04-20",
+    "level": 0.6344
+   },
+   {
+    "date": "2026-04-21",
+    "level": 0.5872
+   },
+   {
+    "date": "2026-04-22",
+    "level": 0.4814
+   },
+   {
+    "date": "2026-04-23",
+    "level": 0.5642
+   },
+   {
+    "date": "2026-04-24",
+    "level": 0.812
+   },
+   {
+    "date": "2026-04-27",
+    "level": 0.4019
+   },
+   {
+    "date": "2026-04-28",
+    "level": 0.5671
+   },
+   {
+    "date": "2026-04-29",
+    "level": 0.2872
+   },
+   {
+    "date": "2026-04-30",
+    "level": 0.3538
+   },
+   {
+    "date": "2026-05-01",
+    "level": 0.662
+   },
+   {
+    "date": "2026-05-04",
+    "level": 0.5989
+   },
+   {
+    "date": "2026-05-05",
+    "level": 0.761
+   },
+   {
+    "date": "2026-05-06",
+    "level": 0.6796
+   },
+   {
+    "date": "2026-05-07",
+    "level": 0.592
+   },
+   {
+    "date": "2026-05-08",
+    "level": 0.8089
+   },
+   {
+    "date": "2026-05-11",
+    "level": 0.5733
+   },
+   {
+    "date": "2026-05-12",
+    "level": 0.8325
+   },
+   {
+    "date": "2026-05-13",
+    "level": 0.3453
+   },
+   {
+    "date": "2026-05-14",
+    "level": 0.2685
+   },
+   {
+    "date": "2026-05-15",
+    "level": 0.0245
+   },
+   {
+    "date": "2026-05-18",
+    "level": 0.4313
+   },
+   {
+    "date": "2026-05-19",
+    "level": 0.2768
+   },
+   {
+    "date": "2026-05-20",
+    "level": 0.333
+   },
+   {
+    "date": "2026-05-21",
+    "level": 0.4149
+   },
+   {
+    "date": "2026-05-22",
+    "level": 0.1549
+   },
+   {
+    "date": "2026-05-25",
+    "level": 0.6035
+   },
+   {
+    "date": "2026-05-26",
+    "level": 0.124
+   },
+   {
+    "date": "2026-05-27",
+    "level": 0.6276
+   },
+   {
+    "date": "2026-05-28",
+    "level": 0.3623
+   },
+   {
+    "date": "2026-05-29",
+    "level": 0.167
+   },
+   {
+    "date": "2026-06-01",
+    "level": 0.666
+   },
+   {
+    "date": "2026-06-02",
+    "level": 0.5438
+   },
+   {
+    "date": "2026-06-03",
+    "level": 0.3282
+   },
+   {
+    "date": "2026-06-04",
+    "level": 0.1011
+   },
+   {
+    "date": "2026-06-05",
+    "level": 0.1977
+   },
+   {
+    "date": "2026-06-08",
+    "level": 0.3205
+   },
+   {
+    "date": "2026-06-09",
+    "level": 0.3209
+   },
+   {
+    "date": "2026-06-10",
+    "level": 0.1533
+   },
+   {
+    "date": "2026-06-11",
+    "level": 0.1559
+   },
+   {
+    "date": "2026-06-12",
+    "level": 0.4132
+   },
+   {
+    "date": "2026-06-15",
+    "level": 0.4633
+   },
+   {
+    "date": "2026-06-16",
+    "level": 0.8311
+   },
+   {
+    "date": "2026-06-17",
+    "level": 0.6481
+   },
+   {
+    "date": "2026-06-18",
+    "level": 0.3987
+   },
+   {
+    "date": "2026-06-19",
+    "level": 0.7883
+   },
+   {
+    "date": "2026-06-22",
+    "level": 0.8978
+   },
+   {
+    "date": "2026-06-23",
+    "level": 0.4315
+   },
+   {
+    "date": "2026-06-24",
+    "level": 0.1696
+   },
+   {
+    "date": "2026-06-25",
+    "level": 0.0252
+   },
+   {
+    "date": "2026-06-26",
+    "level": 0.2856
+   },
+   {
+    "date": "2026-06-29",
+    "level": 0.7001
+   },
+   {
+    "date": "2026-06-30",
+    "level": 0.4038
+   }
+  ],
+  "method": {
+   "statistic": "ewma",
+   "reference": 0.4,
+   "clip": 2.0,
+   "cap": 10.0,
+   "alert_rate": 0.01,
+   "in_risk_score": false,
+   "semantics": "accumulated deviation relative to the alert limit (alert at 1.00); not a probability and not a forecast"
   }
  },
  "news": {
@@ -13325,6 +14352,7 @@
    "trading_date": "2026-06-30",
    "timestamp": "2026-06-30T03:45:00Z",
    "anomaly_score": 0.07,
+   "score_status": "scored",
    "severity": "LOW",
    "is_anomaly": false,
    "scores": {
@@ -13359,7 +14387,16 @@
     "session_close": "2026-06-30T10:00:00Z"
    },
    "best_score": 0.0,
-   "matches": []
+   "matches": [],
+   "agreement": {
+    "state": "market_only",
+    "label": "No aligned news was found for this session",
+    "sentiment": null,
+    "articles_scored": 0,
+    "return": -0.000955,
+    "explanation": "No aligned news was found for this session.",
+    "interpretation": "Compares directions only; it does not show that the news caused or should have caused the move."
+   }
   },
   "risk": {
    "score": 6.3,
@@ -13421,6 +14458,9 @@
      "available": true
     }
    ],
+   "max_reachable": 55.0,
+   "max_reachable_level": "ELEVATED",
+   "max_reachable_reason": "no_news_context",
    "method": "weighted sum with context terms gated by the anomaly score (ML Pipeline \u00a727 + documented gate); weights are uncalibrated defaults",
    "disclaimer": "Analytical signal only; not a price prediction or financial advice."
   },
@@ -13428,6 +14468,16 @@
   "window": {
    "start": "2026-06-29T03:45:00Z",
    "end": "2026-06-30T22:00:00Z"
+  },
+  "escalation": {
+   "level": 0.4038,
+   "stage": "quiet",
+   "driver": null,
+   "driver_label": null,
+   "signal_group": null,
+   "started": null,
+   "observations": null,
+   "explanation": "No build-up of unusual behaviour over several observations."
   },
   "evidence": [
    {
@@ -13440,7 +14490,7 @@
     "provenance": {
      "provider": "aventra_demo_dataset",
      "provider_symbol": "DEMO",
-     "fetched_at": "2026-09-27T18:19:53Z",
+     "fetched_at": "2026-12-23T18:24:27Z",
      "currency": "INR",
      "adjusted": false,
      "value_kind": "price",
@@ -13459,7 +14509,7 @@
     "provenance": {
      "provider": "aventra_demo_dataset",
      "provider_symbol": "DEMO",
-     "fetched_at": "2026-09-27T18:19:53Z",
+     "fetched_at": "2026-12-23T18:24:27Z",
      "currency": "INR",
      "adjusted": false,
      "value_kind": "price",
@@ -13496,10 +14546,30 @@
    "signals": [
     "20-day volatility 2.16% versus a baseline of 1.15%; robust z = +12.5."
    ],
+   "build_up": "No build-up of unusual behaviour over several observations.",
    "news": "No asset-linked news was found inside the analysis window.",
+   "agreement": "No aligned news was found for this session.",
    "timing": "Not applicable.",
    "why": "Risk 6/100 (LOW); largest contributions: fingerprint 4.0, anomaly 1.8, confidence 0.6.",
    "caveat": "Signals are temporally aligned; this does not show that any article caused the price movement."
+  },
+  "attribution": {
+   "status": "ok",
+   "explains": "ensemble_score",
+   "score": 0.07,
+   "base": 0.0,
+   "sum_of_contributions": 0.07,
+   "contributions": [
+    {
+     "group": "volatility",
+     "label": "20-period volatility",
+     "value": 0.07,
+     "percent": 100.0,
+     "effect": "raises"
+    }
+   ],
+   "method": "exact Shapley values over 6 behaviour groups; background = training median",
+   "reason": null
   }
  },
  "events": [
@@ -13511,6 +14581,7 @@
     "trading_date": "2026-06-15",
     "timestamp": "2026-06-15T03:45:00Z",
     "anomaly_score": 0.9405,
+    "score_status": "scored",
     "severity": "CRITICAL",
     "is_anomaly": true,
     "scores": {
@@ -13675,7 +14746,16 @@
      "model": "sentence-transformers/all-MiniLM-L6-v2",
      "status": "not_loaded"
     },
-    "interpretation": "Scores measure temporal alignment and asset match between signals; they do not establish causation."
+    "interpretation": "Scores measure temporal alignment and asset match between signals; they do not establish causation.",
+    "agreement": {
+     "state": "mixed_news",
+     "label": "Aligned articles point in different directions",
+     "sentiment": -0.0879,
+     "articles_scored": 2,
+     "return": -0.067998,
+     "explanation": "Aligned articles point in different directions.",
+     "interpretation": "Compares directions only; it does not show that the news caused or should have caused the move."
+    }
    },
    "risk": {
     "score": 89.3,
@@ -13737,6 +14817,9 @@
       "available": true
      }
     ],
+    "max_reachable": 100.0,
+    "max_reachable_level": "HIGH",
+    "max_reachable_reason": null,
     "method": "weighted sum with context terms gated by the anomaly score (ML Pipeline \u00a727 + documented gate); weights are uncalibrated defaults",
     "disclaimer": "Analytical signal only; not a price prediction or financial advice."
    },
@@ -13745,12 +14828,22 @@
     "start": "2026-06-14T03:45:00Z",
     "end": "2026-06-15T22:00:00Z"
    },
+   "escalation": {
+    "level": 0.4633,
+    "stage": "quiet",
+    "driver": null,
+    "driver_label": null,
+    "signal_group": null,
+    "started": null,
+    "observations": null,
+    "explanation": "No build-up of unusual behaviour over several observations."
+   },
    "evidence": [
     {
      "timestamp": "2026-06-15T04:35:00Z",
      "type": "news",
      "signal": "news_article",
-     "description": "Aventra Demo Asset shares fall sharply after regulator opens investigation into accounting practices \u2014 Aventra Demo Newswire (synthetic) (published during the trading session; category: Fraud / Investigation).",
+     "description": "Aventra Demo Asset shares fall sharply after regulator opens investigation into accounting practices (Aventra Demo Newswire (synthetic); published during the trading session; category: Fraud / Investigation).",
      "value": 1.0,
      "source": "news:Aventra Demo Newswire (synthetic)",
      "url": null,
@@ -13804,7 +14897,7 @@
      "timestamp": "2026-06-15T08:10:00Z",
      "type": "news",
      "signal": "news_article",
-     "description": "Aventra Demo Asset says it will cooperate fully with regulator's probe \u2014 Aventra Demo Newswire (synthetic) (published during the trading session; category: Fraud / Investigation).",
+     "description": "Aventra Demo Asset says it will cooperate fully with regulator's probe (Aventra Demo Newswire (synthetic); published during the trading session; category: Fraud / Investigation).",
      "value": 1.0,
      "source": "news:Aventra Demo Newswire (synthetic)",
      "url": null,
@@ -13864,7 +14957,7 @@
      "provenance": {
       "provider": "aventra_demo_dataset",
       "provider_symbol": "DEMO",
-      "fetched_at": "2026-09-27T18:19:53Z",
+      "fetched_at": "2026-12-23T18:24:27Z",
       "currency": "INR",
       "adjusted": false,
       "value_kind": "price",
@@ -13883,7 +14976,7 @@
      "provenance": {
       "provider": "aventra_demo_dataset",
       "provider_symbol": "DEMO",
-      "fetched_at": "2026-09-27T18:19:53Z",
+      "fetched_at": "2026-12-23T18:24:27Z",
       "currency": "INR",
       "adjusted": false,
       "value_kind": "price",
@@ -13902,7 +14995,7 @@
      "provenance": {
       "provider": "aventra_demo_dataset",
       "provider_symbol": "DEMO",
-      "fetched_at": "2026-09-27T18:19:53Z",
+      "fetched_at": "2026-12-23T18:24:27Z",
       "currency": "INR",
       "adjusted": false,
       "value_kind": "price",
@@ -13921,7 +15014,7 @@
      "provenance": {
       "provider": "aventra_demo_dataset",
       "provider_symbol": "DEMO",
-      "fetched_at": "2026-09-27T18:19:53Z",
+      "fetched_at": "2026-12-23T18:24:27Z",
       "currency": "INR",
       "adjusted": false,
       "value_kind": "price",
@@ -13940,12 +15033,25 @@
      "provenance": {
       "provider": "aventra_demo_dataset",
       "provider_symbol": "DEMO",
-      "fetched_at": "2026-09-27T18:19:53Z",
+      "fetched_at": "2026-12-23T18:24:27Z",
       "currency": "INR",
       "adjusted": false,
       "value_kind": "price",
       "stale": false,
       "derived": "heuristic ensemble (not a probability)"
+     },
+     "gap_minutes_from_previous": 0.0
+    },
+    {
+     "timestamp": "2026-06-15T10:00:00Z",
+     "type": "correlation",
+     "signal": "cross_source_agreement",
+     "description": "Aligned articles point in different directions.",
+     "value": -0.0879,
+     "source": "aventra:agreement",
+     "provenance": {
+      "state": "mixed_news",
+      "articles_scored": 2
      },
      "gap_minutes_from_previous": 0.0
     },
@@ -13980,13 +15086,5167 @@
      "Volume 5,378,183 was 4.5\u00d7 the baseline median (1,199,998); robust z = +7.3.",
      "Daily return -6.80% versus a typical +0.07%; robust z = -5.0."
     ],
+    "build_up": "No build-up of unusual behaviour over several observations.",
     "news": "2 article(s) about the asset were published inside the analysis window; the best-aligned was \u201cAventra Demo Asset shares fall sharply after regulator opens investigation into accounting practices\u201d.",
+    "agreement": "Aligned articles point in different directions.",
     "timing": "The best-aligned article was published during the trading session.",
     "why": "Risk 89/100 (HIGH); largest contributions: anomaly 23.5, correlation 18.4, fingerprint 16.6.",
     "caveat": "Signals are temporally aligned; this does not show that any article caused the price movement."
+   },
+   "attribution": {
+    "status": "ok",
+    "explains": "ensemble_score",
+    "score": 0.9405,
+    "base": 0.0,
+    "sum_of_contributions": 0.9405,
+    "contributions": [
+     {
+      "group": "return",
+      "label": "Price return",
+      "value": 0.2609,
+      "percent": 27.7,
+      "effect": "raises"
+     },
+     {
+      "group": "range",
+      "label": "Intraday range",
+      "value": 0.2531,
+      "percent": 26.9,
+      "effect": "raises"
+     },
+     {
+      "group": "volume",
+      "label": "Trading volume",
+      "value": 0.249,
+      "percent": 26.5,
+      "effect": "raises"
+     },
+     {
+      "group": "volatility",
+      "label": "20-period volatility",
+      "value": 0.0971,
+      "percent": 10.3,
+      "effect": "raises"
+     },
+     {
+      "group": "gap",
+      "label": "Opening gap",
+      "value": 0.0709,
+      "percent": 7.6,
+      "effect": "raises"
+     },
+     {
+      "group": "trend",
+      "label": "Trend and momentum",
+      "value": 0.0094,
+      "percent": 1.0,
+      "effect": "raises"
+     }
+    ],
+    "method": "exact Shapley values over 6 behaviour groups; background = training median",
+    "reason": null
    }
   }
  ],
+ "adaptive": {
+  "status": "ok",
+  "reason": null,
+  "version": "adaptive-v1",
+  "validated": false,
+  "notice": "Additional signals. They do not change the anomaly score, the 0.65 threshold or the risk score.",
+  "verdict": {
+   "state": "turbulent_usual",
+   "headline": "The market is turbulent, but Aventra Synthetic Test Asset is within its adjusted range.",
+   "detail": "20-day volatility is higher than on 100 % of the previous 250 days. The score 0.07 is below today's limit of 0.39.",
+   "tone": "warning"
+  },
+  "current": {
+   "date": "2026-06-30",
+   "in_progress": false,
+   "score": 0.07,
+   "score_status": "scored",
+   "fixed_limit": 0.65,
+   "limit": 0.3861,
+   "base_quantile": 0.3357,
+   "ewma_return_z": -0.05,
+   "triggers": []
+  },
+  "regime": {
+   "label": "turbulent",
+   "volatility_rank": 1.0,
+   "volatility": 0.021695,
+   "observations": 250,
+   "limit_factor": 1.15,
+   "macro": {
+    "source": null,
+    "name": null,
+    "date": null,
+    "value": null,
+    "rank": null,
+    "attribution": null,
+    "reason": "The synthetic test instrument has no macroeconomic context.",
+    "used_in_limit": false,
+    "status": "not_available"
+   }
+  },
+  "limit_method": {
+   "alpha": 0.02,
+   "regime_gain": 0.15,
+   "floor": 0.35,
+   "cap": 0.9,
+   "window": 250,
+   "min_history": 120,
+   "settings_source": "provisional",
+   "window_days": 250,
+   "fixed_flags": 1,
+   "adaptive_flags": 4,
+   "only_fixed": 0,
+   "only_adaptive": 3,
+   "alarm_share": 0.016,
+   "target_share": 0.02
+  },
+  "deviations": {
+   "status": "ok",
+   "beyond_count": 0,
+   "consensus_min": 2,
+   "excluded_dimensions": [],
+   "metrics": [
+    {
+     "name": "mahalanobis",
+     "label": "Mahalanobis distance",
+     "status": "ok",
+     "value": 5.4667,
+     "percentile": 0.956,
+     "limit": 8.1809,
+     "beyond_limit": false,
+     "note": "Distance from the asset's normal centre, allowing for how its signals move together."
+    },
+    {
+     "name": "cosine",
+     "label": "Cosine dissimilarity",
+     "status": "ok",
+     "value": 0.3949,
+     "percentile": 0.988,
+     "limit": 0.4429,
+     "beyond_limit": false,
+     "note": "Compares the mix of deviations, not their size. Noisy on quiet days."
+    },
+    {
+     "name": "vae",
+     "label": "Autoencoder reconstruction error",
+     "status": "ok",
+     "value": 0.1444,
+     "percentile": 0.852,
+     "limit": 0.329,
+     "beyond_limit": false,
+     "note": "How badly a variational autoencoder trained on earlier days reproduces this day."
+    }
+   ],
+   "mahalanobis_contributions": [
+    {
+     "feature": "volatility_20",
+     "label": "20-period volatility",
+     "value": 28.5083,
+     "percent": 95.3,
+     "effect": "raises"
+    },
+    {
+     "feature": "range_pct",
+     "label": "Intraday range",
+     "value": 0.784,
+     "percent": 2.6,
+     "effect": "raises"
+    },
+    {
+     "feature": "gap_pct",
+     "label": "Opening gap",
+     "value": 0.4055,
+     "percent": 1.3,
+     "effect": "raises"
+    },
+    {
+     "feature": "log_volume",
+     "label": "Trading volume",
+     "value": 0.2085,
+     "percent": 0.7,
+     "effect": "raises"
+    },
+    {
+     "feature": "return_1",
+     "label": "Daily return",
+     "value": -0.0215,
+     "percent": 0.1,
+     "effect": "lowers"
+    }
+   ],
+   "vae_model": {
+    "model_version": "0.1.0+2025-07-15",
+    "n_train": 290,
+    "latent": 2,
+    "seed": 42,
+    "loaded_from_artifact": false
+   }
+  },
+  "trajectory": {
+   "status": "ok",
+   "reason": null,
+   "axes": [
+    {
+     "label": "20-period volatility + range",
+     "explained": 0.351
+    },
+    {
+     "label": "Range + return",
+     "explained": 0.202
+    }
+   ],
+   "region": {
+    "cx": 0.0,
+    "cy": 0.0,
+    "rx": 4.1635,
+    "ry": 3.1571,
+    "share": 0.95
+   },
+   "plane_share": 0.928
+  },
+  "series": [
+   {
+    "date": "2025-07-16",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.496,
+    "ewma_return_z": 0.49,
+    "x": -1.055,
+    "y": -0.855,
+    "outside": false,
+    "mahalanobis_percentile": 0.0706,
+    "cosine_percentile": 0.1059,
+    "vae_percentile": 0.06,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-17",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.516,
+    "ewma_return_z": 0.01,
+    "x": -1.271,
+    "y": -0.866,
+    "outside": false,
+    "mahalanobis_percentile": 0.3567,
+    "cosine_percentile": 0.538,
+    "vae_percentile": 0.536,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-18",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.488,
+    "ewma_return_z": 1.37,
+    "x": -0.305,
+    "y": 0.15,
+    "outside": false,
+    "mahalanobis_percentile": 0.6512,
+    "cosine_percentile": 0.5756,
+    "vae_percentile": 0.82,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-21",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.568,
+    "ewma_return_z": -1.49,
+    "x": -0.199,
+    "y": 1.38,
+    "outside": false,
+    "mahalanobis_percentile": 0.7514,
+    "cosine_percentile": 0.6185,
+    "vae_percentile": 0.94,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-22",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.676,
+    "ewma_return_z": -0.34,
+    "x": -0.684,
+    "y": -0.439,
+    "outside": false,
+    "mahalanobis_percentile": 0.3448,
+    "cosine_percentile": 0.8966,
+    "vae_percentile": 0.46,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-23",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.648,
+    "ewma_return_z": 0.35,
+    "x": -0.954,
+    "y": -1.291,
+    "outside": false,
+    "mahalanobis_percentile": 0.4571,
+    "cosine_percentile": 0.6571,
+    "vae_percentile": 0.68,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-24",
+    "score": 0.2182,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.62,
+    "ewma_return_z": 0.74,
+    "x": -0.609,
+    "y": -1.548,
+    "outside": false,
+    "mahalanobis_percentile": 0.8693,
+    "cosine_percentile": 0.8864,
+    "vae_percentile": 0.98,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-25",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.596,
+    "ewma_return_z": -0.32,
+    "x": -1.518,
+    "y": -0.697,
+    "outside": false,
+    "mahalanobis_percentile": 0.5085,
+    "cosine_percentile": 0.2881,
+    "vae_percentile": 0.66,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-28",
+    "score": 0.0016,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.392,
+    "ewma_return_z": 0.72,
+    "x": -0.934,
+    "y": 0.208,
+    "outside": false,
+    "mahalanobis_percentile": 0.6966,
+    "cosine_percentile": 0.4045,
+    "vae_percentile": 0.82,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-29",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.392,
+    "ewma_return_z": 0.49,
+    "x": -1.32,
+    "y": -0.44,
+    "outside": false,
+    "mahalanobis_percentile": 0.2905,
+    "cosine_percentile": 0.0447,
+    "vae_percentile": 0.348,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-30",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.408,
+    "ewma_return_z": 1.43,
+    "x": -1.629,
+    "y": -0.363,
+    "outside": false,
+    "mahalanobis_percentile": 0.5611,
+    "cosine_percentile": 0.3389,
+    "vae_percentile": 0.616,
+    "triggers": []
+   },
+   {
+    "date": "2025-07-31",
+    "score": 0.0191,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.284,
+    "ewma_return_z": 0.28,
+    "x": -3.6,
+    "y": -0.098,
+    "outside": false,
+    "mahalanobis_percentile": 0.7845,
+    "cosine_percentile": 0.674,
+    "vae_percentile": 0.352,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-01",
+    "score": 0.1392,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.008,
+    "ewma_return_z": 0.28,
+    "x": -3.645,
+    "y": 0.362,
+    "outside": false,
+    "mahalanobis_percentile": 0.956,
+    "cosine_percentile": 0.5659,
+    "vae_percentile": 0.916,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-04",
+    "score": 0.0208,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.0,
+    "ewma_return_z": 0.22,
+    "x": -3.696,
+    "y": -0.691,
+    "outside": false,
+    "mahalanobis_percentile": 0.8525,
+    "cosine_percentile": 0.2951,
+    "vae_percentile": 0.916,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-05",
+    "score": 0.1035,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.0,
+    "ewma_return_z": 0.76,
+    "x": -3.064,
+    "y": 0.277,
+    "outside": false,
+    "mahalanobis_percentile": 0.9402,
+    "cosine_percentile": 0.7174,
+    "vae_percentile": 0.976,
+    "triggers": [
+     "deviation_consensus"
+    ]
+   },
+   {
+    "date": "2025-08-06",
+    "score": 0.0178,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.004,
+    "ewma_return_z": 0.11,
+    "x": -3.392,
+    "y": -0.024,
+    "outside": false,
+    "mahalanobis_percentile": 0.6541,
+    "cosine_percentile": 0.827,
+    "vae_percentile": 0.524,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-07",
+    "score": 0.0193,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.0,
+    "ewma_return_z": 0.33,
+    "x": -3.669,
+    "y": -0.255,
+    "outside": false,
+    "mahalanobis_percentile": 0.7097,
+    "cosine_percentile": 0.6398,
+    "vae_percentile": 0.312,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-08",
+    "score": 0.1851,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.0,
+    "ewma_return_z": 2.21,
+    "x": -2.589,
+    "y": -0.861,
+    "outside": false,
+    "mahalanobis_percentile": 0.877,
+    "cosine_percentile": 0.1658,
+    "vae_percentile": 0.956,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-11",
+    "score": 0.0069,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.032,
+    "ewma_return_z": 0.17,
+    "x": -3.008,
+    "y": -0.445,
+    "outside": false,
+    "mahalanobis_percentile": 0.4734,
+    "cosine_percentile": 0.6702,
+    "vae_percentile": 0.064,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-12",
+    "score": 0.012,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.032,
+    "ewma_return_z": 0.58,
+    "x": -2.668,
+    "y": 0.056,
+    "outside": false,
+    "mahalanobis_percentile": 0.7566,
+    "cosine_percentile": 0.7566,
+    "vae_percentile": 0.876,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-13",
+    "score": 0.2038,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.032,
+    "ewma_return_z": 1.52,
+    "x": -2.118,
+    "y": 0.618,
+    "outside": false,
+    "mahalanobis_percentile": 0.8895,
+    "cosine_percentile": 0.0,
+    "vae_percentile": 0.956,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-14",
+    "score": 0.0063,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.036,
+    "ewma_return_z": 0.04,
+    "x": -2.914,
+    "y": -0.241,
+    "outside": false,
+    "mahalanobis_percentile": 0.4869,
+    "cosine_percentile": 0.5288,
+    "vae_percentile": 0.112,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-15",
+    "score": 0.0037,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.036,
+    "ewma_return_z": -0.97,
+    "x": -2.38,
+    "y": 1.09,
+    "outside": false,
+    "mahalanobis_percentile": 0.4427,
+    "cosine_percentile": 0.651,
+    "vae_percentile": 0.14,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-18",
+    "score": 0.0156,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.052,
+    "ewma_return_z": -0.26,
+    "x": -3.271,
+    "y": 0.217,
+    "outside": false,
+    "mahalanobis_percentile": 0.5389,
+    "cosine_percentile": 0.7254,
+    "vae_percentile": 0.316,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-19",
+    "score": 0.1927,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.0,
+    "ewma_return_z": -1.67,
+    "x": -2.015,
+    "y": 1.857,
+    "outside": false,
+    "mahalanobis_percentile": 0.933,
+    "cosine_percentile": 0.0773,
+    "vae_percentile": 0.98,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-20",
+    "score": 0.0007,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.04,
+    "ewma_return_z": -0.7,
+    "x": -2.442,
+    "y": 0.528,
+    "outside": false,
+    "mahalanobis_percentile": 0.3333,
+    "cosine_percentile": 0.6718,
+    "vae_percentile": 0.076,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-21",
+    "score": 0.2555,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.072,
+    "ewma_return_z": 1.98,
+    "x": -1.438,
+    "y": 0.528,
+    "outside": false,
+    "mahalanobis_percentile": 0.8214,
+    "cosine_percentile": 0.1429,
+    "vae_percentile": 0.924,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-22",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.128,
+    "ewma_return_z": 1.42,
+    "x": -1.593,
+    "y": 0.065,
+    "outside": false,
+    "mahalanobis_percentile": 0.6142,
+    "cosine_percentile": 0.132,
+    "vae_percentile": 0.796,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-25",
+    "score": 0.0,
+    "limit": 0.3544,
+    "regime": "calm",
+    "volatility_rank": 0.164,
+    "ewma_return_z": -0.11,
+    "x": -1.504,
+    "y": 0.235,
+    "outside": false,
+    "mahalanobis_percentile": 0.6111,
+    "cosine_percentile": 0.5556,
+    "vae_percentile": 0.856,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-26",
+    "score": 0.0,
+    "limit": 0.3552,
+    "regime": "calm",
+    "volatility_rank": 0.168,
+    "ewma_return_z": 0.94,
+    "x": -1.668,
+    "y": -0.402,
+    "outside": false,
+    "mahalanobis_percentile": 0.1256,
+    "cosine_percentile": 0.6985,
+    "vae_percentile": 0.22,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-27",
+    "score": 0.0,
+    "limit": 0.357,
+    "regime": "calm",
+    "volatility_rank": 0.176,
+    "ewma_return_z": -0.68,
+    "x": -1.561,
+    "y": 0.556,
+    "outside": false,
+    "mahalanobis_percentile": 0.265,
+    "cosine_percentile": 0.415,
+    "vae_percentile": 0.48,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-28",
+    "score": 0.0,
+    "limit": 0.357,
+    "regime": "calm",
+    "volatility_rank": 0.176,
+    "ewma_return_z": -0.73,
+    "x": -1.557,
+    "y": 0.071,
+    "outside": false,
+    "mahalanobis_percentile": 0.0995,
+    "cosine_percentile": 0.0547,
+    "vae_percentile": 0.14,
+    "triggers": []
+   },
+   {
+    "date": "2025-08-29",
+    "score": 0.0,
+    "limit": 0.3678,
+    "regime": "calm",
+    "volatility_rank": 0.224,
+    "ewma_return_z": 1.26,
+    "x": -1.102,
+    "y": 0.185,
+    "outside": false,
+    "mahalanobis_percentile": 0.6485,
+    "cosine_percentile": 0.0941,
+    "vae_percentile": 0.828,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-01",
+    "score": 0.0,
+    "limit": 0.3732,
+    "regime": "calm",
+    "volatility_rank": 0.248,
+    "ewma_return_z": 0.14,
+    "x": -1.747,
+    "y": -1.137,
+    "outside": false,
+    "mahalanobis_percentile": 0.4778,
+    "cosine_percentile": 0.1773,
+    "vae_percentile": 0.268,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-02",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.252,
+    "ewma_return_z": 1.03,
+    "x": -1.409,
+    "y": -1.041,
+    "outside": false,
+    "mahalanobis_percentile": 0.1127,
+    "cosine_percentile": 0.1912,
+    "vae_percentile": 0.032,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-03",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.264,
+    "ewma_return_z": -0.14,
+    "x": -1.315,
+    "y": -0.488,
+    "outside": false,
+    "mahalanobis_percentile": 0.2634,
+    "cosine_percentile": 0.3902,
+    "vae_percentile": 0.532,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-04",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.276,
+    "ewma_return_z": -1.1,
+    "x": -1.172,
+    "y": 0.505,
+    "outside": false,
+    "mahalanobis_percentile": 0.6214,
+    "cosine_percentile": 0.4515,
+    "vae_percentile": 0.78,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-05",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.368,
+    "ewma_return_z": 1.97,
+    "x": -0.505,
+    "y": -0.07,
+    "outside": false,
+    "mahalanobis_percentile": 0.6425,
+    "cosine_percentile": 0.628,
+    "vae_percentile": 0.84,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-08",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.36,
+    "ewma_return_z": -0.82,
+    "x": -1.003,
+    "y": 0.104,
+    "outside": false,
+    "mahalanobis_percentile": 0.1683,
+    "cosine_percentile": 0.1635,
+    "vae_percentile": 0.328,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-09",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.424,
+    "ewma_return_z": 0.65,
+    "x": -0.786,
+    "y": -0.477,
+    "outside": false,
+    "mahalanobis_percentile": 0.0096,
+    "cosine_percentile": 0.6077,
+    "vae_percentile": 0.008,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-10",
+    "score": 0.2345,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.424,
+    "ewma_return_z": 2.89,
+    "x": 0.328,
+    "y": -0.554,
+    "outside": false,
+    "mahalanobis_percentile": 0.8524,
+    "cosine_percentile": 0.919,
+    "vae_percentile": 0.904,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-11",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.596,
+    "ewma_return_z": -0.82,
+    "x": -0.092,
+    "y": 0.212,
+    "outside": false,
+    "mahalanobis_percentile": 0.0332,
+    "cosine_percentile": 0.6588,
+    "vae_percentile": 0.236,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-12",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.644,
+    "ewma_return_z": 1.01,
+    "x": -0.09,
+    "y": -0.741,
+    "outside": false,
+    "mahalanobis_percentile": 0.0755,
+    "cosine_percentile": 0.8915,
+    "vae_percentile": 0.316,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-15",
+    "score": 0.06,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.624,
+    "ewma_return_z": 1.33,
+    "x": 0.45,
+    "y": 0.161,
+    "outside": false,
+    "mahalanobis_percentile": 0.6009,
+    "cosine_percentile": 0.4366,
+    "vae_percentile": 0.804,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-16",
+    "score": 0.1371,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.688,
+    "ewma_return_z": 1.22,
+    "x": -0.512,
+    "y": -1.359,
+    "outside": false,
+    "mahalanobis_percentile": 0.3505,
+    "cosine_percentile": 0.8692,
+    "vae_percentile": 0.012,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-17",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.568,
+    "ewma_return_z": 0.47,
+    "x": -0.702,
+    "y": -1.208,
+    "outside": false,
+    "mahalanobis_percentile": 0.0837,
+    "cosine_percentile": 0.6372,
+    "vae_percentile": 0.28,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-18",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.492,
+    "ewma_return_z": -0.93,
+    "x": -0.25,
+    "y": 0.407,
+    "outside": false,
+    "mahalanobis_percentile": 0.25,
+    "cosine_percentile": 0.8935,
+    "vae_percentile": 0.556,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-19",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.552,
+    "ewma_return_z": 0.67,
+    "x": -0.534,
+    "y": -1.054,
+    "outside": false,
+    "mahalanobis_percentile": 0.1152,
+    "cosine_percentile": 0.6912,
+    "vae_percentile": 0.344,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-22",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.5,
+    "ewma_return_z": -0.25,
+    "x": -0.705,
+    "y": -0.739,
+    "outside": false,
+    "mahalanobis_percentile": 0.0642,
+    "cosine_percentile": 0.9541,
+    "vae_percentile": 0.32,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-23",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.508,
+    "ewma_return_z": 0.87,
+    "x": -0.442,
+    "y": -0.937,
+    "outside": false,
+    "mahalanobis_percentile": 0.0411,
+    "cosine_percentile": 0.9178,
+    "vae_percentile": 0.316,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-24",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.508,
+    "ewma_return_z": 0.18,
+    "x": -0.572,
+    "y": -0.538,
+    "outside": false,
+    "mahalanobis_percentile": 0.4455,
+    "cosine_percentile": 0.8727,
+    "vae_percentile": 0.688,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-25",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.464,
+    "ewma_return_z": 0.82,
+    "x": -0.554,
+    "y": -0.294,
+    "outside": false,
+    "mahalanobis_percentile": 0.3665,
+    "cosine_percentile": 0.9502,
+    "vae_percentile": 0.616,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-26",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.412,
+    "ewma_return_z": -0.52,
+    "x": -0.286,
+    "y": 0.533,
+    "outside": false,
+    "mahalanobis_percentile": 0.3333,
+    "cosine_percentile": 0.6532,
+    "vae_percentile": 0.604,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-29",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.448,
+    "ewma_return_z": 0.19,
+    "x": -0.911,
+    "y": -1.102,
+    "outside": false,
+    "mahalanobis_percentile": 0.1883,
+    "cosine_percentile": 0.6323,
+    "vae_percentile": 0.132,
+    "triggers": []
+   },
+   {
+    "date": "2025-09-30",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.432,
+    "ewma_return_z": 0.68,
+    "x": -0.638,
+    "y": -0.451,
+    "outside": false,
+    "mahalanobis_percentile": 0.0804,
+    "cosine_percentile": 0.8795,
+    "vae_percentile": 0.092,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-01",
+    "score": 0.0476,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.408,
+    "ewma_return_z": -0.18,
+    "x": -0.536,
+    "y": -0.375,
+    "outside": false,
+    "mahalanobis_percentile": 0.4711,
+    "cosine_percentile": 0.9911,
+    "vae_percentile": 0.72,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-02",
+    "score": 0.0176,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.408,
+    "ewma_return_z": 0.08,
+    "x": -1.235,
+    "y": -0.943,
+    "outside": false,
+    "mahalanobis_percentile": 0.4425,
+    "cosine_percentile": 0.8673,
+    "vae_percentile": 0.444,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-03",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.336,
+    "ewma_return_z": 0.58,
+    "x": -0.99,
+    "y": -0.557,
+    "outside": false,
+    "mahalanobis_percentile": 0.0661,
+    "cosine_percentile": 0.4846,
+    "vae_percentile": 0.32,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-06",
+    "score": 0.0,
+    "limit": 0.3705,
+    "regime": "calm",
+    "volatility_rank": 0.236,
+    "ewma_return_z": 0.93,
+    "x": -1.149,
+    "y": -0.397,
+    "outside": false,
+    "mahalanobis_percentile": 0.0263,
+    "cosine_percentile": 0.7237,
+    "vae_percentile": 0.112,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-07",
+    "score": 0.0,
+    "limit": 0.3579,
+    "regime": "calm",
+    "volatility_rank": 0.18,
+    "ewma_return_z": 0.49,
+    "x": -1.459,
+    "y": -1.012,
+    "outside": false,
+    "mahalanobis_percentile": 0.0873,
+    "cosine_percentile": 0.0786,
+    "vae_percentile": 0.12,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-08",
+    "score": 0.1029,
+    "limit": 0.3579,
+    "regime": "calm",
+    "volatility_rank": 0.18,
+    "ewma_return_z": 1.73,
+    "x": -1.358,
+    "y": -0.013,
+    "outside": false,
+    "mahalanobis_percentile": 0.687,
+    "cosine_percentile": 0.0391,
+    "vae_percentile": 0.868,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-09",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.052,
+    "ewma_return_z": -0.32,
+    "x": -2.126,
+    "y": 0.237,
+    "outside": false,
+    "mahalanobis_percentile": 0.2727,
+    "cosine_percentile": 0.2727,
+    "vae_percentile": 0.036,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-10",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.024,
+    "ewma_return_z": -0.58,
+    "x": -1.731,
+    "y": 0.806,
+    "outside": false,
+    "mahalanobis_percentile": 0.5129,
+    "cosine_percentile": 0.2414,
+    "vae_percentile": 0.612,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-13",
+    "score": 0.3793,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.04,
+    "ewma_return_z": 3.03,
+    "x": -0.661,
+    "y": -0.01,
+    "outside": false,
+    "mahalanobis_percentile": 0.9185,
+    "cosine_percentile": 0.7296,
+    "vae_percentile": 0.972,
+    "triggers": [
+     "adaptive_limit"
+    ]
+   },
+   {
+    "date": "2025-10-14",
+    "score": 0.1449,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.14,
+    "ewma_return_z": 0.51,
+    "x": -1.02,
+    "y": 0.774,
+    "outside": false,
+    "mahalanobis_percentile": 0.7949,
+    "cosine_percentile": 0.4957,
+    "vae_percentile": 0.816,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-15",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.1,
+    "ewma_return_z": -0.42,
+    "x": -1.367,
+    "y": 0.323,
+    "outside": false,
+    "mahalanobis_percentile": 0.2213,
+    "cosine_percentile": 0.2043,
+    "vae_percentile": 0.204,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-16",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.128,
+    "ewma_return_z": 0.75,
+    "x": -1.397,
+    "y": -0.2,
+    "outside": false,
+    "mahalanobis_percentile": 0.339,
+    "cosine_percentile": 0.2373,
+    "vae_percentile": 0.62,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-17",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.084,
+    "ewma_return_z": -0.86,
+    "x": -1.359,
+    "y": 0.526,
+    "outside": false,
+    "mahalanobis_percentile": 0.1139,
+    "cosine_percentile": 0.8017,
+    "vae_percentile": 0.02,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-20",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.112,
+    "ewma_return_z": -0.35,
+    "x": -1.325,
+    "y": 0.34,
+    "outside": false,
+    "mahalanobis_percentile": 0.0546,
+    "cosine_percentile": 0.084,
+    "vae_percentile": 0.096,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-21",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.12,
+    "ewma_return_z": -0.9,
+    "x": -0.856,
+    "y": 1.167,
+    "outside": false,
+    "mahalanobis_percentile": 0.3347,
+    "cosine_percentile": 0.1423,
+    "vae_percentile": 0.264,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-22",
+    "score": 0.019,
+    "limit": 0.3561,
+    "regime": "calm",
+    "volatility_rank": 0.172,
+    "ewma_return_z": -1.71,
+    "x": -0.181,
+    "y": 2.019,
+    "outside": false,
+    "mahalanobis_percentile": 0.6458,
+    "cosine_percentile": 0.65,
+    "vae_percentile": 0.58,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-23",
+    "score": 0.0332,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.296,
+    "ewma_return_z": 1.79,
+    "x": 0.003,
+    "y": 0.328,
+    "outside": false,
+    "mahalanobis_percentile": 0.8091,
+    "cosine_percentile": 0.8714,
+    "vae_percentile": 0.904,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-24",
+    "score": 0.0058,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.392,
+    "ewma_return_z": -0.7,
+    "x": -0.069,
+    "y": 0.781,
+    "outside": false,
+    "mahalanobis_percentile": 0.6983,
+    "cosine_percentile": 0.9669,
+    "vae_percentile": 0.864,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-27",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.404,
+    "ewma_return_z": -1.2,
+    "x": 0.171,
+    "y": 1.376,
+    "outside": false,
+    "mahalanobis_percentile": 0.3045,
+    "cosine_percentile": 0.6091,
+    "vae_percentile": 0.188,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-28",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.52,
+    "ewma_return_z": 0.18,
+    "x": -0.376,
+    "y": -1.145,
+    "outside": false,
+    "mahalanobis_percentile": 0.2131,
+    "cosine_percentile": 0.623,
+    "vae_percentile": 0.504,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-29",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.488,
+    "ewma_return_z": -0.37,
+    "x": -0.217,
+    "y": -0.373,
+    "outside": false,
+    "mahalanobis_percentile": 0.0122,
+    "cosine_percentile": 0.3102,
+    "vae_percentile": 0.128,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-30",
+    "score": 0.0029,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.496,
+    "ewma_return_z": 0.28,
+    "x": -0.697,
+    "y": -1.74,
+    "outside": false,
+    "mahalanobis_percentile": 0.5041,
+    "cosine_percentile": 0.7642,
+    "vae_percentile": 0.532,
+    "triggers": []
+   },
+   {
+    "date": "2025-10-31",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.5,
+    "ewma_return_z": -0.85,
+    "x": -0.145,
+    "y": 0.064,
+    "outside": false,
+    "mahalanobis_percentile": 0.1579,
+    "cosine_percentile": 0.6194,
+    "vae_percentile": 0.44,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-03",
+    "score": 0.0231,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.552,
+    "ewma_return_z": -0.82,
+    "x": 0.022,
+    "y": 0.404,
+    "outside": false,
+    "mahalanobis_percentile": 0.8911,
+    "cosine_percentile": 0.8952,
+    "vae_percentile": 0.888,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-04",
+    "score": 0.0009,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.552,
+    "ewma_return_z": -0.07,
+    "x": -0.246,
+    "y": -0.387,
+    "outside": false,
+    "mahalanobis_percentile": 0.5301,
+    "cosine_percentile": 0.9357,
+    "vae_percentile": 0.752,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-05",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.544,
+    "ewma_return_z": -0.91,
+    "x": -0.146,
+    "y": 0.838,
+    "outside": false,
+    "mahalanobis_percentile": 0.028,
+    "cosine_percentile": 0.92,
+    "vae_percentile": 0.028,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-06",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.44,
+    "ewma_return_z": 1.3,
+    "x": 0.094,
+    "y": -0.746,
+    "outside": false,
+    "mahalanobis_percentile": 0.32,
+    "cosine_percentile": 0.568,
+    "vae_percentile": 0.332,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-07",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.52,
+    "ewma_return_z": 0.55,
+    "x": -0.213,
+    "y": -1.267,
+    "outside": false,
+    "mahalanobis_percentile": 0.188,
+    "cosine_percentile": 0.224,
+    "vae_percentile": 0.512,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-10",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.544,
+    "ewma_return_z": 0.94,
+    "x": -1.43,
+    "y": -1.348,
+    "outside": false,
+    "mahalanobis_percentile": 0.388,
+    "cosine_percentile": 0.104,
+    "vae_percentile": 0.096,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-11",
+    "score": 0.0,
+    "limit": 0.3678,
+    "regime": "calm",
+    "volatility_rank": 0.224,
+    "ewma_return_z": 0.91,
+    "x": -0.971,
+    "y": -0.46,
+    "outside": false,
+    "mahalanobis_percentile": 0.024,
+    "cosine_percentile": 0.548,
+    "vae_percentile": 0.184,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-12",
+    "score": 0.0011,
+    "limit": 0.3723,
+    "regime": "calm",
+    "volatility_rank": 0.244,
+    "ewma_return_z": -0.71,
+    "x": -1.123,
+    "y": 0.269,
+    "outside": false,
+    "mahalanobis_percentile": 0.588,
+    "cosine_percentile": 0.812,
+    "vae_percentile": 0.568,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-13",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.264,
+    "ewma_return_z": -0.46,
+    "x": -1.421,
+    "y": -0.433,
+    "outside": false,
+    "mahalanobis_percentile": 0.124,
+    "cosine_percentile": 0.296,
+    "vae_percentile": 0.144,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-14",
+    "score": 0.0,
+    "limit": 0.3678,
+    "regime": "calm",
+    "volatility_rank": 0.224,
+    "ewma_return_z": 0.45,
+    "x": -1.122,
+    "y": 0.012,
+    "outside": false,
+    "mahalanobis_percentile": 0.16,
+    "cosine_percentile": 0.696,
+    "vae_percentile": 0.344,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-17",
+    "score": 0.031,
+    "limit": 0.3678,
+    "regime": "calm",
+    "volatility_rank": 0.224,
+    "ewma_return_z": -0.06,
+    "x": -1.766,
+    "y": -1.134,
+    "outside": false,
+    "mahalanobis_percentile": 0.728,
+    "cosine_percentile": 0.86,
+    "vae_percentile": 0.68,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-18",
+    "score": 0.0,
+    "limit": 0.3678,
+    "regime": "calm",
+    "volatility_rank": 0.224,
+    "ewma_return_z": 0.1,
+    "x": -1.176,
+    "y": -0.206,
+    "outside": false,
+    "mahalanobis_percentile": 0.004,
+    "cosine_percentile": 0.516,
+    "vae_percentile": 0.02,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-19",
+    "score": 0.0,
+    "limit": 0.3633,
+    "regime": "calm",
+    "volatility_rank": 0.204,
+    "ewma_return_z": -0.57,
+    "x": -1.585,
+    "y": 0.605,
+    "outside": false,
+    "mahalanobis_percentile": 0.604,
+    "cosine_percentile": 0.144,
+    "vae_percentile": 0.724,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-20",
+    "score": 0.0184,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.1,
+    "ewma_return_z": -0.04,
+    "x": -3.015,
+    "y": -0.69,
+    "outside": false,
+    "mahalanobis_percentile": 0.784,
+    "cosine_percentile": 0.524,
+    "vae_percentile": 0.568,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-21",
+    "score": 0.0037,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.008,
+    "ewma_return_z": -0.52,
+    "x": -2.162,
+    "y": 1.222,
+    "outside": false,
+    "mahalanobis_percentile": 0.548,
+    "cosine_percentile": 0.212,
+    "vae_percentile": 0.564,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-24",
+    "score": 0.0086,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.004,
+    "ewma_return_z": -0.51,
+    "x": -3.19,
+    "y": -0.297,
+    "outside": false,
+    "mahalanobis_percentile": 0.68,
+    "cosine_percentile": 0.076,
+    "vae_percentile": 0.52,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-25",
+    "score": 0.0039,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.0,
+    "ewma_return_z": -0.51,
+    "x": -2.719,
+    "y": 0.519,
+    "outside": false,
+    "mahalanobis_percentile": 0.672,
+    "cosine_percentile": 0.14,
+    "vae_percentile": 0.516,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-26",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.004,
+    "ewma_return_z": 1.28,
+    "x": -2.277,
+    "y": -0.646,
+    "outside": false,
+    "mahalanobis_percentile": 0.448,
+    "cosine_percentile": 0.516,
+    "vae_percentile": 0.484,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-27",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.012,
+    "ewma_return_z": -1.25,
+    "x": -2.147,
+    "y": 0.685,
+    "outside": false,
+    "mahalanobis_percentile": 0.556,
+    "cosine_percentile": 0.12,
+    "vae_percentile": 0.14,
+    "triggers": []
+   },
+   {
+    "date": "2025-11-28",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.024,
+    "ewma_return_z": 0.36,
+    "x": -2.104,
+    "y": -0.352,
+    "outside": false,
+    "mahalanobis_percentile": 0.44,
+    "cosine_percentile": 0.188,
+    "vae_percentile": 0.676,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-01",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.016,
+    "ewma_return_z": 0.84,
+    "x": -2.123,
+    "y": -0.342,
+    "outside": false,
+    "mahalanobis_percentile": 0.196,
+    "cosine_percentile": 0.48,
+    "vae_percentile": 0.268,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-02",
+    "score": 0.0125,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.008,
+    "ewma_return_z": 0.53,
+    "x": -1.447,
+    "y": 0.878,
+    "outside": false,
+    "mahalanobis_percentile": 0.84,
+    "cosine_percentile": 0.42,
+    "vae_percentile": 0.88,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-03",
+    "score": 0.0257,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.016,
+    "ewma_return_z": 1.88,
+    "x": -1.378,
+    "y": -1.071,
+    "outside": false,
+    "mahalanobis_percentile": 0.768,
+    "cosine_percentile": 0.36,
+    "vae_percentile": 0.916,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-04",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.028,
+    "ewma_return_z": 1.64,
+    "x": -1.542,
+    "y": -0.713,
+    "outside": false,
+    "mahalanobis_percentile": 0.652,
+    "cosine_percentile": 0.128,
+    "vae_percentile": 0.436,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-05",
+    "score": 0.2103,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.032,
+    "ewma_return_z": -0.64,
+    "x": -1.466,
+    "y": 0.65,
+    "outside": false,
+    "mahalanobis_percentile": 0.972,
+    "cosine_percentile": 0.56,
+    "vae_percentile": 0.984,
+    "triggers": [
+     "deviation_consensus"
+    ]
+   },
+   {
+    "date": "2025-12-08",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.048,
+    "ewma_return_z": -0.81,
+    "x": -1.333,
+    "y": 0.91,
+    "outside": false,
+    "mahalanobis_percentile": 0.252,
+    "cosine_percentile": 0.092,
+    "vae_percentile": 0.0,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-09",
+    "score": 0.037,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.048,
+    "ewma_return_z": 1.84,
+    "x": -0.887,
+    "y": 0.062,
+    "outside": false,
+    "mahalanobis_percentile": 0.656,
+    "cosine_percentile": 0.508,
+    "vae_percentile": 0.78,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-10",
+    "score": 0.0127,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.092,
+    "ewma_return_z": -0.36,
+    "x": -1.448,
+    "y": -0.011,
+    "outside": false,
+    "mahalanobis_percentile": 0.808,
+    "cosine_percentile": 0.56,
+    "vae_percentile": 0.86,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-11",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.08,
+    "ewma_return_z": 0.08,
+    "x": -1.682,
+    "y": -1.049,
+    "outside": false,
+    "mahalanobis_percentile": 0.568,
+    "cosine_percentile": 0.596,
+    "vae_percentile": 0.628,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-12",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.064,
+    "ewma_return_z": 1.05,
+    "x": -1.362,
+    "y": -0.658,
+    "outside": false,
+    "mahalanobis_percentile": 0.152,
+    "cosine_percentile": 0.284,
+    "vae_percentile": 0.048,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-15",
+    "score": 0.0392,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.088,
+    "ewma_return_z": -2.01,
+    "x": -0.405,
+    "y": 2.416,
+    "outside": false,
+    "mahalanobis_percentile": 0.772,
+    "cosine_percentile": 0.676,
+    "vae_percentile": 0.872,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-16",
+    "score": 0.0,
+    "limit": 0.3526,
+    "regime": "calm",
+    "volatility_rank": 0.156,
+    "ewma_return_z": -0.15,
+    "x": -1.159,
+    "y": -0.605,
+    "outside": false,
+    "mahalanobis_percentile": 0.288,
+    "cosine_percentile": 0.796,
+    "vae_percentile": 0.536,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-17",
+    "score": 0.0,
+    "limit": 0.3535,
+    "regime": "calm",
+    "volatility_rank": 0.16,
+    "ewma_return_z": -1.16,
+    "x": -0.66,
+    "y": 1.026,
+    "outside": false,
+    "mahalanobis_percentile": 0.492,
+    "cosine_percentile": 0.74,
+    "vae_percentile": 0.412,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-18",
+    "score": 0.0195,
+    "limit": 0.3606,
+    "regime": "calm",
+    "volatility_rank": 0.192,
+    "ewma_return_z": -0.84,
+    "x": -0.952,
+    "y": -0.075,
+    "outside": false,
+    "mahalanobis_percentile": 0.832,
+    "cosine_percentile": 0.94,
+    "vae_percentile": 0.908,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-19",
+    "score": 0.0,
+    "limit": 0.3642,
+    "regime": "calm",
+    "volatility_rank": 0.208,
+    "ewma_return_z": 0.21,
+    "x": -1.146,
+    "y": -1.32,
+    "outside": false,
+    "mahalanobis_percentile": 0.388,
+    "cosine_percentile": 0.796,
+    "vae_percentile": 0.548,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-22",
+    "score": 0.0,
+    "limit": 0.3633,
+    "regime": "calm",
+    "volatility_rank": 0.204,
+    "ewma_return_z": 0.81,
+    "x": -0.611,
+    "y": -0.454,
+    "outside": false,
+    "mahalanobis_percentile": 0.032,
+    "cosine_percentile": 0.62,
+    "vae_percentile": 0.168,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-23",
+    "score": 0.0,
+    "limit": 0.3651,
+    "regime": "calm",
+    "volatility_rank": 0.212,
+    "ewma_return_z": -0.83,
+    "x": -0.827,
+    "y": 0.08,
+    "outside": false,
+    "mahalanobis_percentile": 0.568,
+    "cosine_percentile": 0.628,
+    "vae_percentile": 0.768,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-24",
+    "score": 0.0239,
+    "limit": 0.3696,
+    "regime": "calm",
+    "volatility_rank": 0.232,
+    "ewma_return_z": -1.91,
+    "x": 0.242,
+    "y": 2.359,
+    "outside": false,
+    "mahalanobis_percentile": 0.744,
+    "cosine_percentile": 0.972,
+    "vae_percentile": 0.76,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-25",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.276,
+    "ewma_return_z": -1.2,
+    "x": 0.046,
+    "y": 1.312,
+    "outside": false,
+    "mahalanobis_percentile": 0.512,
+    "cosine_percentile": 0.844,
+    "vae_percentile": 0.696,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-26",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.284,
+    "ewma_return_z": -0.63,
+    "x": -0.328,
+    "y": 0.162,
+    "outside": false,
+    "mahalanobis_percentile": 0.068,
+    "cosine_percentile": 0.796,
+    "vae_percentile": 0.12,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-29",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.296,
+    "ewma_return_z": 1.4,
+    "x": 0.17,
+    "y": -0.146,
+    "outside": false,
+    "mahalanobis_percentile": 0.308,
+    "cosine_percentile": 0.864,
+    "vae_percentile": 0.536,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-30",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.32,
+    "ewma_return_z": -0.9,
+    "x": -0.13,
+    "y": 0.274,
+    "outside": false,
+    "mahalanobis_percentile": 0.136,
+    "cosine_percentile": 0.484,
+    "vae_percentile": 0.112,
+    "triggers": []
+   },
+   {
+    "date": "2025-12-31",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.324,
+    "ewma_return_z": 0.55,
+    "x": -0.469,
+    "y": -0.84,
+    "outside": false,
+    "mahalanobis_percentile": 0.008,
+    "cosine_percentile": 0.696,
+    "vae_percentile": 0.036,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-01",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.268,
+    "ewma_return_z": 0.63,
+    "x": -0.806,
+    "y": -0.814,
+    "outside": false,
+    "mahalanobis_percentile": 0.132,
+    "cosine_percentile": 0.284,
+    "vae_percentile": 0.288,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-02",
+    "score": 0.0,
+    "limit": 0.3687,
+    "regime": "calm",
+    "volatility_rank": 0.228,
+    "ewma_return_z": 1.38,
+    "x": 0.119,
+    "y": 0.265,
+    "outside": false,
+    "mahalanobis_percentile": 0.608,
+    "cosine_percentile": 0.772,
+    "vae_percentile": 0.82,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-05",
+    "score": 0.0,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.276,
+    "ewma_return_z": 0.07,
+    "x": -0.559,
+    "y": -0.463,
+    "outside": false,
+    "mahalanobis_percentile": 0.112,
+    "cosine_percentile": 0.916,
+    "vae_percentile": 0.412,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-06",
+    "score": 0.0041,
+    "limit": 0.3736,
+    "regime": "normal",
+    "volatility_rank": 0.26,
+    "ewma_return_z": -0.26,
+    "x": -0.882,
+    "y": -0.037,
+    "outside": false,
+    "mahalanobis_percentile": 0.528,
+    "cosine_percentile": 0.928,
+    "vae_percentile": 0.7,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-07",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.18,
+    "ewma_return_z": 0.51,
+    "x": -0.679,
+    "y": -0.364,
+    "outside": false,
+    "mahalanobis_percentile": 0.0,
+    "cosine_percentile": 0.42,
+    "vae_percentile": 0.064,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-08",
+    "score": 0.1262,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.192,
+    "ewma_return_z": -0.39,
+    "x": -0.568,
+    "y": -0.098,
+    "outside": false,
+    "mahalanobis_percentile": 0.372,
+    "cosine_percentile": 0.876,
+    "vae_percentile": 0.552,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-09",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.192,
+    "ewma_return_z": -1.82,
+    "x": -0.493,
+    "y": 1.471,
+    "outside": false,
+    "mahalanobis_percentile": 0.656,
+    "cosine_percentile": 0.684,
+    "vae_percentile": 0.564,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-12",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.212,
+    "ewma_return_z": 0.22,
+    "x": -1.057,
+    "y": -0.542,
+    "outside": false,
+    "mahalanobis_percentile": 0.056,
+    "cosine_percentile": 0.14,
+    "vae_percentile": 0.196,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-13",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.144,
+    "ewma_return_z": -1.09,
+    "x": -0.512,
+    "y": 1.162,
+    "outside": false,
+    "mahalanobis_percentile": 0.464,
+    "cosine_percentile": 0.236,
+    "vae_percentile": 0.664,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-14",
+    "score": 0.083,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.152,
+    "ewma_return_z": 2.62,
+    "x": 0.372,
+    "y": -0.73,
+    "outside": false,
+    "mahalanobis_percentile": 0.86,
+    "cosine_percentile": 0.544,
+    "vae_percentile": 0.776,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-15",
+    "score": 0.0125,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.356,
+    "ewma_return_z": 0.07,
+    "x": -0.445,
+    "y": -1.491,
+    "outside": false,
+    "mahalanobis_percentile": 0.576,
+    "cosine_percentile": 0.912,
+    "vae_percentile": 0.76,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-16",
+    "score": 0.0001,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.336,
+    "ewma_return_z": -0.25,
+    "x": 0.01,
+    "y": 0.232,
+    "outside": false,
+    "mahalanobis_percentile": 0.392,
+    "cosine_percentile": 0.98,
+    "vae_percentile": 0.528,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-19",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.336,
+    "ewma_return_z": 1.6,
+    "x": 0.27,
+    "y": -1.177,
+    "outside": false,
+    "mahalanobis_percentile": 0.552,
+    "cosine_percentile": 0.324,
+    "vae_percentile": 0.588,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-20",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.388,
+    "ewma_return_z": -2.0,
+    "x": 0.926,
+    "y": 2.125,
+    "outside": false,
+    "mahalanobis_percentile": 0.852,
+    "cosine_percentile": 0.356,
+    "vae_percentile": 0.88,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-21",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.496,
+    "ewma_return_z": 0.7,
+    "x": 0.282,
+    "y": -0.191,
+    "outside": false,
+    "mahalanobis_percentile": 0.376,
+    "cosine_percentile": 0.28,
+    "vae_percentile": 0.552,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-22",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.42,
+    "ewma_return_z": 0.77,
+    "x": 0.515,
+    "y": 0.343,
+    "outside": false,
+    "mahalanobis_percentile": 0.344,
+    "cosine_percentile": 0.164,
+    "vae_percentile": 0.524,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-23",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.396,
+    "ewma_return_z": 0.74,
+    "x": 0.409,
+    "y": -0.013,
+    "outside": false,
+    "mahalanobis_percentile": 0.508,
+    "cosine_percentile": 0.24,
+    "vae_percentile": 0.636,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-26",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.392,
+    "ewma_return_z": -0.41,
+    "x": -0.15,
+    "y": 0.014,
+    "outside": false,
+    "mahalanobis_percentile": 0.048,
+    "cosine_percentile": 0.384,
+    "vae_percentile": 0.348,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-27",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.368,
+    "ewma_return_z": -0.25,
+    "x": -0.272,
+    "y": -0.268,
+    "outside": false,
+    "mahalanobis_percentile": 0.028,
+    "cosine_percentile": 0.24,
+    "vae_percentile": 0.156,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-28",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.352,
+    "ewma_return_z": -0.45,
+    "x": -0.326,
+    "y": -0.577,
+    "outside": false,
+    "mahalanobis_percentile": 0.288,
+    "cosine_percentile": 0.34,
+    "vae_percentile": 0.476,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-29",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.368,
+    "ewma_return_z": 0.77,
+    "x": -0.424,
+    "y": -1.369,
+    "outside": false,
+    "mahalanobis_percentile": 0.188,
+    "cosine_percentile": 0.516,
+    "vae_percentile": 0.252,
+    "triggers": []
+   },
+   {
+    "date": "2026-01-30",
+    "score": 0.0712,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.372,
+    "ewma_return_z": -1.84,
+    "x": 0.913,
+    "y": 2.615,
+    "outside": false,
+    "mahalanobis_percentile": 0.924,
+    "cosine_percentile": 0.792,
+    "vae_percentile": 0.9,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-02",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.428,
+    "ewma_return_z": -0.92,
+    "x": 0.281,
+    "y": 0.256,
+    "outside": false,
+    "mahalanobis_percentile": 0.16,
+    "cosine_percentile": 0.472,
+    "vae_percentile": 0.224,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-03",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.44,
+    "ewma_return_z": 1.34,
+    "x": 0.491,
+    "y": -1.412,
+    "outside": false,
+    "mahalanobis_percentile": 0.524,
+    "cosine_percentile": 0.504,
+    "vae_percentile": 0.012,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-04",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.528,
+    "ewma_return_z": 0.79,
+    "x": 0.622,
+    "y": -0.546,
+    "outside": false,
+    "mahalanobis_percentile": 0.432,
+    "cosine_percentile": 0.316,
+    "vae_percentile": 0.216,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-05",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.54,
+    "ewma_return_z": 0.58,
+    "x": 0.211,
+    "y": -1.447,
+    "outside": false,
+    "mahalanobis_percentile": 0.472,
+    "cosine_percentile": 0.116,
+    "vae_percentile": 0.428,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-06",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.548,
+    "ewma_return_z": 0.5,
+    "x": -0.148,
+    "y": -1.258,
+    "outside": false,
+    "mahalanobis_percentile": 0.22,
+    "cosine_percentile": 0.016,
+    "vae_percentile": 0.144,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-09",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.44,
+    "ewma_return_z": -0.46,
+    "x": -0.005,
+    "y": -0.354,
+    "outside": false,
+    "mahalanobis_percentile": 0.8,
+    "cosine_percentile": 0.668,
+    "vae_percentile": 0.756,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-10",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.468,
+    "ewma_return_z": 1.33,
+    "x": 0.164,
+    "y": -1.106,
+    "outside": false,
+    "mahalanobis_percentile": 0.336,
+    "cosine_percentile": 0.576,
+    "vae_percentile": 0.18,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-11",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.464,
+    "ewma_return_z": -1.24,
+    "x": 0.095,
+    "y": 1.315,
+    "outside": false,
+    "mahalanobis_percentile": 0.476,
+    "cosine_percentile": 0.784,
+    "vae_percentile": 0.204,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-12",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.38,
+    "ewma_return_z": -0.63,
+    "x": -0.021,
+    "y": 0.352,
+    "outside": false,
+    "mahalanobis_percentile": 0.268,
+    "cosine_percentile": 0.172,
+    "vae_percentile": 0.384,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-13",
+    "score": 0.0348,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.388,
+    "ewma_return_z": 2.17,
+    "x": 0.984,
+    "y": 0.128,
+    "outside": false,
+    "mahalanobis_percentile": 0.912,
+    "cosine_percentile": 0.704,
+    "vae_percentile": 0.88,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-16",
+    "score": 0.1005,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.552,
+    "ewma_return_z": -0.46,
+    "x": 0.227,
+    "y": -0.221,
+    "outside": false,
+    "mahalanobis_percentile": 0.864,
+    "cosine_percentile": 0.876,
+    "vae_percentile": 0.872,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-17",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.484,
+    "ewma_return_z": 1.22,
+    "x": -0.278,
+    "y": -0.068,
+    "outside": false,
+    "mahalanobis_percentile": 0.744,
+    "cosine_percentile": 0.336,
+    "vae_percentile": 0.88,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-18",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.352,
+    "ewma_return_z": 1.66,
+    "x": 0.094,
+    "y": -0.884,
+    "outside": false,
+    "mahalanobis_percentile": 0.496,
+    "cosine_percentile": 0.608,
+    "vae_percentile": 0.356,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-19",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.432,
+    "ewma_return_z": 1.16,
+    "x": -0.015,
+    "y": -1.165,
+    "outside": false,
+    "mahalanobis_percentile": 0.22,
+    "cosine_percentile": 0.472,
+    "vae_percentile": 0.248,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-20",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.452,
+    "ewma_return_z": -0.84,
+    "x": -0.266,
+    "y": -0.481,
+    "outside": false,
+    "mahalanobis_percentile": 0.776,
+    "cosine_percentile": 0.164,
+    "vae_percentile": 0.908,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-23",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.504,
+    "ewma_return_z": 0.97,
+    "x": 0.712,
+    "y": 0.296,
+    "outside": false,
+    "mahalanobis_percentile": 0.6,
+    "cosine_percentile": 0.032,
+    "vae_percentile": 0.608,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-24",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.52,
+    "ewma_return_z": -0.86,
+    "x": 0.432,
+    "y": 0.04,
+    "outside": false,
+    "mahalanobis_percentile": 0.476,
+    "cosine_percentile": 0.488,
+    "vae_percentile": 0.504,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-25",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.592,
+    "ewma_return_z": 0.91,
+    "x": 0.436,
+    "y": -1.007,
+    "outside": false,
+    "mahalanobis_percentile": 0.56,
+    "cosine_percentile": 0.22,
+    "vae_percentile": 0.656,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-26",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.592,
+    "ewma_return_z": -1.56,
+    "x": 1.311,
+    "y": 1.673,
+    "outside": false,
+    "mahalanobis_percentile": 0.836,
+    "cosine_percentile": 0.268,
+    "vae_percentile": 0.232,
+    "triggers": []
+   },
+   {
+    "date": "2026-02-27",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.744,
+    "ewma_return_z": -0.28,
+    "x": -0.04,
+    "y": -0.984,
+    "outside": false,
+    "mahalanobis_percentile": 0.812,
+    "cosine_percentile": 0.436,
+    "vae_percentile": 0.908,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-02",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.604,
+    "ewma_return_z": -0.44,
+    "x": 0.07,
+    "y": -0.727,
+    "outside": false,
+    "mahalanobis_percentile": 0.324,
+    "cosine_percentile": 0.084,
+    "vae_percentile": 0.416,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-03",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.544,
+    "ewma_return_z": 0.86,
+    "x": 0.313,
+    "y": -0.489,
+    "outside": false,
+    "mahalanobis_percentile": 0.1,
+    "cosine_percentile": 0.336,
+    "vae_percentile": 0.136,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-04",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.504,
+    "ewma_return_z": 1.59,
+    "x": 0.864,
+    "y": -0.486,
+    "outside": false,
+    "mahalanobis_percentile": 0.728,
+    "cosine_percentile": 0.04,
+    "vae_percentile": 0.62,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-05",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.616,
+    "ewma_return_z": 0.4,
+    "x": 0.154,
+    "y": -1.314,
+    "outside": false,
+    "mahalanobis_percentile": 0.276,
+    "cosine_percentile": 0.78,
+    "vae_percentile": 0.296,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-06",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.616,
+    "ewma_return_z": 1.0,
+    "x": 0.645,
+    "y": -0.478,
+    "outside": false,
+    "mahalanobis_percentile": 0.344,
+    "cosine_percentile": 0.1,
+    "vae_percentile": 0.216,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-09",
+    "score": 0.1382,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.624,
+    "ewma_return_z": 1.59,
+    "x": 1.101,
+    "y": 0.33,
+    "outside": false,
+    "mahalanobis_percentile": 0.972,
+    "cosine_percentile": 0.004,
+    "vae_percentile": 0.972,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-10",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.72,
+    "ewma_return_z": -0.08,
+    "x": 0.187,
+    "y": -1.26,
+    "outside": false,
+    "mahalanobis_percentile": 0.512,
+    "cosine_percentile": 0.712,
+    "vae_percentile": 0.568,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-11",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.68,
+    "ewma_return_z": 0.48,
+    "x": 0.255,
+    "y": -0.759,
+    "outside": false,
+    "mahalanobis_percentile": 0.512,
+    "cosine_percentile": 0.316,
+    "vae_percentile": 0.628,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-12",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.524,
+    "ewma_return_z": -1.42,
+    "x": 1.121,
+    "y": 1.608,
+    "outside": false,
+    "mahalanobis_percentile": 0.776,
+    "cosine_percentile": 0.488,
+    "vae_percentile": 0.228,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-13",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.708,
+    "ewma_return_z": 0.93,
+    "x": 0.509,
+    "y": -0.239,
+    "outside": false,
+    "mahalanobis_percentile": 0.548,
+    "cosine_percentile": 0.12,
+    "vae_percentile": 0.652,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-16",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.54,
+    "ewma_return_z": -0.05,
+    "x": -0.303,
+    "y": -1.393,
+    "outside": false,
+    "mahalanobis_percentile": 0.672,
+    "cosine_percentile": 0.408,
+    "vae_percentile": 0.56,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-17",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.508,
+    "ewma_return_z": 0.17,
+    "x": 0.265,
+    "y": 0.052,
+    "outside": false,
+    "mahalanobis_percentile": 0.3,
+    "cosine_percentile": 0.544,
+    "vae_percentile": 0.364,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-18",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.488,
+    "ewma_return_z": 0.85,
+    "x": -0.401,
+    "y": -1.191,
+    "outside": false,
+    "mahalanobis_percentile": 0.188,
+    "cosine_percentile": 0.216,
+    "vae_percentile": 0.032,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-19",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.408,
+    "ewma_return_z": -1.38,
+    "x": 0.096,
+    "y": 0.778,
+    "outside": false,
+    "mahalanobis_percentile": 0.552,
+    "cosine_percentile": 0.384,
+    "vae_percentile": 0.476,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-20",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.488,
+    "ewma_return_z": 0.73,
+    "x": -0.139,
+    "y": -1.27,
+    "outside": false,
+    "mahalanobis_percentile": 0.664,
+    "cosine_percentile": 0.352,
+    "vae_percentile": 0.696,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-23",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.44,
+    "ewma_return_z": 1.71,
+    "x": 0.465,
+    "y": -0.646,
+    "outside": false,
+    "mahalanobis_percentile": 0.668,
+    "cosine_percentile": 0.304,
+    "vae_percentile": 0.344,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-24",
+    "score": 0.0691,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.512,
+    "ewma_return_z": 0.51,
+    "x": 0.082,
+    "y": 0.403,
+    "outside": false,
+    "mahalanobis_percentile": 0.852,
+    "cosine_percentile": 0.492,
+    "vae_percentile": 0.928,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-25",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.456,
+    "ewma_return_z": -0.24,
+    "x": -0.03,
+    "y": -0.046,
+    "outside": false,
+    "mahalanobis_percentile": 0.228,
+    "cosine_percentile": 0.632,
+    "vae_percentile": 0.264,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-26",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.448,
+    "ewma_return_z": 0.0,
+    "x": -1.15,
+    "y": -0.802,
+    "outside": false,
+    "mahalanobis_percentile": 0.204,
+    "cosine_percentile": 0.72,
+    "vae_percentile": 0.404,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-27",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.268,
+    "ewma_return_z": 1.35,
+    "x": -0.394,
+    "y": 0.133,
+    "outside": false,
+    "mahalanobis_percentile": 0.488,
+    "cosine_percentile": 0.552,
+    "vae_percentile": 0.736,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-30",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.276,
+    "ewma_return_z": -0.76,
+    "x": -0.295,
+    "y": 0.923,
+    "outside": false,
+    "mahalanobis_percentile": 0.44,
+    "cosine_percentile": 0.096,
+    "vae_percentile": 0.48,
+    "triggers": []
+   },
+   {
+    "date": "2026-03-31",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.3,
+    "ewma_return_z": -0.75,
+    "x": -0.353,
+    "y": 0.218,
+    "outside": false,
+    "mahalanobis_percentile": 0.192,
+    "cosine_percentile": 0.84,
+    "vae_percentile": 0.248,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-01",
+    "score": 0.0242,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.376,
+    "ewma_return_z": -1.32,
+    "x": 0.431,
+    "y": 2.176,
+    "outside": false,
+    "mahalanobis_percentile": 0.912,
+    "cosine_percentile": 0.612,
+    "vae_percentile": 0.832,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-02",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.404,
+    "ewma_return_z": 1.49,
+    "x": 0.382,
+    "y": 0.067,
+    "outside": false,
+    "mahalanobis_percentile": 0.7,
+    "cosine_percentile": 0.616,
+    "vae_percentile": 0.66,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-03",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.488,
+    "ewma_return_z": -0.92,
+    "x": 0.114,
+    "y": 0.531,
+    "outside": false,
+    "mahalanobis_percentile": 0.36,
+    "cosine_percentile": 0.796,
+    "vae_percentile": 0.204,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-06",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.532,
+    "ewma_return_z": -1.01,
+    "x": -0.356,
+    "y": 0.284,
+    "outside": false,
+    "mahalanobis_percentile": 0.38,
+    "cosine_percentile": 0.324,
+    "vae_percentile": 0.532,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-07",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.448,
+    "ewma_return_z": -1.4,
+    "x": 0.648,
+    "y": 1.712,
+    "outside": false,
+    "mahalanobis_percentile": 0.844,
+    "cosine_percentile": 0.24,
+    "vae_percentile": 0.792,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-08",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.568,
+    "ewma_return_z": 0.06,
+    "x": 0.034,
+    "y": -0.375,
+    "outside": false,
+    "mahalanobis_percentile": 0.236,
+    "cosine_percentile": 0.824,
+    "vae_percentile": 0.248,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-09",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.552,
+    "ewma_return_z": 1.2,
+    "x": 0.277,
+    "y": -0.548,
+    "outside": false,
+    "mahalanobis_percentile": 0.472,
+    "cosine_percentile": 0.168,
+    "vae_percentile": 0.584,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-10",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.524,
+    "ewma_return_z": 1.01,
+    "x": 0.299,
+    "y": 0.185,
+    "outside": false,
+    "mahalanobis_percentile": 0.692,
+    "cosine_percentile": 0.256,
+    "vae_percentile": 0.72,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-13",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.536,
+    "ewma_return_z": 0.03,
+    "x": -0.473,
+    "y": -1.331,
+    "outside": false,
+    "mahalanobis_percentile": 0.552,
+    "cosine_percentile": 0.852,
+    "vae_percentile": 0.604,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-14",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.536,
+    "ewma_return_z": -1.18,
+    "x": 0.457,
+    "y": 0.512,
+    "outside": false,
+    "mahalanobis_percentile": 0.484,
+    "cosine_percentile": 0.496,
+    "vae_percentile": 0.4,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-15",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.648,
+    "ewma_return_z": 0.66,
+    "x": 0.36,
+    "y": -0.394,
+    "outside": false,
+    "mahalanobis_percentile": 0.224,
+    "cosine_percentile": 0.424,
+    "vae_percentile": 0.372,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-16",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.612,
+    "ewma_return_z": 1.16,
+    "x": 0.278,
+    "y": -0.754,
+    "outside": false,
+    "mahalanobis_percentile": 0.292,
+    "cosine_percentile": 0.484,
+    "vae_percentile": 0.408,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-17",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.564,
+    "ewma_return_z": 1.04,
+    "x": 0.625,
+    "y": 0.008,
+    "outside": false,
+    "mahalanobis_percentile": 0.436,
+    "cosine_percentile": 0.804,
+    "vae_percentile": 0.36,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-20",
+    "score": 0.0488,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.6,
+    "ewma_return_z": -1.16,
+    "x": 0.417,
+    "y": 0.935,
+    "outside": false,
+    "mahalanobis_percentile": 0.904,
+    "cosine_percentile": 0.256,
+    "vae_percentile": 0.836,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-21",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.496,
+    "ewma_return_z": -1.49,
+    "x": 0.637,
+    "y": 1.085,
+    "outside": false,
+    "mahalanobis_percentile": 0.924,
+    "cosine_percentile": 0.044,
+    "vae_percentile": 0.932,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-22",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.652,
+    "ewma_return_z": -0.73,
+    "x": 0.349,
+    "y": -0.327,
+    "outside": false,
+    "mahalanobis_percentile": 0.372,
+    "cosine_percentile": 0.336,
+    "vae_percentile": 0.348,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-23",
+    "score": 0.003,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.704,
+    "ewma_return_z": 0.17,
+    "x": 0.38,
+    "y": -1.235,
+    "outside": false,
+    "mahalanobis_percentile": 0.796,
+    "cosine_percentile": 0.488,
+    "vae_percentile": 0.816,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-24",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.708,
+    "ewma_return_z": 0.46,
+    "x": 0.187,
+    "y": -0.612,
+    "outside": false,
+    "mahalanobis_percentile": 0.424,
+    "cosine_percentile": 0.876,
+    "vae_percentile": 0.52,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-27",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.556,
+    "ewma_return_z": 0.85,
+    "x": 0.091,
+    "y": -1.208,
+    "outside": false,
+    "mahalanobis_percentile": 0.404,
+    "cosine_percentile": 0.324,
+    "vae_percentile": 0.02,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-28",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.584,
+    "ewma_return_z": -0.08,
+    "x": 0.193,
+    "y": -0.377,
+    "outside": false,
+    "mahalanobis_percentile": 0.46,
+    "cosine_percentile": 0.696,
+    "vae_percentile": 0.48,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-29",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.572,
+    "ewma_return_z": -1.25,
+    "x": 0.054,
+    "y": 0.865,
+    "outside": false,
+    "mahalanobis_percentile": 0.688,
+    "cosine_percentile": 0.224,
+    "vae_percentile": 0.744,
+    "triggers": []
+   },
+   {
+    "date": "2026-04-30",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.544,
+    "ewma_return_z": 0.34,
+    "x": -0.798,
+    "y": -0.991,
+    "outside": false,
+    "mahalanobis_percentile": 0.32,
+    "cosine_percentile": 0.788,
+    "vae_percentile": 0.596,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-01",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.404,
+    "ewma_return_z": -0.83,
+    "x": -0.313,
+    "y": 0.919,
+    "outside": false,
+    "mahalanobis_percentile": 0.716,
+    "cosine_percentile": 0.072,
+    "vae_percentile": 0.768,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-04",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.392,
+    "ewma_return_z": -1.28,
+    "x": -0.19,
+    "y": 1.468,
+    "outside": false,
+    "mahalanobis_percentile": 0.66,
+    "cosine_percentile": 0.188,
+    "vae_percentile": 0.64,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-05",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.412,
+    "ewma_return_z": -1.79,
+    "x": -0.364,
+    "y": 1.017,
+    "outside": false,
+    "mahalanobis_percentile": 0.616,
+    "cosine_percentile": 0.94,
+    "vae_percentile": 0.208,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-06",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.444,
+    "ewma_return_z": -0.83,
+    "x": -0.694,
+    "y": -0.625,
+    "outside": false,
+    "mahalanobis_percentile": 0.38,
+    "cosine_percentile": 0.836,
+    "vae_percentile": 0.548,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-07",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.472,
+    "ewma_return_z": -0.3,
+    "x": -1.002,
+    "y": -0.431,
+    "outside": false,
+    "mahalanobis_percentile": 0.5,
+    "cosine_percentile": 0.356,
+    "vae_percentile": 0.704,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-08",
+    "score": 0.1371,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.344,
+    "ewma_return_z": -2.01,
+    "x": -0.326,
+    "y": 1.953,
+    "outside": false,
+    "mahalanobis_percentile": 0.788,
+    "cosine_percentile": 0.828,
+    "vae_percentile": 0.708,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-11",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.412,
+    "ewma_return_z": -0.32,
+    "x": -0.89,
+    "y": -0.298,
+    "outside": false,
+    "mahalanobis_percentile": 0.028,
+    "cosine_percentile": 0.512,
+    "vae_percentile": 0.168,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-12",
+    "score": 0.225,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.4,
+    "ewma_return_z": -1.81,
+    "x": 0.3,
+    "y": 2.281,
+    "outside": false,
+    "mahalanobis_percentile": 0.88,
+    "cosine_percentile": 0.848,
+    "vae_percentile": 0.808,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-13",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.492,
+    "ewma_return_z": 0.53,
+    "x": -0.318,
+    "y": -0.269,
+    "outside": false,
+    "mahalanobis_percentile": 0.008,
+    "cosine_percentile": 0.748,
+    "vae_percentile": 0.1,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-14",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.48,
+    "ewma_return_z": -0.22,
+    "x": -1.578,
+    "y": -0.279,
+    "outside": false,
+    "mahalanobis_percentile": 0.368,
+    "cosine_percentile": 0.688,
+    "vae_percentile": 0.32,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-15",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.292,
+    "ewma_return_z": 0.49,
+    "x": -2.048,
+    "y": -0.626,
+    "outside": false,
+    "mahalanobis_percentile": 0.296,
+    "cosine_percentile": 0.684,
+    "vae_percentile": 0.224,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-18",
+    "score": 0.0024,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.244,
+    "ewma_return_z": -0.06,
+    "x": -2.014,
+    "y": -0.48,
+    "outside": false,
+    "mahalanobis_percentile": 0.808,
+    "cosine_percentile": 0.68,
+    "vae_percentile": 0.824,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-19",
+    "score": 0.0052,
+    "limit": 0.35,
+    "regime": "calm",
+    "volatility_rank": 0.228,
+    "ewma_return_z": 1.29,
+    "x": -1.178,
+    "y": -0.364,
+    "outside": false,
+    "mahalanobis_percentile": 0.212,
+    "cosine_percentile": 0.42,
+    "vae_percentile": 0.424,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-20",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.304,
+    "ewma_return_z": 0.73,
+    "x": -1.003,
+    "y": -0.619,
+    "outside": false,
+    "mahalanobis_percentile": 0.008,
+    "cosine_percentile": 0.324,
+    "vae_percentile": 0.112,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-21",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.376,
+    "ewma_return_z": 0.94,
+    "x": -0.714,
+    "y": -0.853,
+    "outside": false,
+    "mahalanobis_percentile": 0.368,
+    "cosine_percentile": 0.852,
+    "vae_percentile": 0.204,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-22",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.464,
+    "ewma_return_z": -1.17,
+    "x": -0.082,
+    "y": 1.511,
+    "outside": false,
+    "mahalanobis_percentile": 0.464,
+    "cosine_percentile": 0.948,
+    "vae_percentile": 0.304,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-25",
+    "score": 0.0233,
+    "limit": 0.35,
+    "regime": "normal",
+    "volatility_rank": 0.484,
+    "ewma_return_z": 1.88,
+    "x": 1.236,
+    "y": 0.011,
+    "outside": false,
+    "mahalanobis_percentile": 0.916,
+    "cosine_percentile": 0.136,
+    "vae_percentile": 0.856,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-26",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.788,
+    "ewma_return_z": -0.56,
+    "x": 0.39,
+    "y": -0.544,
+    "outside": false,
+    "mahalanobis_percentile": 0.628,
+    "cosine_percentile": 0.348,
+    "vae_percentile": 0.608,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-27",
+    "score": 0.0426,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.792,
+    "ewma_return_z": -1.8,
+    "x": 1.865,
+    "y": 2.209,
+    "outside": false,
+    "mahalanobis_percentile": 0.976,
+    "cosine_percentile": 0.428,
+    "vae_percentile": 0.828,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-28",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.908,
+    "ewma_return_z": -0.35,
+    "x": 0.986,
+    "y": -0.559,
+    "outside": false,
+    "mahalanobis_percentile": 0.84,
+    "cosine_percentile": 0.908,
+    "vae_percentile": 0.628,
+    "triggers": []
+   },
+   {
+    "date": "2026-05-29",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.844,
+    "ewma_return_z": 0.05,
+    "x": 0.782,
+    "y": -1.097,
+    "outside": false,
+    "mahalanobis_percentile": 0.564,
+    "cosine_percentile": 0.952,
+    "vae_percentile": 0.324,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-01",
+    "score": 0.04,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.84,
+    "ewma_return_z": -2.09,
+    "x": 2.319,
+    "y": 2.124,
+    "outside": false,
+    "mahalanobis_percentile": 0.988,
+    "cosine_percentile": 0.156,
+    "vae_percentile": 0.752,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-02",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.948,
+    "ewma_return_z": -0.52,
+    "x": 0.969,
+    "y": -0.777,
+    "outside": false,
+    "mahalanobis_percentile": 0.82,
+    "cosine_percentile": 0.436,
+    "vae_percentile": 0.74,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-03",
+    "score": 0.0179,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.928,
+    "ewma_return_z": 1.69,
+    "x": 2.674,
+    "y": -1.681,
+    "outside": false,
+    "mahalanobis_percentile": 1.0,
+    "cosine_percentile": 0.348,
+    "vae_percentile": 0.552,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-04",
+    "score": 0.0174,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.988,
+    "ewma_return_z": -0.03,
+    "x": 1.989,
+    "y": -1.982,
+    "outside": false,
+    "mahalanobis_percentile": 0.968,
+    "cosine_percentile": 0.904,
+    "vae_percentile": 0.836,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-05",
+    "score": 0.1596,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.988,
+    "ewma_return_z": 0.52,
+    "x": 1.184,
+    "y": -1.217,
+    "outside": false,
+    "mahalanobis_percentile": 0.968,
+    "cosine_percentile": 0.804,
+    "vae_percentile": 0.948,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-08",
+    "score": 0.0029,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.936,
+    "ewma_return_z": 0.79,
+    "x": 1.812,
+    "y": -0.448,
+    "outside": false,
+    "mahalanobis_percentile": 0.868,
+    "cosine_percentile": 0.196,
+    "vae_percentile": 0.58,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-09",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.952,
+    "ewma_return_z": 0.51,
+    "x": 0.233,
+    "y": -1.217,
+    "outside": false,
+    "mahalanobis_percentile": 0.668,
+    "cosine_percentile": 0.304,
+    "vae_percentile": 0.688,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-10",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.804,
+    "ewma_return_z": -0.17,
+    "x": -0.036,
+    "y": -1.557,
+    "outside": false,
+    "mahalanobis_percentile": 0.724,
+    "cosine_percentile": 0.284,
+    "vae_percentile": 0.72,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-11",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.796,
+    "ewma_return_z": 0.28,
+    "x": 0.022,
+    "y": -1.344,
+    "outside": false,
+    "mahalanobis_percentile": 0.664,
+    "cosine_percentile": 0.456,
+    "vae_percentile": 0.712,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-12",
+    "score": 0.0,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.792,
+    "ewma_return_z": 1.43,
+    "x": 1.184,
+    "y": -0.378,
+    "outside": false,
+    "mahalanobis_percentile": 0.844,
+    "cosine_percentile": 0.044,
+    "vae_percentile": 0.708,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-15",
+    "score": 0.9405,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.912,
+    "ewma_return_z": -5.89,
+    "x": 10.337,
+    "y": 8.079,
+    "outside": true,
+    "mahalanobis_percentile": 1.0,
+    "cosine_percentile": 0.016,
+    "vae_percentile": 1.0,
+    "triggers": [
+     "fixed_threshold",
+     "adaptive_limit",
+     "deviation_consensus"
+    ]
+   },
+   {
+    "date": "2026-06-16",
+    "score": 0.4608,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 1.0,
+    "ewma_return_z": -1.02,
+    "x": 9.024,
+    "y": 2.31,
+    "outside": true,
+    "mahalanobis_percentile": 0.996,
+    "cosine_percentile": 0.712,
+    "vae_percentile": 0.996,
+    "triggers": [
+     "adaptive_limit",
+     "deviation_consensus"
+    ]
+   },
+   {
+    "date": "2026-06-17",
+    "score": 0.2071,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 1.0,
+    "ewma_return_z": -0.48,
+    "x": 7.093,
+    "y": -2.186,
+    "outside": true,
+    "mahalanobis_percentile": 0.992,
+    "cosine_percentile": 1.0,
+    "vae_percentile": 0.92,
+    "triggers": [
+     "deviation_consensus"
+    ]
+   },
+   {
+    "date": "2026-06-18",
+    "score": 0.2243,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.992,
+    "ewma_return_z": -0.02,
+    "x": 7.375,
+    "y": -1.544,
+    "outside": true,
+    "mahalanobis_percentile": 0.988,
+    "cosine_percentile": 0.992,
+    "vae_percentile": 0.724,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-19",
+    "score": 0.3691,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.988,
+    "ewma_return_z": -1.2,
+    "x": 8.078,
+    "y": 0.842,
+    "outside": true,
+    "mahalanobis_percentile": 0.984,
+    "cosine_percentile": 0.936,
+    "vae_percentile": 0.732,
+    "triggers": [
+     "adaptive_limit"
+    ]
+   },
+   {
+    "date": "2026-06-22",
+    "score": 0.3357,
+    "limit": 0.35,
+    "regime": "turbulent",
+    "volatility_rank": 0.996,
+    "ewma_return_z": 1.06,
+    "x": 7.511,
+    "y": -1.82,
+    "outside": true,
+    "mahalanobis_percentile": 0.98,
+    "cosine_percentile": 0.86,
+    "vae_percentile": 0.816,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-23",
+    "score": 0.07,
+    "limit": 0.3853,
+    "regime": "turbulent",
+    "volatility_rank": 0.996,
+    "ewma_return_z": 0.34,
+    "x": 7.258,
+    "y": -2.459,
+    "outside": true,
+    "mahalanobis_percentile": 0.976,
+    "cosine_percentile": 0.996,
+    "vae_percentile": 0.856,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-24",
+    "score": 0.07,
+    "limit": 0.3861,
+    "regime": "turbulent",
+    "volatility_rank": 1.0,
+    "ewma_return_z": -0.67,
+    "x": 7.194,
+    "y": -1.803,
+    "outside": true,
+    "mahalanobis_percentile": 0.972,
+    "cosine_percentile": 1.0,
+    "vae_percentile": 0.816,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-25",
+    "score": 0.07,
+    "limit": 0.382,
+    "regime": "turbulent",
+    "volatility_rank": 0.98,
+    "ewma_return_z": 0.27,
+    "x": 6.829,
+    "y": -3.08,
+    "outside": true,
+    "mahalanobis_percentile": 0.972,
+    "cosine_percentile": 0.98,
+    "vae_percentile": 0.964,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-26",
+    "score": 0.07,
+    "limit": 0.3845,
+    "regime": "turbulent",
+    "volatility_rank": 0.992,
+    "ewma_return_z": 0.78,
+    "x": 7.281,
+    "y": -2.68,
+    "outside": true,
+    "mahalanobis_percentile": 0.964,
+    "cosine_percentile": 0.968,
+    "vae_percentile": 0.828,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-29",
+    "score": 0.2938,
+    "limit": 0.3861,
+    "regime": "turbulent",
+    "volatility_rank": 1.0,
+    "ewma_return_z": 1.7,
+    "x": 7.998,
+    "y": -1.548,
+    "outside": true,
+    "mahalanobis_percentile": 0.964,
+    "cosine_percentile": 0.684,
+    "vae_percentile": 0.908,
+    "triggers": []
+   },
+   {
+    "date": "2026-06-30",
+    "score": 0.07,
+    "limit": 0.3861,
+    "regime": "turbulent",
+    "volatility_rank": 1.0,
+    "ewma_return_z": -0.05,
+    "x": 7.039,
+    "y": -2.496,
+    "outside": true,
+    "mahalanobis_percentile": 0.956,
+    "cosine_percentile": 0.988,
+    "vae_percentile": 0.852,
+    "triggers": []
+   }
+  ],
+  "sentiment": {
+   "status": "no_relevant_news",
+   "reason": "No relevant article in the last 72 hours.",
+   "source": "aventra_demo_dataset",
+   "as_of": "2026-06-30T10:00:00Z",
+   "polarity": null,
+   "velocity_per_day": null,
+   "articles_72h": 0,
+   "volume": {
+    "status": "ok",
+    "bin_hours": 24,
+    "current": 0,
+    "baseline_mean": 0.07,
+    "baseline_bins": 14,
+    "spike": false,
+    "limit": 5.0
+   },
+   "series": [
+    {
+     "at": "2026-06-17T10:00:00Z",
+     "polarity": -0.4787,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-18T10:00:00Z",
+     "polarity": -0.96,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-19T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-20T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-21T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-22T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-23T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-24T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-25T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-26T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-27T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-28T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-29T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    },
+    {
+     "at": "2026-06-30T10:00:00Z",
+     "polarity": null,
+     "articles": 0
+    }
+   ],
+   "pump_pattern": {
+    "met": 0,
+    "of": 4,
+    "conditions": [
+     {
+      "name": "price_up",
+      "label": "Price rise of 2 or more robust z",
+      "met": false
+     },
+     {
+      "name": "volume_up",
+      "label": "Volume of 2 or more robust z",
+      "met": false
+     },
+     {
+      "name": "news_spike",
+      "label": "News volume spike",
+      "met": false
+     },
+     {
+      "name": "sentiment_rise",
+      "label": "Sentiment rising by 0.2 or more per day",
+      "met": null
+     }
+    ]
+   },
+   "coverage": null,
+   "attribution": null,
+   "articles": []
+  },
+  "alerts": [
+   {
+    "alert_id": "AL-TEST_DEMO-20260619",
+    "instrument_id": "TEST:DEMO",
+    "symbol": "DEMO",
+    "name": "Aventra Synthetic Test Asset",
+    "trading_date": "2026-06-19",
+    "is_current": false,
+    "first_seen_at": "2026-12-23T18:24:33Z",
+    "triggers": [
+     {
+      "name": "adaptive_limit",
+      "label": "Above the adaptive limit",
+      "value": 0.3691,
+      "limit": 0.35
+     }
+    ],
+    "score": 0.3691,
+    "severity": "LOW",
+    "risk": {
+     "score": 14.4,
+     "level": "LOW"
+    },
+    "regime": "turbulent",
+    "state": "turbulent_unusual",
+    "attribution": {
+     "status": "ok",
+     "explains": "ensemble_score",
+     "score": 0.3691,
+     "base": 0.0,
+     "sum_of_contributions": 0.3691,
+     "contributions": [
+      {
+       "group": "volatility",
+       "label": "20-period volatility",
+       "value": 0.1046,
+       "percent": 28.3,
+       "effect": "raises"
+      },
+      {
+       "group": "return",
+       "label": "Price return",
+       "value": 0.0914,
+       "percent": 24.8,
+       "effect": "raises"
+      },
+      {
+       "group": "trend",
+       "label": "Trend and momentum",
+       "value": 0.0853,
+       "percent": 23.1,
+       "effect": "raises"
+      },
+      {
+       "group": "range",
+       "label": "Intraday range",
+       "value": 0.0726,
+       "percent": 19.7,
+       "effect": "raises"
+      },
+      {
+       "group": "gap",
+       "label": "Opening gap",
+       "value": 0.0083,
+       "percent": 2.2,
+       "effect": "raises"
+      },
+      {
+       "group": "volume",
+       "label": "Trading volume",
+       "value": 0.0069,
+       "percent": 1.9,
+       "effect": "raises"
+      }
+     ],
+     "method": "exact Shapley values over 6 behaviour groups; background = training median",
+     "reason": null
+    },
+    "path": [
+     {
+      "date": "2026-06-08",
+      "x": 1.812,
+      "y": -0.448,
+      "outside": false
+     },
+     {
+      "date": "2026-06-09",
+      "x": 0.233,
+      "y": -1.217,
+      "outside": false
+     },
+     {
+      "date": "2026-06-10",
+      "x": -0.036,
+      "y": -1.557,
+      "outside": false
+     },
+     {
+      "date": "2026-06-11",
+      "x": 0.022,
+      "y": -1.344,
+      "outside": false
+     },
+     {
+      "date": "2026-06-12",
+      "x": 1.184,
+      "y": -0.378,
+      "outside": false
+     },
+     {
+      "date": "2026-06-15",
+      "x": 10.337,
+      "y": 8.079,
+      "outside": true
+     },
+     {
+      "date": "2026-06-16",
+      "x": 9.024,
+      "y": 2.31,
+      "outside": true
+     },
+     {
+      "date": "2026-06-17",
+      "x": 7.093,
+      "y": -2.186,
+      "outside": true
+     },
+     {
+      "date": "2026-06-18",
+      "x": 7.375,
+      "y": -1.544,
+      "outside": true
+     },
+     {
+      "date": "2026-06-19",
+      "x": 8.078,
+      "y": 0.842,
+      "outside": true
+     }
+    ],
+    "region": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "rx": 4.1635,
+     "ry": 3.1571,
+     "share": 0.95
+    },
+    "narrative": "On 19 Jun 2026 DEMO scored 0.37, above its adaptive limit of 0.35. 20-period volatility (28 %) and price return (25 %) explain most of the score. The period before it was turbulent.",
+    "event_id": null,
+    "validated": false
+   },
+   {
+    "alert_id": "AL-TEST_DEMO-20260617",
+    "instrument_id": "TEST:DEMO",
+    "symbol": "DEMO",
+    "name": "Aventra Synthetic Test Asset",
+    "trading_date": "2026-06-17",
+    "is_current": false,
+    "first_seen_at": "2026-12-23T18:24:33Z",
+    "triggers": [
+     {
+      "name": "deviation_consensus",
+      "label": "At least 2 of 3 deviation metrics beyond their limits",
+      "value": 2.0,
+      "limit": 2.0
+     }
+    ],
+    "score": 0.2071,
+    "severity": "LOW",
+    "risk": {
+     "score": 10.3,
+     "level": "LOW"
+    },
+    "regime": "turbulent",
+    "state": "turbulent_unusual",
+    "attribution": {
+     "status": "ok",
+     "explains": "mahalanobis_sq",
+     "score": 53.532,
+     "base": 0.0,
+     "sum_of_contributions": 53.532,
+     "contributions": [
+      {
+       "group": "volatility_20",
+       "label": "20-period volatility",
+       "value": 52.4259,
+       "percent": 97.9,
+       "effect": "raises"
+      },
+      {
+       "group": "range_pct",
+       "label": "Intraday range",
+       "value": 0.647,
+       "percent": 1.2,
+       "effect": "raises"
+      },
+      {
+       "group": "gap_pct",
+       "label": "Opening gap",
+       "value": 0.1641,
+       "percent": 0.3,
+       "effect": "raises"
+      },
+      {
+       "group": "return_1",
+       "label": "Daily return",
+       "value": 0.1593,
+       "percent": 0.3,
+       "effect": "raises"
+      },
+      {
+       "group": "log_volume",
+       "label": "Trading volume",
+       "value": 0.1357,
+       "percent": 0.3,
+       "effect": "raises"
+      }
+     ],
+     "method": "exact decomposition of the squared Mahalanobis distance over 5 signals; background = the asset's normal centre",
+     "reason": null
+    },
+    "path": [
+     {
+      "date": "2026-06-04",
+      "x": 1.989,
+      "y": -1.982,
+      "outside": false
+     },
+     {
+      "date": "2026-06-05",
+      "x": 1.184,
+      "y": -1.217,
+      "outside": false
+     },
+     {
+      "date": "2026-06-08",
+      "x": 1.812,
+      "y": -0.448,
+      "outside": false
+     },
+     {
+      "date": "2026-06-09",
+      "x": 0.233,
+      "y": -1.217,
+      "outside": false
+     },
+     {
+      "date": "2026-06-10",
+      "x": -0.036,
+      "y": -1.557,
+      "outside": false
+     },
+     {
+      "date": "2026-06-11",
+      "x": 0.022,
+      "y": -1.344,
+      "outside": false
+     },
+     {
+      "date": "2026-06-12",
+      "x": 1.184,
+      "y": -0.378,
+      "outside": false
+     },
+     {
+      "date": "2026-06-15",
+      "x": 10.337,
+      "y": 8.079,
+      "outside": true
+     },
+     {
+      "date": "2026-06-16",
+      "x": 9.024,
+      "y": 2.31,
+      "outside": true
+     },
+     {
+      "date": "2026-06-17",
+      "x": 7.093,
+      "y": -2.186,
+      "outside": true
+     }
+    ],
+    "region": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "rx": 4.1635,
+     "ry": 3.1571,
+     "share": 0.95
+    },
+    "narrative": "On 17 Jun 2026, 2 of 3 deviation metrics were beyond their limits for DEMO, although its score of 0.21 stayed below the limit. 20-period volatility (98 %) explains most of the distance from normal behaviour. The period before it was turbulent.",
+    "event_id": null,
+    "validated": false
+   },
+   {
+    "alert_id": "AL-TEST_DEMO-20260616",
+    "instrument_id": "TEST:DEMO",
+    "symbol": "DEMO",
+    "name": "Aventra Synthetic Test Asset",
+    "trading_date": "2026-06-16",
+    "is_current": false,
+    "first_seen_at": "2026-12-23T18:24:33Z",
+    "triggers": [
+     {
+      "name": "adaptive_limit",
+      "label": "Above the adaptive limit",
+      "value": 0.4608,
+      "limit": 0.35
+     },
+     {
+      "name": "deviation_consensus",
+      "label": "At least 2 of 3 deviation metrics beyond their limits",
+      "value": 2.0,
+      "limit": 2.0
+     }
+    ],
+    "score": 0.4608,
+    "severity": "MEDIUM",
+    "risk": {
+     "score": 39.3,
+     "level": "MODERATE"
+    },
+    "regime": "turbulent",
+    "state": "turbulent_unusual",
+    "attribution": {
+     "status": "ok",
+     "explains": "ensemble_score",
+     "score": 0.4608,
+     "base": 0.0,
+     "sum_of_contributions": 0.4608,
+     "contributions": [
+      {
+       "group": "range",
+       "label": "Intraday range",
+       "value": 0.1384,
+       "percent": 30.0,
+       "effect": "raises"
+      },
+      {
+       "group": "volume",
+       "label": "Trading volume",
+       "value": 0.1269,
+       "percent": 27.6,
+       "effect": "raises"
+      },
+      {
+       "group": "volatility",
+       "label": "20-period volatility",
+       "value": 0.1039,
+       "percent": 22.5,
+       "effect": "raises"
+      },
+      {
+       "group": "return",
+       "label": "Price return",
+       "value": 0.052,
+       "percent": 11.3,
+       "effect": "raises"
+      },
+      {
+       "group": "trend",
+       "label": "Trend and momentum",
+       "value": 0.0357,
+       "percent": 7.8,
+       "effect": "raises"
+      },
+      {
+       "group": "gap",
+       "label": "Opening gap",
+       "value": 0.0039,
+       "percent": 0.8,
+       "effect": "raises"
+      }
+     ],
+     "method": "exact Shapley values over 6 behaviour groups; background = training median",
+     "reason": null
+    },
+    "path": [
+     {
+      "date": "2026-06-03",
+      "x": 2.674,
+      "y": -1.681,
+      "outside": false
+     },
+     {
+      "date": "2026-06-04",
+      "x": 1.989,
+      "y": -1.982,
+      "outside": false
+     },
+     {
+      "date": "2026-06-05",
+      "x": 1.184,
+      "y": -1.217,
+      "outside": false
+     },
+     {
+      "date": "2026-06-08",
+      "x": 1.812,
+      "y": -0.448,
+      "outside": false
+     },
+     {
+      "date": "2026-06-09",
+      "x": 0.233,
+      "y": -1.217,
+      "outside": false
+     },
+     {
+      "date": "2026-06-10",
+      "x": -0.036,
+      "y": -1.557,
+      "outside": false
+     },
+     {
+      "date": "2026-06-11",
+      "x": 0.022,
+      "y": -1.344,
+      "outside": false
+     },
+     {
+      "date": "2026-06-12",
+      "x": 1.184,
+      "y": -0.378,
+      "outside": false
+     },
+     {
+      "date": "2026-06-15",
+      "x": 10.337,
+      "y": 8.079,
+      "outside": true
+     },
+     {
+      "date": "2026-06-16",
+      "x": 9.024,
+      "y": 2.31,
+      "outside": true
+     }
+    ],
+    "region": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "rx": 4.1635,
+     "ry": 3.1571,
+     "share": 0.95
+    },
+    "narrative": "On 16 Jun 2026 DEMO scored 0.46, above its adaptive limit of 0.35. In addition, 2 of 3 deviation metrics were beyond their limits. Intraday range (30 %) and trading volume (28 %) explain most of the score. The period before it was turbulent.",
+    "event_id": null,
+    "validated": false
+   },
+   {
+    "alert_id": "AL-TEST_DEMO-20260615",
+    "instrument_id": "TEST:DEMO",
+    "symbol": "DEMO",
+    "name": "Aventra Synthetic Test Asset",
+    "trading_date": "2026-06-15",
+    "is_current": false,
+    "first_seen_at": "2026-12-23T18:24:33Z",
+    "triggers": [
+     {
+      "name": "fixed_threshold",
+      "label": "Above the fixed 0.65 threshold",
+      "value": 0.9405,
+      "limit": 0.65
+     },
+     {
+      "name": "adaptive_limit",
+      "label": "Above the adaptive limit",
+      "value": 0.9405,
+      "limit": 0.35
+     },
+     {
+      "name": "deviation_consensus",
+      "label": "At least 2 of 3 deviation metrics beyond their limits",
+      "value": 2.0,
+      "limit": 2.0
+     }
+    ],
+    "score": 0.9405,
+    "severity": "CRITICAL",
+    "risk": {
+     "score": 89.3,
+     "level": "HIGH"
+    },
+    "regime": "turbulent",
+    "state": "turbulent_unusual",
+    "attribution": {
+     "status": "ok",
+     "explains": "ensemble_score",
+     "score": 0.9405,
+     "base": 0.0,
+     "sum_of_contributions": 0.9405,
+     "contributions": [
+      {
+       "group": "return",
+       "label": "Price return",
+       "value": 0.2609,
+       "percent": 27.7,
+       "effect": "raises"
+      },
+      {
+       "group": "range",
+       "label": "Intraday range",
+       "value": 0.2531,
+       "percent": 26.9,
+       "effect": "raises"
+      },
+      {
+       "group": "volume",
+       "label": "Trading volume",
+       "value": 0.249,
+       "percent": 26.5,
+       "effect": "raises"
+      },
+      {
+       "group": "volatility",
+       "label": "20-period volatility",
+       "value": 0.0971,
+       "percent": 10.3,
+       "effect": "raises"
+      },
+      {
+       "group": "gap",
+       "label": "Opening gap",
+       "value": 0.0709,
+       "percent": 7.6,
+       "effect": "raises"
+      },
+      {
+       "group": "trend",
+       "label": "Trend and momentum",
+       "value": 0.0094,
+       "percent": 1.0,
+       "effect": "raises"
+      }
+     ],
+     "method": "exact Shapley values over 6 behaviour groups; background = training median",
+     "reason": null
+    },
+    "path": [
+     {
+      "date": "2026-06-02",
+      "x": 0.969,
+      "y": -0.777,
+      "outside": false
+     },
+     {
+      "date": "2026-06-03",
+      "x": 2.674,
+      "y": -1.681,
+      "outside": false
+     },
+     {
+      "date": "2026-06-04",
+      "x": 1.989,
+      "y": -1.982,
+      "outside": false
+     },
+     {
+      "date": "2026-06-05",
+      "x": 1.184,
+      "y": -1.217,
+      "outside": false
+     },
+     {
+      "date": "2026-06-08",
+      "x": 1.812,
+      "y": -0.448,
+      "outside": false
+     },
+     {
+      "date": "2026-06-09",
+      "x": 0.233,
+      "y": -1.217,
+      "outside": false
+     },
+     {
+      "date": "2026-06-10",
+      "x": -0.036,
+      "y": -1.557,
+      "outside": false
+     },
+     {
+      "date": "2026-06-11",
+      "x": 0.022,
+      "y": -1.344,
+      "outside": false
+     },
+     {
+      "date": "2026-06-12",
+      "x": 1.184,
+      "y": -0.378,
+      "outside": false
+     },
+     {
+      "date": "2026-06-15",
+      "x": 10.337,
+      "y": 8.079,
+      "outside": true
+     }
+    ],
+    "region": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "rx": 4.1635,
+     "ry": 3.1571,
+     "share": 0.95
+    },
+    "narrative": "On 15 Jun 2026 DEMO scored 0.94, above its adaptive limit of 0.35. In addition, 2 of 3 deviation metrics were beyond their limits. Price return (28 %) and intraday range (27 %) explain most of the score. The period before it was turbulent.",
+    "event_id": "EV-TEST_DEMO-20260615",
+    "validated": false
+   },
+   {
+    "alert_id": "AL-TEST_DEMO-20251205",
+    "instrument_id": "TEST:DEMO",
+    "symbol": "DEMO",
+    "name": "Aventra Synthetic Test Asset",
+    "trading_date": "2025-12-05",
+    "is_current": false,
+    "first_seen_at": "2026-12-23T18:24:33Z",
+    "triggers": [
+     {
+      "name": "deviation_consensus",
+      "label": "At least 2 of 3 deviation metrics beyond their limits",
+      "value": 2.0,
+      "limit": 2.0
+     }
+    ],
+    "score": 0.2103,
+    "severity": "LOW",
+    "risk": {
+     "score": 8.4,
+     "level": "LOW"
+    },
+    "regime": "calm",
+    "state": "calm_unusual",
+    "attribution": {
+     "status": "ok",
+     "explains": "mahalanobis_sq",
+     "score": 16.4282,
+     "base": 0.0,
+     "sum_of_contributions": 16.4282,
+     "contributions": [
+      {
+       "group": "gap_pct",
+       "label": "Opening gap",
+       "value": 7.7521,
+       "percent": 47.2,
+       "effect": "raises"
+      },
+      {
+       "group": "log_volume",
+       "label": "Trading volume",
+       "value": 6.7001,
+       "percent": 40.8,
+       "effect": "raises"
+      },
+      {
+       "group": "volatility_20",
+       "label": "20-period volatility",
+       "value": 0.7599,
+       "percent": 4.6,
+       "effect": "raises"
+      },
+      {
+       "group": "range_pct",
+       "label": "Intraday range",
+       "value": 0.6085,
+       "percent": 3.7,
+       "effect": "raises"
+      },
+      {
+       "group": "return_1",
+       "label": "Daily return",
+       "value": 0.6076,
+       "percent": 3.7,
+       "effect": "raises"
+      }
+     ],
+     "method": "exact decomposition of the squared Mahalanobis distance over 5 signals; background = the asset's normal centre",
+     "reason": null
+    },
+    "path": [
+     {
+      "date": "2025-11-24",
+      "x": -3.19,
+      "y": -0.297,
+      "outside": false
+     },
+     {
+      "date": "2025-11-25",
+      "x": -2.719,
+      "y": 0.519,
+      "outside": false
+     },
+     {
+      "date": "2025-11-26",
+      "x": -2.277,
+      "y": -0.646,
+      "outside": false
+     },
+     {
+      "date": "2025-11-27",
+      "x": -2.147,
+      "y": 0.685,
+      "outside": false
+     },
+     {
+      "date": "2025-11-28",
+      "x": -2.104,
+      "y": -0.352,
+      "outside": false
+     },
+     {
+      "date": "2025-12-01",
+      "x": -2.123,
+      "y": -0.342,
+      "outside": false
+     },
+     {
+      "date": "2025-12-02",
+      "x": -1.447,
+      "y": 0.878,
+      "outside": false
+     },
+     {
+      "date": "2025-12-03",
+      "x": -1.378,
+      "y": -1.071,
+      "outside": false
+     },
+     {
+      "date": "2025-12-04",
+      "x": -1.542,
+      "y": -0.713,
+      "outside": false
+     },
+     {
+      "date": "2025-12-05",
+      "x": -1.466,
+      "y": 0.65,
+      "outside": false
+     }
+    ],
+    "region": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "rx": 4.1635,
+     "ry": 3.1571,
+     "share": 0.95
+    },
+    "narrative": "On 5 Dec 2025, 2 of 3 deviation metrics were beyond their limits for DEMO, although its score of 0.21 stayed below the limit. Opening gap (47 %) and trading volume (41 %) explain most of the distance from normal behaviour. The period before it was calm.",
+    "event_id": null,
+    "validated": false
+   },
+   {
+    "alert_id": "AL-TEST_DEMO-20251013",
+    "instrument_id": "TEST:DEMO",
+    "symbol": "DEMO",
+    "name": "Aventra Synthetic Test Asset",
+    "trading_date": "2025-10-13",
+    "is_current": false,
+    "first_seen_at": "2026-12-23T18:24:33Z",
+    "triggers": [
+     {
+      "name": "adaptive_limit",
+      "label": "Above the adaptive limit",
+      "value": 0.3793,
+      "limit": 0.35
+     }
+    ],
+    "score": 0.3793,
+    "severity": "LOW",
+    "risk": {
+     "score": 11.0,
+     "level": "LOW"
+    },
+    "regime": "calm",
+    "state": "calm_unusual",
+    "attribution": {
+     "status": "ok",
+     "explains": "ensemble_score",
+     "score": 0.3793,
+     "base": 0.0,
+     "sum_of_contributions": 0.3793,
+     "contributions": [
+      {
+       "group": "return",
+       "label": "Price return",
+       "value": 0.2081,
+       "percent": 54.8,
+       "effect": "raises"
+      },
+      {
+       "group": "range",
+       "label": "Intraday range",
+       "value": 0.0884,
+       "percent": 23.3,
+       "effect": "raises"
+      },
+      {
+       "group": "trend",
+       "label": "Trend and momentum",
+       "value": 0.0446,
+       "percent": 11.7,
+       "effect": "raises"
+      },
+      {
+       "group": "volatility",
+       "label": "20-period volatility",
+       "value": 0.0336,
+       "percent": 8.8,
+       "effect": "raises"
+      },
+      {
+       "group": "gap",
+       "label": "Opening gap",
+       "value": 0.005,
+       "percent": 1.3,
+       "effect": "raises"
+      },
+      {
+       "group": "volume",
+       "label": "Trading volume",
+       "value": -0.0003,
+       "percent": 0.1,
+       "effect": "lowers"
+      }
+     ],
+     "method": "exact Shapley values over 6 behaviour groups; background = training median",
+     "reason": null
+    },
+    "path": [
+     {
+      "date": "2025-09-30",
+      "x": -0.638,
+      "y": -0.451,
+      "outside": false
+     },
+     {
+      "date": "2025-10-01",
+      "x": -0.536,
+      "y": -0.375,
+      "outside": false
+     },
+     {
+      "date": "2025-10-02",
+      "x": -1.235,
+      "y": -0.943,
+      "outside": false
+     },
+     {
+      "date": "2025-10-03",
+      "x": -0.99,
+      "y": -0.557,
+      "outside": false
+     },
+     {
+      "date": "2025-10-06",
+      "x": -1.149,
+      "y": -0.397,
+      "outside": false
+     },
+     {
+      "date": "2025-10-07",
+      "x": -1.459,
+      "y": -1.012,
+      "outside": false
+     },
+     {
+      "date": "2025-10-08",
+      "x": -1.358,
+      "y": -0.013,
+      "outside": false
+     },
+     {
+      "date": "2025-10-09",
+      "x": -2.126,
+      "y": 0.237,
+      "outside": false
+     },
+     {
+      "date": "2025-10-10",
+      "x": -1.731,
+      "y": 0.806,
+      "outside": false
+     },
+     {
+      "date": "2025-10-13",
+      "x": -0.661,
+      "y": -0.01,
+      "outside": false
+     }
+    ],
+    "region": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "rx": 4.1635,
+     "ry": 3.1571,
+     "share": 0.95
+    },
+    "narrative": "On 13 Oct 2025 DEMO scored 0.38, above its adaptive limit of 0.35. Price return (55 %) and intraday range (23 %) explain most of the score. The period before it was calm.",
+    "event_id": null,
+    "validated": false
+   },
+   {
+    "alert_id": "AL-TEST_DEMO-20250805",
+    "instrument_id": "TEST:DEMO",
+    "symbol": "DEMO",
+    "name": "Aventra Synthetic Test Asset",
+    "trading_date": "2025-08-05",
+    "is_current": false,
+    "first_seen_at": "2026-12-23T18:24:33Z",
+    "triggers": [
+     {
+      "name": "deviation_consensus",
+      "label": "At least 2 of 3 deviation metrics beyond their limits",
+      "value": 2.0,
+      "limit": 2.0
+     }
+    ],
+    "score": 0.1035,
+    "severity": "LOW",
+    "risk": {
+     "score": 5.6,
+     "level": "LOW"
+    },
+    "regime": "calm",
+    "state": "calm_unusual",
+    "attribution": {
+     "status": "ok",
+     "explains": "mahalanobis_sq",
+     "score": 15.2254,
+     "base": 0.0,
+     "sum_of_contributions": 15.2254,
+     "contributions": [
+      {
+       "group": "log_volume",
+       "label": "Trading volume",
+       "value": 7.384,
+       "percent": 48.4,
+       "effect": "raises"
+      },
+      {
+       "group": "volatility_20",
+       "label": "20-period volatility",
+       "value": 7.0485,
+       "percent": 46.2,
+       "effect": "raises"
+      },
+      {
+       "group": "return_1",
+       "label": "Daily return",
+       "value": 0.7486,
+       "percent": 4.9,
+       "effect": "raises"
+      },
+      {
+       "group": "gap_pct",
+       "label": "Opening gap",
+       "value": 0.0661,
+       "percent": 0.4,
+       "effect": "raises"
+      },
+      {
+       "group": "range_pct",
+       "label": "Intraday range",
+       "value": -0.0218,
+       "percent": 0.1,
+       "effect": "lowers"
+      }
+     ],
+     "method": "exact decomposition of the squared Mahalanobis distance over 5 signals; background = the asset's normal centre",
+     "reason": null
+    },
+    "path": [
+     {
+      "date": "2025-07-23",
+      "x": -0.954,
+      "y": -1.291,
+      "outside": false
+     },
+     {
+      "date": "2025-07-24",
+      "x": -0.609,
+      "y": -1.548,
+      "outside": false
+     },
+     {
+      "date": "2025-07-25",
+      "x": -1.518,
+      "y": -0.697,
+      "outside": false
+     },
+     {
+      "date": "2025-07-28",
+      "x": -0.934,
+      "y": 0.208,
+      "outside": false
+     },
+     {
+      "date": "2025-07-29",
+      "x": -1.32,
+      "y": -0.44,
+      "outside": false
+     },
+     {
+      "date": "2025-07-30",
+      "x": -1.629,
+      "y": -0.363,
+      "outside": false
+     },
+     {
+      "date": "2025-07-31",
+      "x": -3.6,
+      "y": -0.098,
+      "outside": false
+     },
+     {
+      "date": "2025-08-01",
+      "x": -3.645,
+      "y": 0.362,
+      "outside": false
+     },
+     {
+      "date": "2025-08-04",
+      "x": -3.696,
+      "y": -0.691,
+      "outside": false
+     },
+     {
+      "date": "2025-08-05",
+      "x": -3.064,
+      "y": 0.277,
+      "outside": false
+     }
+    ],
+    "region": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "rx": 4.1635,
+     "ry": 3.1571,
+     "share": 0.95
+    },
+    "narrative": "On 5 Aug 2025, 2 of 3 deviation metrics were beyond their limits for DEMO, although its score of 0.10 stayed below the limit. Trading volume (48 %) and 20-period volatility (46 %) explain most of the distance from normal behaviour. The period before it was calm.",
+    "event_id": null,
+    "validated": false
+   }
+  ]
+ },
  "lead_lag": {
   "status": "insufficient_data",
   "days_with_news": 10,
@@ -13998,7 +20258,7 @@
    "model_name": "isolation_forest",
    "model_version": "0.1.0+2025-07-15",
    "symbol": "TEST_DEMO",
-   "training_date": "2026-09-27T18:19:55Z",
+   "training_date": "2026-12-23T18:24:29Z",
    "trained_through": "2025-07-15",
    "dataset_version": "aventra_demo_dataset/sha1:ec6e84135261bf62",
    "training_data_hash": "sha1:ec6e84135261bf62",
@@ -14070,13 +20330,14 @@
   "relative_return": "Return minus the benchmark's return for the same trading date (NaN when no benchmark)."
  },
  "timings_ms": {
-  "market_data": 1327.0,
-  "features": 25.1,
-  "fingerprint": 124.9,
-  "anomaly_detection": 519.0,
-  "news_and_sentiment": 33.4,
-  "correlation_risk_evidence": 7.3,
-  "total": 2467.0
+  "market_data": 1056.1,
+  "features": 18.5,
+  "fingerprint": 112.5,
+  "anomaly_detection": 377.4,
+  "news_and_sentiment": 14.8,
+  "correlation_risk_evidence": 30.8,
+  "adaptive_layer": 4008.5,
+  "total": 6006.3
  },
  "disclaimer": "Aventra provides analytical signals and evidence, not financial advice or guaranteed predictions."
 }

@@ -1,0 +1,56 @@
+/* Line charts with a shared crosshair, the info mark and the motion control. Tokens from tokens.css. */
+
+.chart-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s-3); min-height: 1.5em; margin: 0 0 var(--s-2); color: var(--text-2); font: .8125rem/1.5 var(--font-mono); font-variant-numeric: tabular-nums; }
+.chart-readout b { color: var(--text); font-weight: 500; }
+.chart-plot { border-radius: var(--r-sm); cursor: crosshair; touch-action: pan-y; }
+.chart-plot.is-selectable { cursor: pointer; }
+.chart-cursor { stroke: var(--text-3); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
+.chart-cursor-dot { fill: var(--text); stroke: var(--bg-1); stroke-width: 2; pointer-events: none; }
+.line-chart .chart-caption, .limit-chart .chart-caption { font-size: .75rem; }
+
+/* Fingerprint glyph: SVG text shrinks with the drawing, so narrow drawings use larger units. */
+.fp-glyph { container-type: inline-size; }
+.fp-glyph figcaption { font-size: .75rem; }
+.fp-glyph .fp-ring-label, .fp-glyph .fp-label, .fp-glyph .fp-label-z { font-size: 12.5px; }
+@container (max-width: 420px) { .fp-glyph .fp-ring-label, .fp-glyph .fp-label, .fp-glyph .fp-label-z { font-size: 15px; } }
+@container (max-width: 342px) { .fp-glyph .fp-ring-label, .fp-glyph .fp-label, .fp-glyph .fp-label-z { font-size: 18px; } }
+@container (max-width: 284px) { .fp-glyph .fp-ring-label, .fp-glyph .fp-label, .fp-glyph .fp-label-z { font-size: 21px; } }
+
+/* The way back from a pinned day; it keeps its place while there is nothing to go back from. */
+.limit-readout { position: relative; }
+.day-back { float: right; margin: 0 0 var(--s-2) var(--s-4); }
+.day-back.is-idle { visibility: hidden; }
+@media (max-width: 560px) {
+  .limit-readout { display: flex; flex-direction: column; align-items: flex-start; }
+  .day-back { float: none; order: 1; margin: auto 0 0; }
+  .line-chart .chart-caption, .limit-chart .chart-caption { flex-wrap: wrap; }
+  :is(.line-chart, .limit-chart) .chart-caption span { white-space: nowrap; }
+  :is(.line-chart, .limit-chart) .chart-caption span:nth-child(2) { order: 1; flex-basis: 100%; white-space: normal; text-align: left; }
+}
+
+/* Info mark */
+.not-validated { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.not-validated small { color: var(--text-3); font-size: .78rem; line-height: 1.5; }
+.info-mark { position: relative; display: inline-flex; }
+.info-mark button { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-pill); background: none; color: var(--cyan); }
+.info-mark button:active { background: var(--bg-4); }
+.info-text { position: absolute; z-index: var(--z-content); top: calc(100% + 4px); right: 0; width: max-content; max-width: min(280px, 70vw); padding: 10px 12px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--bg-3); color: var(--text-2); box-shadow: var(--shadow-2); font: 400 .8125rem/1.5 var(--font-ui); text-align: left; visibility: hidden; opacity: 0; transition: opacity var(--t-fast) var(--ease); }
+.info-text b { color: var(--text); font-weight: 600; }
+.info-mark.is-open .info-text { visibility: visible; opacity: 1; }
+@media (pointer: coarse) { .info-mark button { width: 44px; height: 44px; } }
+@media (max-width: 560px) {
+  .panel-limit, .panel-head { position: relative; }
+  .panel-aside:has(> .info-mark:only-child) { position: absolute; top: -12px; right: -12px; }
+}
+
+/* Motion control in the footer */
+.motion-control { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); min-width: 0; margin: 0; padding: 0; border: 0; }
+.motion-control legend { float: left; padding: 0; }
+.motion-control > div { display: flex; padding: 2px; border: 1px solid var(--line-2); border-radius: var(--r-pill); }
+.motion-control label { position: relative; display: inline-flex; align-items: center; cursor: pointer; font: inherit; }
+.motion-control label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.motion-control label span { display: inline-flex; align-items: center; align-self: stretch; min-height: 28px; padding: 0 12px; border-radius: var(--r-pill); color: var(--text-2); transition: color var(--t-fast), background var(--t-fast); }
+.motion-control input:checked + span { background: var(--bg-4); color: var(--text); box-shadow: inset 0 0 0 1px var(--green-line); }
+.motion-control input:focus-visible + span { box-shadow: var(--focus); }
+.motion-control small { font-size: .75rem; }
+@media (hover: hover) { .motion-control label:hover span { color: var(--text); } }

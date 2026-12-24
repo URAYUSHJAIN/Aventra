@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Fingerprint } from '../../types/api'
-import { fmtDimension, fmtScore, fmtSigned } from '../../utils/format'
+import { fmtDate, fmtDimension, fmtScore, fmtSigned } from '../../utils/format'
 import { Badge, fingerprintTone } from '../common/Badge'
 import { Panel } from '../common/Panel'
 import { FingerprintGlyph } from './FingerprintGlyph'
@@ -14,7 +14,7 @@ export function FingerprintPanel({ fingerprint, id }: { fingerprint: Fingerprint
   const series = dim ? fingerprint.series[dim] ?? [] : []
   const unit = selected?.unit ?? 'fraction'
   return <Panel id={id} className="panel-fingerprint" eyebrow="BEHAVIOURAL FINGERPRINT" titleId="fp-title" title="Current vs normal behaviour"
-    aside={<><Badge tone={fingerprintTone(fingerprint.level)}>{LEVEL_TEXT[fingerprint.level] ?? fingerprint.level}</Badge><small className="panel-aside-note">deviation score {fmtScore(fingerprint.score)}</small></>}>
+    aside={<><Badge tone={fingerprintTone(fingerprint.level)}>{LEVEL_TEXT[fingerprint.level] ?? fingerprint.level}</Badge><small className="panel-aside-note">latest day, {fmtDate(fingerprint.as_of)} · deviation score {fmtScore(fingerprint.score)}</small></>}>
     {fingerprint.status === 'insufficient_history' ? <p className="empty-note">Not enough history to build a reliable fingerprint for this asset.</p> : <>
       <div className="fp-layout">
         <FingerprintGlyph dimensions={fingerprint.dimensions} selected={dim} />
@@ -26,7 +26,7 @@ export function FingerprintPanel({ fingerprint, id }: { fingerprint: Fingerprint
               <td>{fmtDimension(d.value, d.unit)}</td><td>{fmtDimension(d.baseline_median, d.unit)}</td><td>{fmtDimension(d.p05, d.unit)} – {fmtDimension(d.p95, d.unit)}</td>
               <td><span className="z-bar" style={{ '--z': Math.min(Math.abs(d.robust_z ?? 0) / 6, 1) } as React.CSSProperties} data-dir={(d.robust_z ?? 0) >= 0 ? 'up' : 'down'}>{fmtSigned(d.robust_z, 1)}</span></td></tr>)}</tbody>
           </table>
-          {selected && <div className="fp-series"><p className="chart-title">{selected.label} against its adaptive baseline</p><LineChart ariaLabel={`${selected.label} against its adaptive baseline`} bandLabel="baseline median ± 2 robust σ" height={180}
+          {selected && <div className="fp-series"><p className="chart-title">{selected.label} against its adaptive baseline</p><LineChart ariaLabel={`${selected.label} against its adaptive baseline`} bandLabel="baseline median ± 2 robust σ" highlightText="far from its baseline" height={180}
             points={series.map((p) => ({ label: p.date, value: p.value, lower: p.lower, upper: p.upper, highlight: Math.abs(p.robust_z ?? 0) >= 4 }))}
             format={(v) => fmtDimension(v, unit)} /></div>}
         </div>

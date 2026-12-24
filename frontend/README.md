@@ -1,16 +1,27 @@
-# React + Vite
+# Aventra frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19, TypeScript, Vite 8 and Tailwind v4. It shows what the Flask API returns and invents nothing: missing data has its own visible state.
 
-Currently, two official plugins are available:
+## Commands (Node.js 22.13 or newer)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `npm ci`: install the locked packages
+- `npm run dev`: development server; `/api` goes to `http://127.0.0.1:5000` (set `AVENTRA_API_PROXY` for another address)
+- `npm test` and `npm run typecheck`: Vitest with jsdom, then the type check (the build does not check types)
+- `npm run build`: production files in `dist/`
 
-## React Compiler
+In Windows PowerShell use `npm.cmd` if scripts are blocked.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Data flow
 
-## Expanding the ESLint configuration
+`services/*.ts` (all network calls, typed by `types/api.ts`) → `hooks/useApiResource.ts` (loading, success, error) → `pages/` and `components/`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Folders in `src/`
+
+- `App.tsx`: routes, page titles, one lazy chunk per page
+- `components/common`: shared parts; wrap a panel in `ErrorBoundary` so an error stays inside it
+- `components/intelligence`, `components/adaptive`: analysis panels; `StateViews.tsx` has the loading, error and unavailable states
+- `components/search`: instrument search; `components/visual`: decorative 3D, loaded near the viewport
+- `styles`: `tokens.css` first (colours, sizes), then one file per area; fonts are in `public/fonts`
+- `test`: fetch mock and fixtures; tests never call a real server
+
+Optional build settings are in `.env.example`. Everything that starts with `VITE_` is public: never put a secret there.

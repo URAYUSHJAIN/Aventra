@@ -1,5 +1,5 @@
 import { apiGet, apiGetWithStatus, apiPost } from './apiClient'
-import type { AnalysisPending, Assessment, InstrumentSummary, Intelligence, Job, NewsItem, SearchResult, SnapshotItem, Watchlist } from '../types/api'
+import type { AnalysisPending, Intelligence, Job, NewsItem, SearchResult, SnapshotItem, Watchlist } from '../types/api'
 
 const encode = encodeURIComponent
 const POLL_MS = 2_000
@@ -14,7 +14,6 @@ export function searchInstruments(q: string, filters: SearchFilters = {}, cursor
   return apiGet<SearchResult>(`/api/instruments/search?${params}`, { signal, retries: 0 })
 }
 
-export const getInstrument = (id: string, signal?: AbortSignal) => apiGet<InstrumentSummary & { data_providers: Array<{ provider: string; configured: boolean; reason: string | null }> }>(`/api/instruments/${encode(id)}`, { signal })
 export const getWatchlist = (signal?: AbortSignal) => apiGet<Watchlist>('/api/watchlists/default', { signal })
 export const getSnapshots = (ids: string[], signal?: AbortSignal) => apiGet<{ items: SnapshotItem[] }>(`/api/market/snapshots?ids=${ids.map(encode).join(',')}`, { signal, timeoutMs: 90_000 }).then((d) => d.items)
 export const getJob = (id: number, signal?: AbortSignal) => apiGet<Job>(`/api/jobs/${id}`, { signal })
@@ -46,6 +45,3 @@ export async function getIntelligence(id: string, { refresh = false, signal, onP
 
 export const getNews = (id: string, limit = 8, signal?: AbortSignal) =>
   apiGet<{ instrument_id: string; items: NewsItem[]; data_source: { status: string; message: string | null; is_demo: boolean } }>(`/api/news?instrument=${encode(id)}&limit=${limit}`, { signal, timeoutMs: 90_000 })
-
-export const getEvidence = (anomalyId: string, signal?: AbortSignal) =>
-  apiGet<Pick<Assessment, 'evidence' | 'explanation' | 'risk'> & { event_id: string; anomaly_id: string; trading_date: string }>(`/api/evidence/${encode(anomalyId)}`, { signal })

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { IntelligencePage } from './IntelligencePage'
 import { CapabilityPage } from './CapabilityPage'
 import { NewsAnalysis } from '../components/news/NewsAnalysis'
@@ -20,13 +20,18 @@ describe('IntelligencePage', () => {
     render(<IntelligencePage />)
     expect(screen.getByRole('status').textContent).toMatch(/Loading analysis/)
     expect(await screen.findByRole('heading', { name: /Price with detected anomalies/ })).toBeTruthy()
-    for (const name of [/Current vs normal behaviour/, /News sentiment/, /Signals aligned with/, /Why this was flagged/]) expect(screen.getByRole('heading', { name })).toBeTruthy()
+    const picker = within(screen.getByRole('group', { name: 'Day shown in the panels' }))
+    fireEvent.click(picker.getByRole('button', { name: /more alert days/ }))
+    fireEvent.click(picker.getByRole('button', { name: 'Jun 15, 2026 0.65 limit' }))      // the flagged day; the page opens on the latest one
+    for (const name of [/Current vs normal behaviour/, /Build-up over several sessions/, /News sentiment/, /Signals aligned with/, /Why this was flagged/]) expect(screen.getByRole('heading', { name })).toBeTruthy()
     expect(screen.getAllByText(/DEMO · SYNTHETIC DATA/).length).toBeGreaterThan(0)
     expect(screen.getByRole('heading', { name: fixture.asset.name })).toBeTruthy()
     expect(screen.getAllByText(/TEST:DEMO/).length).toBeGreaterThan(0)
     const event = fixture.events[0]
     expect(screen.getByRole('img', { name: new RegExp(`Risk ${Math.round(event.risk.score)} out of 100`) })).toBeTruthy()
     expect(screen.getAllByText(/regulator opens investigation/).length).toBeGreaterThan(0)
+    expect(screen.getByText('No build-up')).toBeTruthy()
+    expect(screen.getByText('Divided')).toBeTruthy()          // one clearly negative and one clearly positive article
   })
 
   it('asks for a search when no instrument is selected, without calling the analysis API', () => {
@@ -73,7 +78,7 @@ describe('CapabilityPage', () => {
     mockFetch(routeIntelligence)
     render(<CapabilityPage capability='risk' />)
     expect(await screen.findByRole('heading', { name: /Risk signal/ })).toBeTruthy()
-    expect(screen.getByRole('heading', { name: /Why this was flagged/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /What the evidence shows/ })).toBeTruthy()      // the latest day is not a flagged one
     expect(screen.queryByRole('heading', { name: /Current vs normal behaviour/ })).toBeNull()
   })
 })
