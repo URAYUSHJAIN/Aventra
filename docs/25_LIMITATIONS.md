@@ -2,12 +2,12 @@
 
 ## Data and providers
 
-- **Keys decide coverage.** Without keys, analysis is limited to Binance/CoinGecko crypto, Frankfurter/ECB forex and Indian mutual funds (NAV). The following are *listed and searchable* but return `PROVIDER_UNAVAILABLE`:
+- **Keys decide coverage.** Without keys, analysis is limited to Binance/Coinbase/CoinGecko crypto, Frankfurter/ECB forex and Indian mutual funds (NAV). The following are *listed and searchable* but return `PROVIDER_UNAVAILABLE`:
   - US and BSE equities/ETFs (Alpha Vantage key; the free tier allows 25 requests a day);
   - NSE equities, ETFs, REITs, InvITs, bonds and indices (Upstox token, personal use per Upstox);
   - rates and commodities (FRED key).
-- **News.** Alpha Vantage `NEWS_SENTIMENT` is the only news source; it needs a key and covers US tickers, crypto and forex.
-  - **Indian equities, mutual funds and rates have no permitted news source**, so their news status is `unavailable` and their risk basis is market-only.
+- **News.** Alpha Vantage `NEWS_SENTIMENT` is the only news source for correlation and risk; it needs a key and covers US tickers, crypto and forex. GDELT headlines (no key) feed only the additional sentiment signals.
+  - **Indian equities, mutual funds and rates have no news source for the risk score**, so their news status is `unavailable` and their risk basis is market-only.
   - Alpha Vantage timestamps carry no timezone and are **assumed to be UTC** (recorded in each item's provenance).
 - **Calendars.** There is no XNSE calendar in exchange_calendars; **XBOM is the NSE proxy**. Phase 0 found known mismatches (Muhurat sessions and two unexplained dates), so historical sessions come from observed bars.
 - **Classification.**
@@ -30,10 +30,16 @@
 ## Models
 
 - **FinBERT.** English only, 64-token sentence inputs, unweighted sentence mean, uncalibrated confidence. Its PhraseBank evaluation overlaps with its training data.
-- **Uncalibrated defaults.** All thresholds and weights (ensemble, severity, correlation, risk) are defaults. In EXP-03 the production ensemble is **not** uniformly the best detector: LOF and ablations win on crypto. It also misses most single-day volume and volatility spikes at the default threshold.
+- **Uncalibrated defaults.** The ensemble, severity, correlation and risk weights and thresholds in the product are defaults. EXP-04 tested ensemble weights chosen on validation data (they include LOF and differ per asset class), but the product does not use them. With the default weights the ensemble finds only 8 % of single-day volume spikes and 16 % of range spikes on crypto (calibrated: 53 % and 55 %).
+- **Escalation** settings were chosen on validation data (EXP-04). The channel helps on crypto only, does not help on funds, and has its own alert state: an escalation alert without an ensemble flag does not create a stored event.
+- **Alarm limits drift.** Limits set in calm months are too low for turbulent ones: in EXP-04 a 2 % budget became 9.3 % on mutual funds.
+- **Adaptive alert limit** (EXP-08): worse than the fixed limit on crypto, better on forex and mutual funds with more false alarms. It is an additional signal and does not change the score, the 0.65 flag or the risk.
+- **Order-book patterns** (spoofing-like, layering-like, quote stuffing) are rules checked with simulated data only. Normal market making also triggers them; they are not evidence of manipulation.
+- **News/price direction check** is not defined for forex and rates (`not_applicable`) and has not been evaluated.
 - **EXP-01** is a v0.1 record on Yahoo-era NSE data and cannot be reproduced with current providers without an Upstox token.
+- **EXP-04 to EXP-06** use inserted anomalies of our own design, events mostly chosen by the authors, and instruments that still exist today.
 - **Experimental parts.** The LSTM autoencoder and LOF are experimental (evaluation only). Change points are retrospective annotations.
-- **Risk.** There is no trained risk model and no SHAP; risk is a transparent formula with exact linear contributions.
+- **Risk.** There is no trained risk model; risk is a transparent formula with exact linear contributions. Shapley values explain the anomaly score, not the risk score.
 - **Correlation** is temporal and asset alignment, never causation. Lead/lag needs at least 20 news days.
 
 ## Engineering
@@ -41,15 +47,15 @@
 - The API process keeps a small in-memory cache for sync mode only. The worker and API share state through the database.
 - One gunicorn worker (FinBERT memory); the worker container scales horizontally on PostgreSQL (`SKIP LOCKED`).
 - The frontend uses a manual router (every navigation is a full page load) and hand-drawn SVG charts.
-- The `/doc` publication cards (patent, research paper, review paper) are marked Coming Soon: no documents exist yet.
-- The 3D scenes are decorative; the first page that shows one downloads the three.js chunk (~133 kB gzip). There is no "Financials" tab because no fundamentals endpoint exists.
+- The patent application is published, not granted; `/patent` shows which parts of its claims the code implements. The research and review papers have no public link yet.
+- One 3D view shows data (the behaviour tunnel on the analysis page); the other scenes are decorative. The three.js chunk (~133 kB gzip) loads when a scene comes near the screen. There is no "Financials" tab because no fundamentals endpoint exists.
 - `pip install` of the backend requirements may upgrade shared packages in a global Python (it upgraded `packaging`, which conflicts with an unrelated Streamlit install on the development machine). Use a virtual environment.
 
 ## Future work (ordered)
 
-1. Obtain the Alpha Vantage educational tier and/or an Upstox token, then run EXP-03 on equities, ETFs and indices.
-2. Calibrate ensemble weights and the flag threshold on validation data per asset class; add multi-day and multi-feature injections; use more seeds.
+1. Obtain the Alpha Vantage educational tier and/or an Upstox token, then run EXP-04 on equities, ETFs and indices.
+2. Decide whether the calibrated per-class weights from EXP-04 (with LOF as a fourth component) should replace the defaults in the product, and test another adaptive limit for crypto on new data.
 3. Run OpenFIGI refinement over the full equity/ETF master and measure classification accuracy on a labelled sample.
 4. Find a permitted news source for Indian instruments; hand-label a news sample to measure entity linking.
-5. Curate a sourced known-event benchmark per asset class and evaluate detection lead time.
+5. Test the evidence chain with analysts, and evaluate the news/price direction check.
 6. A trained risk model with SHAP once labelled outcomes exist.

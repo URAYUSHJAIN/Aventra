@@ -13,7 +13,10 @@ The live matrix is served at `GET /api/providers`.
 |---|---|---|---|
 | `upstox` | Listing (public instrument file, keyless): NSE/BSE equities, ETFs (name rule), REITs (`RR`), InvITs (`IV`), government bonds (`GS/SG/TB/GB/N*`), indices. **Daily candles need a token.** | `UPSTOX_ACCESS_TOKEN` (personal use only per Upstox) | 300/min |
 | `alpha_vantage` | US/BSE equity & ETF daily history, `LISTING_STATUS`, `SYMBOL_SEARCH`, **`NEWS_SENTIMENT` (the only news source)** | `ALPHAVANTAGE_API_KEY` | 5/min, 25/day budget (`AVENTRA_ALPHAVANTAGE_DAILY_BUDGET`) |
-| `binance` | Crypto listing (`exchangeInfo`) and daily OHLCV (1,000 per request, paginated) | none | 600/min, honours `Retry-After` |
+| `binance` | Crypto listing (`exchangeInfo`) and daily OHLCV (1,000 per request, paginated), from the official market-data-only host `data-api.binance.vision` (`AVENTRA_BINANCE_BASE_URL`). **Non-commercial use only, with attribution** ([Dataset Terms v1.1](https://data.binance.vision/Binance_Vision-Terms_of_Use.pdf), CC BY-NC-SA 4.0) | none | 600/min, honours `Retry-After` |
+| `gdelt_gal` (`ml/news/gdelt.py`) | GDELT Article List: English headlines for instruments with a usable name, Indian equities included. **Only for the additional sentiment signals; never in correlation, risk or the news list**, because its times are the times at which GDELT saw an article. Searched periods are recorded. "Source: The GDELT Project" with a [link](https://www.gdeltproject.org/) is required | none | per analysis 8 s, 15 MB; worker polling (`AVENTRA_GDELT=1`) 400 MB/day |
+| `coinbase` | Crypto listing (`products`, USD pairs) and daily OHLCV (300 per request); own instruments `CRYPTO:CB-<BASE>-USD`, never mixed with Binance pairs. Added after Phase 0 as the crypto source of EXP-04 to EXP-07. **Market Data Terms not reviewed.** | none | 300/min |
+| `binance_orderbook` (`ml/orderbook/`) | Level 2 order book and trades of Binance pairs, 10–60 s on demand: WebSocket `data-stream.binance.vision`, snapshots `data-api.binance.vision` (market-data-only hosts, non-commercial use). Coinbase pairs only with `AVENTRA_ORDERBOOK_COINBASE=1` (local use; display terms not verified). No other exchange. | none | 2 captures at once, 20,000 messages or 8 MB each, 30 s cooldown per instrument, 120 REST calls/min |
 | `coingecko` | Coin listing with clean names, market-cap popularity (search ordering only), daily close + volume (365 days keyless) | optional `COINGECKO_DEMO_API_KEY` | 5/min keyless |
 | `frankfurter` | FX listing (870 pairs from ECB currencies) and daily reference rates | none | 60/min |
 | `ecb` | FX cross rates (fallback to Frankfurter) | none | 30/min |
@@ -24,6 +27,11 @@ The live matrix is served at `GET /api/providers`.
 | `sec` | US issuer listing (Nasdaq/NYSE/CBOE); ETF by name rule | none; set `AVENTRA_SEC_USER_AGENT` to an organisation + real contact address (SEC fair access) | 60/min (SEC allows 10/s) |
 | `synthetic_test` | `TEST:DEMO` only when `AVENTRA_ENABLE_SYNTHETIC_TEST_DATA=1` (automated tests) | — | — |
 
+Company families (`ml/companies/gleif.py`, checked live on 2026-12-24): the Global LEI Foundation API `https://api.gleif.org/api/v1`, no key, licence CC0 1.0, 60 requests per minute (enforced in code). It is a company register, not a price provider, so it is not part of the router or of `GET /api/providers`. Only a name, an ISIN or an LEI is sent, with a generic User-Agent.
+- It gives: legal name, address, status, direct and ultimate parent (or the reason for not reporting one), direct children, the accounting period of each relation and who confirmed it.
+- It does not give: companies without an LEI or without a reported parent (lists may be incomplete), associates and joint ventures, ownership percentages, revenue or profit.
+- Its ISIN mapping is incomplete: `INE002A01018` (Reliance Industries) returns nothing, so Indian shares are mostly matched by exact name. For an issuer with more than 200 ISINs (Apple has 956) only the first 200 are compared, and the exact name decides.
+
 Router behaviour:
 - A provider is a candidate only when its capability matches the instrument's class and exchange.
 - Candidates are tried in priority order.
@@ -31,7 +39,7 @@ Router behaviour:
 - Stored observations are reused (marked `stale`) when the provider fails.
 - Rows from removed providers (`yahoo_finance_chart`, `google_news_rss`, and the v0.1 demo dataset) are excluded from production reads.
 
-News (added after Phase 0): Google News RSS was removed because `news.google.com/robots.txt` disallows `/rss/search` (AGENTS.md C23). News now comes only from Alpha Vantage `NEWS_SENTIMENT`, which covers US tickers, crypto and forex. **Indian equities have no permitted news source.**
+News (added after Phase 0): Google News RSS was removed because `news.google.com/robots.txt` disallows `/rss/search` (AGENTS.md C23). News now comes only from Alpha Vantage `NEWS_SENTIMENT`, which covers US tickers, crypto and forex. **Indian equities have no permitted news source for correlation and risk**; GDELT gives them headlines for the additional sentiment signals (2026-12-23).
 
 Classes not claimed:
 - US mutual funds (no permitted listing or prices);

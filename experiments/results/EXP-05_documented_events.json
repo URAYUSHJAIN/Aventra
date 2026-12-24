@@ -1,0 +1,5062 @@
+{
+ "experiment_id": "EXP-05_documented_events",
+ "generated_at": "2026-12-12T18:12:41Z",
+ "command": "py -3.12 -m ml.evaluation.known_events",
+ "protocol": "experiments/PROTOCOL.md \u00a73",
+ "frozen_settings_sha256": "c0b6a39557f7a015045add37f985a8bab228de66887660f1b7657cb7a83edaa9",
+ "budget": 0.02,
+ "summary": {
+  "census": {
+   "events": 10,
+   "detectors": {
+    "statistical": {
+     "hits": 9,
+     "expected_by_chance": 0.3,
+     "p": 1.757029462788765e-13,
+     "early_alarms": 2,
+     "early_expected": 0.69,
+     "early_p": 0.1468473113484178,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "isolation_forest": {
+     "hits": 6,
+     "expected_by_chance": 0.31,
+     "p": 1.6591315730343123e-07,
+     "early_alarms": 1,
+     "early_expected": 0.74,
+     "early_p": 0.536900044170846,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "lof": {
+     "hits": 3,
+     "expected_by_chance": 0.28,
+     "p": 0.002284277814823829,
+     "early_alarms": 1,
+     "early_expected": 0.59,
+     "early_p": 0.453998811359887,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "lstm_ae": {
+     "hits": 8,
+     "expected_by_chance": 0.31,
+     "p": 3.173490839808956e-11,
+     "early_alarms": 1,
+     "early_expected": 0.72,
+     "early_p": 0.5285933185057492,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "fingerprint": {
+     "hits": 7,
+     "expected_by_chance": 0.31,
+     "p": 3.2941034321169415e-09,
+     "early_alarms": 2,
+     "early_expected": 0.7,
+     "early_p": 0.15264119633705786,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "ensemble_default": {
+     "hits": 8,
+     "expected_by_chance": 0.31,
+     "p": 3.971953329658322e-11,
+     "early_alarms": 1,
+     "early_expected": 0.76,
+     "early_p": 0.5452067698359431,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "ensemble_calibrated": {
+     "hits": 8,
+     "expected_by_chance": 0.31,
+     "p": 3.1734908398089555e-11,
+     "early_alarms": 1,
+     "early_expected": 0.72,
+     "early_p": 0.5285933185057492,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "cusum_rolling_z": {
+     "hits": 2,
+     "expected_by_chance": 0.29,
+     "p": 0.032253620373119324,
+     "early_alarms": 1,
+     "early_expected": 0.65,
+     "early_p": 0.4887659712563136,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "escalation": {
+     "hits": 2,
+     "expected_by_chance": 0.3,
+     "p": 0.03484648052226357,
+     "early_alarms": 1,
+     "early_expected": 0.72,
+     "early_p": 0.5263174605407875,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "two_channel_rolling_z": {
+     "hits": 7,
+     "expected_by_chance": 0.27,
+     "p": 9.351422680933147e-10,
+     "early_alarms": 1,
+     "early_expected": 0.65,
+     "early_p": 0.4898394293185534,
+     "mean_alarm_rate_before": 0.01440329218106996
+    },
+    "two_channel": {
+     "hits": 7,
+     "expected_by_chance": 0.31,
+     "p": 2.5856849228135313e-09,
+     "early_alarms": 1,
+     "early_expected": 0.76,
+     "early_p": 0.5476822787088554,
+     "mean_alarm_rate_before": 0.015637860082304528
+    },
+    "production_default_0.65": {
+     "hits": 3,
+     "expected_by_chance": 0.04,
+     "p": 5.574994519479972e-06,
+     "early_alarms": 0,
+     "early_expected": 0.1,
+     "early_p": 0.9999999999999999,
+     "mean_alarm_rate_before": 0.00205761316872428
+    }
+   }
+  },
+  "act": {
+   "events": 23,
+   "detectors": {
+    "statistical": {
+     "hits": 18,
+     "expected_by_chance": 0.74,
+     "p": 3.825757748180086e-23,
+     "early_alarms": 4,
+     "early_expected": 1.77,
+     "early_p": 0.09586662458481397,
+     "mean_alarm_rate_before": 0.016460905349794233
+    },
+    "isolation_forest": {
+     "hits": 18,
+     "expected_by_chance": 0.71,
+     "p": 1.635279044534018e-23,
+     "early_alarms": 6,
+     "early_expected": 1.52,
+     "early_p": 0.003136532947364781,
+     "mean_alarm_rate_before": 0.01628198246555734
+    },
+    "lof": {
+     "hits": 17,
+     "expected_by_chance": 0.69,
+     "p": 1.1355259616862154e-21,
+     "early_alarms": 4,
+     "early_expected": 1.51,
+     "early_p": 0.06073769350487038,
+     "mean_alarm_rate_before": 0.016460905349794233
+    },
+    "lstm_ae": {
+     "hits": 18,
+     "expected_by_chance": 0.74,
+     "p": 3.7818201984389244e-23,
+     "early_alarms": 4,
+     "early_expected": 1.67,
+     "early_p": 0.08040473818842951,
+     "mean_alarm_rate_before": 0.016460905349794233
+    },
+    "fingerprint": {
+     "hits": 14,
+     "expected_by_chance": 0.64,
+     "p": 6.745152309623053e-17,
+     "early_alarms": 2,
+     "early_expected": 1.34,
+     "early_p": 0.39245419206872123,
+     "mean_alarm_rate_before": 0.01574521381284666
+    },
+    "ensemble_default": {
+     "hits": 18,
+     "expected_by_chance": 0.72,
+     "p": 2.504604090372065e-23,
+     "early_alarms": 4,
+     "early_expected": 1.67,
+     "early_p": 0.08102249170986145,
+     "mean_alarm_rate_before": 0.016460905349794233
+    },
+    "ensemble_calibrated": {
+     "hits": 19,
+     "expected_by_chance": 0.71,
+     "p": 1.2939748730751213e-25,
+     "early_alarms": 6,
+     "early_expected": 1.65,
+     "early_p": 0.004657092747503136,
+     "mean_alarm_rate_before": 0.016103059581320446
+    },
+    "cusum_rolling_z": {
+     "hits": 7,
+     "expected_by_chance": 0.69,
+     "p": 3.346933336271693e-06,
+     "early_alarms": 4,
+     "early_expected": 1.56,
+     "early_p": 0.06697289280375694,
+     "mean_alarm_rate_before": 0.016460905349794233
+    },
+    "escalation": {
+     "hits": 6,
+     "expected_by_chance": 0.68,
+     "p": 4.420514878742767e-05,
+     "early_alarms": 3,
+     "early_expected": 1.53,
+     "early_p": 0.19470441056661225,
+     "mean_alarm_rate_before": 0.016460905349794233
+    },
+    "two_channel_rolling_z": {
+     "hits": 18,
+     "expected_by_chance": 0.67,
+     "p": 6.4087200532053355e-24,
+     "early_alarms": 4,
+     "early_expected": 1.55,
+     "early_p": 0.0648290148002215,
+     "mean_alarm_rate_before": 0.015387368044372874
+    },
+    "two_channel": {
+     "hits": 18,
+     "expected_by_chance": 0.62,
+     "p": 1.3462534696466196e-24,
+     "early_alarms": 4,
+     "early_expected": 1.46,
+     "early_p": 0.05426712537075088,
+     "mean_alarm_rate_before": 0.014313830738951509
+    },
+    "production_default_0.65": {
+     "hits": 15,
+     "expected_by_chance": 0.17,
+     "p": 0.0,
+     "early_alarms": 0,
+     "early_expected": 0.35,
+     "early_p": 1.0,
+     "mean_alarm_rate_before": 0.003757380568974773
+    }
+   }
+  },
+  "shock": {
+   "events": 8,
+   "detectors": {
+    "statistical": {
+     "hits": 6,
+     "expected_by_chance": 0.25,
+     "p": 2.3291631641309472e-08,
+     "early_alarms": 1,
+     "early_expected": 0.57,
+     "early_p": 0.4461364375506871,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "isolation_forest": {
+     "hits": 8,
+     "expected_by_chance": 0.22,
+     "p": 3.5270609964669946e-13,
+     "early_alarms": 3,
+     "early_expected": 0.43,
+     "early_p": 0.007023518972641428,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "lof": {
+     "hits": 6,
+     "expected_by_chance": 0.24,
+     "p": 2.0650979816799113e-08,
+     "early_alarms": 4,
+     "early_expected": 0.51,
+     "early_p": 0.0008636103546775222,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "lstm_ae": {
+     "hits": 8,
+     "expected_by_chance": 0.23,
+     "p": 4.702747995289326e-13,
+     "early_alarms": 3,
+     "early_expected": 0.49,
+     "early_p": 0.010050308938034797,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "fingerprint": {
+     "hits": 7,
+     "expected_by_chance": 0.23,
+     "p": 1.1810615679598052e-10,
+     "early_alarms": 4,
+     "early_expected": 0.49,
+     "early_p": 0.0007615425355030104,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "ensemble_default": {
+     "hits": 8,
+     "expected_by_chance": 0.24,
+     "p": 6.270330660385767e-13,
+     "early_alarms": 3,
+     "early_expected": 0.52,
+     "early_p": 0.012111195673057355,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "ensemble_calibrated": {
+     "hits": 7,
+     "expected_by_chance": 0.24,
+     "p": 1.8491930257758082e-10,
+     "early_alarms": 2,
+     "early_expected": 0.54,
+     "early_p": 0.09820187994228302,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "cusum_rolling_z": {
+     "hits": 6,
+     "expected_by_chance": 0.25,
+     "p": 2.545686487108902e-08,
+     "early_alarms": 1,
+     "early_expected": 0.59,
+     "early_p": 0.4584874990157854,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "escalation": {
+     "hits": 5,
+     "expected_by_chance": 0.25,
+     "p": 1.5967633712285792e-06,
+     "early_alarms": 3,
+     "early_expected": 0.6,
+     "early_p": 0.017867053061911036,
+     "mean_alarm_rate_before": 0.01646090534979424
+    },
+    "two_channel_rolling_z": {
+     "hits": 7,
+     "expected_by_chance": 0.23,
+     "p": 1.2617623688352365e-10,
+     "early_alarms": 2,
+     "early_expected": 0.53,
+     "early_p": 0.09430677256533614,
+     "mean_alarm_rate_before": 0.01594650205761317
+    },
+    "two_channel": {
+     "hits": 8,
+     "expected_by_chance": 0.23,
+     "p": 3.732339678801053e-13,
+     "early_alarms": 2,
+     "early_expected": 0.51,
+     "early_p": 0.08910744035096357,
+     "mean_alarm_rate_before": 0.0154320987654321
+    },
+    "production_default_0.65": {
+     "hits": 6,
+     "expected_by_chance": 0.11,
+     "p": 3.8493762754462785e-11,
+     "early_alarms": 3,
+     "early_expected": 0.24,
+     "early_p": 0.0011080685856584035,
+     "mean_alarm_rate_before": 0.00668724279835391
+    }
+   }
+  },
+  "all": {
+   "events": 41,
+   "detectors": {
+    "statistical": {
+     "hits": 33,
+     "expected_by_chance": 1.29,
+     "p": 1.66752138454437e-42,
+     "early_alarms": 7,
+     "early_expected": 3.03,
+     "early_p": 0.028953624409106787,
+     "mean_alarm_rate_before": 0.016460905349794244
+    },
+    "isolation_forest": {
+     "hits": 32,
+     "expected_by_chance": 1.24,
+     "p": 5.727882615758701e-41,
+     "early_alarms": 10,
+     "early_expected": 2.69,
+     "early_p": 0.00024690389955086926,
+     "mean_alarm_rate_before": 0.01636053397571013
+    },
+    "lof": {
+     "hits": 26,
+     "expected_by_chance": 1.22,
+     "p": 7.393330651115551e-30,
+     "early_alarms": 9,
+     "early_expected": 2.61,
+     "early_p": 0.0008955487888511397,
+     "mean_alarm_rate_before": 0.016460905349794244
+    },
+    "lstm_ae": {
+     "hits": 34,
+     "expected_by_chance": 1.28,
+     "p": 9.609071635136001e-45,
+     "early_alarms": 8,
+     "early_expected": 2.88,
+     "early_p": 0.006882236545850317,
+     "mean_alarm_rate_before": 0.016460905349794244
+    },
+    "fingerprint": {
+     "hits": 28,
+     "expected_by_chance": 1.18,
+     "p": 4.824722454799013e-34,
+     "early_alarms": 8,
+     "early_expected": 2.54,
+     "early_p": 0.003146464751164642,
+     "mean_alarm_rate_before": 0.016059419853457796
+    },
+    "ensemble_default": {
+     "hits": 34,
+     "expected_by_chance": 1.28,
+     "p": 9.872382337722144e-45,
+     "early_alarms": 8,
+     "early_expected": 2.95,
+     "early_p": 0.007963009073130311,
+     "mean_alarm_rate_before": 0.016460905349794244
+    },
+    "ensemble_calibrated": {
+     "hits": 34,
+     "expected_by_chance": 1.26,
+     "p": 5.296839714922018e-45,
+     "early_alarms": 9,
+     "early_expected": 2.92,
+     "early_p": 0.001989255140613944,
+     "mean_alarm_rate_before": 0.01626016260162602
+    },
+    "cusum_rolling_z": {
+     "hits": 15,
+     "expected_by_chance": 1.23,
+     "p": 4.1140204562570713e-13,
+     "early_alarms": 6,
+     "early_expected": 2.8,
+     "early_p": 0.05840712762824893,
+     "mean_alarm_rate_before": 0.016460905349794244
+    },
+    "escalation": {
+     "hits": 13,
+     "expected_by_chance": 1.24,
+     "p": 1.3365942569569982e-10,
+     "early_alarms": 7,
+     "early_expected": 2.85,
+     "early_p": 0.021836011924599844,
+     "mean_alarm_rate_before": 0.016460905349794244
+    },
+    "two_channel_rolling_z": {
+     "hits": 32,
+     "expected_by_chance": 1.17,
+     "p": 7.283984364902515e-42,
+     "early_alarms": 7,
+     "early_expected": 2.73,
+     "early_p": 0.017343787373621505,
+     "mean_alarm_rate_before": 0.015256448860784907
+    },
+    "two_channel": {
+     "hits": 33,
+     "expected_by_chance": 1.16,
+     "p": 3.2237606736882496e-44,
+     "early_alarms": 7,
+     "early_expected": 2.74,
+     "early_p": 0.017596833639714222,
+     "mean_alarm_rate_before": 0.014854963364448462
+    },
+    "production_default_0.65": {
+     "hits": 24,
+     "expected_by_chance": 0.31,
+     "p": 0.0,
+     "early_alarms": 3,
+     "early_expected": 0.69,
+     "early_p": 0.02971646657449734,
+     "mean_alarm_rate_before": 0.003914483589280338
+    }
+   }
+  }
+ },
+ "events": [
+  {
+   "id": "C01",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2010-09-15",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2010-09-15"
+   ],
+   "observation": "2010-09-15",
+   "history_rows": 1280,
+   "threshold_rows": 243,
+   "return": 0.02629,
+   "next_return": 0.00117,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.012396694214876033,
+     "alarm_rate": 0.00823045267489712,
+     "early": false,
+     "early_chance": 0.02510460251046025
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "C02",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2011-03-18",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2011-03-18"
+   ],
+   "observation": "2011-03-18",
+   "history_rows": 1281,
+   "threshold_rows": 243,
+   "return": 0.02931,
+   "next_return": -0.00136,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.04184100418410042
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07531380753138076
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "C03",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2011-08-04",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2011-08-04"
+   ],
+   "observation": "2011-08-04",
+   "history_rows": 1282,
+   "threshold_rows": 243,
+   "return": 0.0329,
+   "next_return": -0.01244,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "C04",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2011-10-31",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2011-10-31",
+    "2011-11-01",
+    "2011-11-02",
+    "2011-11-03",
+    "2011-11-04"
+   ],
+   "observation": "2011-10-31",
+   "history_rows": 1282,
+   "threshold_rows": 243,
+   "return": 0.02955,
+   "next_return": 0.0026,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06276150627615062
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.029288702928870293
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "C05",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2022-09-22",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2022-09-22"
+   ],
+   "observation": "2022-09-22",
+   "history_rows": 1282,
+   "threshold_rows": 243,
+   "return": -0.02222,
+   "next_return": 0.0152,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "ensemble_default": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "C06",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2022-10-21",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2022-10-21",
+    "2022-10-24"
+   ],
+   "observation": "2022-10-21",
+   "history_rows": 1282,
+   "threshold_rows": 243,
+   "return": 0.01248,
+   "next_return": -0.01787,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lstm_ae": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "C07",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2024-04-29",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2024-04-29",
+    "2024-05-01"
+   ],
+   "observation": "2024-04-29",
+   "history_rows": 1285,
+   "threshold_rows": 243,
+   "return": -0.00351,
+   "next_return": 0.00461,
+   "detectors": {
+    "statistical": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "isolation_forest": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "lstm_ae": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "ensemble_default": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "C08",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2024-07-11",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2024-07-11",
+    "2024-07-12"
+   ],
+   "observation": "2024-07-11",
+   "history_rows": 1285,
+   "threshold_rows": 243,
+   "return": 0.00068,
+   "next_return": -0.01758,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "C09",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2026-04-30",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2026-04-30",
+    "2026-05-04",
+    "2026-05-06"
+   ],
+   "observation": "2026-04-30",
+   "history_rows": 1283,
+   "threshold_rows": 243,
+   "return": -0.02021,
+   "next_return": 0.00358,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "group": "census",
+   "instrument_id": "FX:USDJPY",
+   "date": "2026-07-30",
+   "title": "Japanese Ministry of Finance yen intervention",
+   "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+   "operation_days": [
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-03"
+   ],
+   "observation": "2026-07-30",
+   "history_rows": 1282,
+   "threshold_rows": 243,
+   "return": -0.00452,
+   "next_return": -0.01657,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "A01",
+   "group": "act",
+   "instrument_id": "FX:USDCHF",
+   "date": "2015-01-15",
+   "title": "Swiss National Bank ends the minimum euro exchange rate",
+   "source": "https://www.snb.ch/en/publications/communication/press-releases/2015/pre_20150115",
+   "observation": "2015-01-15",
+   "history_rows": 1283,
+   "threshold_rows": 243,
+   "return": -0.13919,
+   "next_return": -0.00458,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0502092050209205
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.058577405857740586
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0502092050209205
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0502092050209205
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A02",
+   "group": "act",
+   "instrument_id": "FX:USDCNY",
+   "date": "2015-08-11",
+   "title": "People's Bank of China changes the yuan central parity mechanism",
+   "source": "https://fortune.com/2015/08/11/why-china-devalued-yuan/",
+   "observation": "2015-08-11",
+   "history_rows": 1282,
+   "threshold_rows": 243,
+   "return": 0.01857,
+   "next_return": 0.00961,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "A03",
+   "group": "act",
+   "instrument_id": "FX:USDZAR",
+   "date": "2015-12-09",
+   "title": "South Africa's president dismisses the finance minister (evening)",
+   "source": "https://fortune.com/2015/12/10/south-africa-jacob-zuma-investors/",
+   "observation": "2015-12-09",
+   "history_rows": 1282,
+   "threshold_rows": 243,
+   "return": -0.00622,
+   "next_return": 0.04782,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lof": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.058577405857740586
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A04",
+   "group": "act",
+   "instrument_id": "FX:USDGBP",
+   "date": "2016-06-24",
+   "title": "United Kingdom votes to leave the European Union (result)",
+   "source": "https://money.cnn.com/2016/06/24/investing/pound-crash-eu-referendum/",
+   "observation": "2016-06-24",
+   "history_rows": 1281,
+   "threshold_rows": 243,
+   "return": 0.08502,
+   "next_return": 0.03921,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07112970711297072
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06276150627615062
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07531380753138076
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0794979079497908
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A05",
+   "group": "act",
+   "instrument_id": "FX:USDMXN",
+   "date": "2016-11-09",
+   "title": "United States presidential election result",
+   "source": "https://money.cnn.com/2016/11/09/investing/mexican-peso-trump-us-election/",
+   "observation": "2016-11-09",
+   "history_rows": 1281,
+   "threshold_rows": 243,
+   "return": 0.06807,
+   "next_return": 0.02024,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07531380753138076
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A06",
+   "group": "act",
+   "instrument_id": "FX:USDBRL",
+   "date": "2017-05-18",
+   "title": "Recording implicating Brazil's president becomes public",
+   "source": "https://fortune.com/2017/05/18/brazil-markets-temer-scandal-reform",
+   "observation": "2017-05-18",
+   "history_rows": 1280,
+   "threshold_rows": 243,
+   "return": 0.01175,
+   "next_return": 0.06227,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.03347280334728033
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.03347280334728033
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": true,
+     "early_chance": 0.04602510460251046
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.012396694214876033,
+     "alarm_rate": 0.00823045267489712,
+     "early": false,
+     "early_chance": 0.02510460251046025
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A07",
+   "group": "act",
+   "instrument_id": "FX:USDTRY",
+   "date": "2018-08-10",
+   "title": "United States doubles metal tariffs on Turkey",
+   "source": "https://www.aljazeera.com/economy/2018/08/10/erdogan-says-turkey-economy-under-attack-as-trump-doubles-tariffs/",
+   "observation": "2018-08-10",
+   "history_rows": 1280,
+   "threshold_rows": 243,
+   "return": 0.11971,
+   "next_return": 0.14007,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0502092050209205
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.01652892561983471,
+     "alarm_rate": 0.00823045267489712,
+     "early": false,
+     "early_chance": 0.04184100418410042
+    }
+   }
+  },
+  {
+   "id": "A08",
+   "group": "act",
+   "instrument_id": "FX:USDTRY",
+   "date": "2021-03-20",
+   "title": "Turkey's central bank governor dismissed (Saturday)",
+   "source": "https://www.aljazeera.com/economy/2021/3/22/turkish-lira-plunges-after-erdogan-sacks-central-bank-chief",
+   "observation": "2021-03-22",
+   "history_rows": 1281,
+   "threshold_rows": 243,
+   "return": 0.08648,
+   "next_return": -0.00128,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.058577405857740586
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.01652892561983471,
+     "alarm_rate": 0.00823045267489712,
+     "early": false,
+     "early_chance": 0.04184100418410042
+    }
+   }
+  },
+  {
+   "id": "A09",
+   "group": "act",
+   "instrument_id": "FX:USDTRY",
+   "date": "2021-12-20",
+   "title": "Turkey announces currency-protected deposits (evening)",
+   "source": "https://www.aljazeera.com/economy/2021/12/21/turkish-lira-rebounds-after-erdogans-anti-dollarization-plan",
+   "observation": "2021-12-20",
+   "history_rows": 1280,
+   "threshold_rows": 243,
+   "return": 0.05382,
+   "next_return": -0.26735,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0502092050209205
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.058577405857740586
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.04184100418410042
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.058577405857740586
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.058577405857740586
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.058577405857740586
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": true,
+     "early_chance": 0.05439330543933055
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    }
+   }
+  },
+  {
+   "id": "A10",
+   "group": "act",
+   "instrument_id": "FX:USDGBP",
+   "date": "2022-09-23",
+   "title": "United Kingdom mini-budget",
+   "source": "https://en.wikipedia.org/wiki/September_2022_United_Kingdom_mini-budget",
+   "observation": "2022-09-23",
+   "history_rows": 1282,
+   "threshold_rows": 243,
+   "return": 0.0243,
+   "next_return": 0.02499,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A11",
+   "group": "act",
+   "instrument_id": "FX:USDJPY",
+   "date": "2022-12-20",
+   "title": "Bank of Japan widens the yield-curve-control band",
+   "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2022/k221220a.htm",
+   "observation": "2022-12-20",
+   "history_rows": 1282,
+   "threshold_rows": 243,
+   "return": -0.02821,
+   "next_return": -0.00558,
+   "detectors": {
+    "statistical": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "A12",
+   "group": "act",
+   "instrument_id": "FX:USDKRW",
+   "date": "2024-12-03",
+   "title": "Martial law declared in South Korea (evening)",
+   "source": "https://www.koreatimes.co.kr/economy/20250126/south-korean-won-suffers-second-steepest-depreciation-in-december-amid-martial-law-turmoil",
+   "observation": "2024-12-03",
+   "history_rows": 1285,
+   "threshold_rows": 243,
+   "return": -0.0009,
+   "next_return": 0.01032,
+   "detectors": {
+    "statistical": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "isolation_forest": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lstm_ae": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "ensemble_calibrated": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "two_channel": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A13",
+   "group": "act",
+   "instrument_id": "FX:USDTRY",
+   "date": "2025-03-19",
+   "title": "Istanbul mayor detained",
+   "source": "https://cyprus-mail.com/2025/03/19/turkeys-lira-plunges-to-record-low-after-erdogan-rivals-detention",
+   "observation": "2025-03-19",
+   "history_rows": 1284,
+   "threshold_rows": 243,
+   "return": 0.03648,
+   "next_return": 0.00018,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.058577405857740586
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.02510460251046025
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.058577405857740586
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.03765690376569038
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A14",
+   "group": "act",
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "date": "2021-09-07",
+   "title": "Bitcoin becomes legal tender in El Salvador",
+   "source": "https://en.wikipedia.org/wiki/Bitcoin_in_El_Salvador",
+   "observation": "2021-09-07",
+   "history_rows": 1484,
+   "threshold_rows": 243,
+   "return": -0.11014,
+   "next_return": -0.01779,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "lstm_ae": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "A15",
+   "group": "act",
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "date": "2022-05-09",
+   "title": "TerraUSD loses its dollar peg",
+   "source": "https://fortune.com/2022/05/09/bear-market-bitcoin-crash-29k-terra-stablecoin-ust-loses-peg/",
+   "observation": "2022-05-09",
+   "history_rows": 1728,
+   "threshold_rows": 243,
+   "return": -0.11607,
+   "next_return": 0.03072,
+   "detectors": {
+    "statistical": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "A16",
+   "group": "act",
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "date": "2022-06-13",
+   "title": "Celsius Network pauses withdrawals",
+   "source": "https://en.wikipedia.org/wiki/Celsius_Network",
+   "observation": "2022-06-13",
+   "history_rows": 1763,
+   "threshold_rows": 243,
+   "return": -0.15418,
+   "next_return": -0.01517,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.05439330543933055
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07531380753138076
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A17",
+   "group": "act",
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "date": "2022-11-08",
+   "title": "Binance announces a non-binding plan to take over FTX",
+   "source": "https://www.coindesk.com/markets/2022/11/09/bitcoin-falls-below-17k-amid-latest-ftx-meltdown/",
+   "observation": "2022-11-08",
+   "history_rows": 1828,
+   "threshold_rows": 243,
+   "return": -0.09922,
+   "next_return": -0.1433,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "lof": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0794979079497908
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.01652892561983471,
+     "alarm_rate": 0.00823045267489712,
+     "early": false,
+     "early_chance": 0.04184100418410042
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "A18",
+   "group": "act",
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "date": "2023-03-10",
+   "title": "Silicon Valley Bank is closed by its regulator",
+   "source": "https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank",
+   "observation": "2023-03-10",
+   "history_rows": 1828,
+   "threshold_rows": 243,
+   "return": -0.00672,
+   "next_return": 0.0193,
+   "detectors": {
+    "statistical": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lstm_ae": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "ensemble_default": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.03347280334728033
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "two_channel_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "two_channel": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.012396694214876033,
+     "alarm_rate": 0.00823045267489712,
+     "early": false,
+     "early_chance": 0.02510460251046025
+    }
+   }
+  },
+  {
+   "id": "A19",
+   "group": "act",
+   "instrument_id": "MF-IN:120716",
+   "date": "2016-11-09",
+   "title": "Banknote demonetisation in India and the United States election result",
+   "source": "https://en.wikipedia.org/wiki/2016_Indian_banknote_demonetisation",
+   "observation": "2016-11-09",
+   "history_rows": 946,
+   "threshold_rows": 243,
+   "return": -0.013,
+   "next_return": 0.01099,
+   "detectors": {
+    "statistical": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.058577405857740586
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "lstm_ae": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.03347280334728033
+    },
+    "ensemble_default": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "ensemble_calibrated": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A20",
+   "group": "act",
+   "instrument_id": "MF-IN:120716",
+   "date": "2019-09-20",
+   "title": "India cuts the corporate tax rate",
+   "source": "https://www.business-standard.com/article/news-ani/sensex-closes-1-921-points-up-after-govt-cuts-corporate-tax-to-revive-growth-119092000791_1.html",
+   "observation": "2019-09-20",
+   "history_rows": 1227,
+   "threshold_rows": 243,
+   "return": 0.05312,
+   "next_return": 0.02892,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.04184100418410042
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.03765690376569038
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A21",
+   "group": "act",
+   "instrument_id": "MF-IN:120716",
+   "date": "2021-02-01",
+   "title": "Union Budget of India",
+   "source": "https://www.thequint.com/news/business/sensex-nifty-markets-daily-update-figures-budget-day-parliament-2021",
+   "observation": "2021-02-01",
+   "history_rows": 1234,
+   "threshold_rows": 243,
+   "return": 0.04737,
+   "next_return": 0.02569,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07112970711297072
+    },
+    "isolation_forest": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    },
+    "lstm_ae": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    },
+    "ensemble_default": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.058577405857740586
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0502092050209205
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.05371900826446281,
+     "alarm_rate": 0.02880658436213992,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    }
+   }
+  },
+  {
+   "id": "A22",
+   "group": "act",
+   "instrument_id": "MF-IN:120716",
+   "date": "2022-02-24",
+   "title": "Russia invades Ukraine",
+   "source": "https://www.thequint.com/news/business/sensex-nifty-on-a-continuous-downward-slope-as-russia-declares-war-on-ukraine",
+   "observation": "2022-02-24",
+   "history_rows": 1234,
+   "threshold_rows": 243,
+   "return": -0.04775,
+   "next_return": 0.02516,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "A23",
+   "group": "act",
+   "instrument_id": "MF-IN:120716",
+   "date": "2024-06-04",
+   "title": "Indian general election results",
+   "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election",
+   "observation": "2024-06-04",
+   "history_rows": 1233,
+   "threshold_rows": 243,
+   "return": -0.05848,
+   "next_return": 0.03344,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07531380753138076
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": true,
+     "early_chance": 0.06276150627615062
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  },
+  {
+   "id": "S01",
+   "group": "shock",
+   "instrument_id": "FX:USDINR",
+   "date": "2013-08-28",
+   "title": "Rupee record low in the 2013 emerging-market sell-off",
+   "source": "https://www.business-standard.com/article/reuters/rupee-hits-life-low-of-68-85-loses-3-7-percent-in-a-day-113082800764_1.html",
+   "observation": "2013-08-28",
+   "history_rows": 1284,
+   "threshold_rows": 243,
+   "return": 0.02471,
+   "next_return": -0.0293,
+   "detectors": {
+    "statistical": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07112970711297072
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0502092050209205
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07112970711297072
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07112970711297072
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07112970711297072
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0794979079497908
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07112970711297072
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": true,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "S02",
+   "group": "shock",
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "date": "2020-03-12",
+   "title": "Pandemic sell-off in crypto markets",
+   "source": "https://en.wikipedia.org/wiki/Cryptocurrency_bubble",
+   "observation": "2020-03-12",
+   "history_rows": 940,
+   "threshold_rows": 243,
+   "return": -0.38812,
+   "next_return": 0.16069,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    }
+   }
+  },
+  {
+   "id": "S03",
+   "group": "shock",
+   "instrument_id": "MF-IN:120716",
+   "date": "2020-03-12",
+   "title": "Pandemic sell-off in Indian equities",
+   "source": "https://www.business-standard.com/article/markets/market-live-markets-sensex-nifty-bse-nse-coronavirus-dow-jones-oil-120031200172_1.html",
+   "observation": "2020-03-12",
+   "history_rows": 1232,
+   "threshold_rows": 243,
+   "return": -0.08296,
+   "next_return": 0.03795,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.058577405857740586
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.05439330543933055
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.05439330543933055
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.058577405857740586
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.05439330543933055
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.058577405857740586
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.058577405857740586
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 1,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.07531380753138076
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.01652892561983471,
+     "alarm_rate": 0.00823045267489712,
+     "early": true,
+     "early_chance": 0.03347280334728033
+    }
+   }
+  },
+  {
+   "id": "S04",
+   "group": "shock",
+   "instrument_id": "MF-IN:120716",
+   "date": "2020-03-23",
+   "title": "Largest one-day fall of Indian equities",
+   "source": "https://www.businesstoday.in/markets/stocks/story/sbe-nse-sensex-worst-day-in-history-crashes-252759-2020-03-23",
+   "observation": "2020-03-23",
+   "history_rows": 1232,
+   "threshold_rows": 243,
+   "return": -0.12893,
+   "next_return": 0.0253,
+   "detectors": {
+    "statistical": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.03765690376569038
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.03765690376569038
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.03765690376569038
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.01652892561983471,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.016736401673640166
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.058577405857740586
+    },
+    "ensemble_calibrated": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0502092050209205
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0794979079497908
+    },
+    "two_channel_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.0502092050209205
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.05439330543933055
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.058577405857740586
+    }
+   }
+  },
+  {
+   "id": "S05",
+   "group": "shock",
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "date": "2021-05-19",
+   "title": "Crypto sell-off after Chinese regulatory notices",
+   "source": "https://en.wikipedia.org/wiki/Cryptocurrency_bubble",
+   "observation": "2021-05-19",
+   "history_rows": 1373,
+   "threshold_rows": 243,
+   "return": -0.14293,
+   "next_return": 0.10595,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "S06",
+   "group": "shock",
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "date": "2024-08-05",
+   "title": "Unwinding of yen carry trades",
+   "source": "https://fortune.com/2024/08/05/bitcoin-price-plunges-ether-worst-drop/",
+   "observation": "2024-08-05",
+   "history_rows": 1829,
+   "threshold_rows": 243,
+   "return": -0.07056,
+   "next_return": 0.03737,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "lof": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "escalation": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06276150627615062
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "S07",
+   "group": "shock",
+   "instrument_id": "MF-IN:120716",
+   "date": "2025-04-07",
+   "title": "Tariff sell-off in Indian equities",
+   "source": "https://www.business-standard.com/markets/news/sensex-posts-worst-fall-in-10-months-tanks-2-226-pts-on-trump-tariff-woes-125040700713_1.html",
+   "observation": "2025-04-07",
+   "history_rows": 1237,
+   "threshold_rows": 243,
+   "return": -0.03246,
+   "next_return": 0.01689,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": true,
+     "early_chance": 0.04602510460251046
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "fingerprint": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "cusum_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07112970711297072
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.024793388429752067,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.0502092050209205
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "production_default_0.65": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.008264462809917356,
+     "alarm_rate": 0.00411522633744856,
+     "early": false,
+     "early_chance": 0.02092050209205021
+    }
+   }
+  },
+  {
+   "id": "S08",
+   "group": "shock",
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "date": "2025-10-10",
+   "title": "Crypto liquidations after a tariff announcement",
+   "source": "https://www.galaxy.com/insights/research/cryptos-flash-crash-liquidation-binance-adl-auto-deleveraging",
+   "observation": "2025-10-10",
+   "history_rows": 1828,
+   "threshold_rows": 243,
+   "return": -0.07176,
+   "next_return": -0.01957,
+   "detectors": {
+    "statistical": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "isolation_forest": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.04184100418410042
+    },
+    "lof": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "lstm_ae": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "fingerprint": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.05439330543933055
+    },
+    "ensemble_default": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "ensemble_calibrated": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.07531380753138076
+    },
+    "cusum_rolling_z": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.03305785123966942,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.08368200836820083
+    },
+    "escalation": {
+     "hit": false,
+     "delay": null,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel_rolling_z": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.028925619834710745,
+     "alarm_rate": 0.01646090534979424,
+     "early": false,
+     "early_chance": 0.06694560669456066
+    },
+    "two_channel": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.02066115702479339,
+     "alarm_rate": 0.012345679012345678,
+     "early": false,
+     "early_chance": 0.04602510460251046
+    },
+    "production_default_0.65": {
+     "hit": true,
+     "delay": 0,
+     "chance": 0.0,
+     "alarm_rate": 0.0,
+     "early": false,
+     "early_chance": 0.0
+    }
+   }
+  }
+ ],
+ "limitations": [
+  "Events other than the intervention census were chosen by the authors from public records; they are not a random sample.",
+  "Market-shock days are documented because the market moved, so detecting them is easier by construction.",
+  "Daily data: an alarm is available only after the day's close. Detection is not prediction.",
+  "41 events are few; events on the same instrument are treated as independent in the test."
+ ]
+}

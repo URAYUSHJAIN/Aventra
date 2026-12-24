@@ -1,0 +1,90 @@
+{
+ "experiment_id": "EXP-07_run_time",
+ "generated_at": "2026-12-12T18:13:45Z",
+ "command": "py -3.12 -m ml.evaluation.run_time --repeats 7",
+ "hardware": {
+  "processor": "12th Gen Intel(R) Core(TM) i7-12650H",
+  "logical_cores": 16,
+  "system": "Windows 11",
+  "python": "3.12.6",
+  "gpu": "not used"
+ },
+ "repeats": 7,
+ "classes": {
+  "crypto": {
+   "instrument_id": "CRYPTO:CB-BTC-USD",
+   "observations": 1826,
+   "events_assessed": 4,
+   "news_status": "unavailable",
+   "first_call_ms": {
+    "market_data": 9363.3,
+    "features": 37.0,
+    "fingerprint": 402.4,
+    "anomaly_detection": 706.4,
+    "news_and_sentiment": 7.3,
+    "correlation_risk_evidence": 90.1,
+    "total": 10732.2
+   },
+   "median_ms": {
+    "market_data": 56.8,
+    "features": 37.3,
+    "fingerprint": 403.6,
+    "anomaly_detection": 142.2,
+    "news_and_sentiment": 1.9,
+    "correlation_risk_evidence": 81.8,
+    "total": 808.5
+   },
+   "max_total_ms": 876.3
+  },
+  "forex": {
+   "instrument_id": "FX:USDINR",
+   "observations": 1281,
+   "events_assessed": 2,
+   "news_status": "unavailable",
+   "first_call_ms": {
+    "market_data": 1602.9,
+    "features": 32.8,
+    "fingerprint": 285.9,
+    "anomaly_detection": 521.5,
+    "news_and_sentiment": 2.1,
+    "correlation_risk_evidence": 63.4,
+    "total": 2607.2
+   },
+   "median_ms": {
+    "market_data": 39.6,
+    "features": 28.8,
+    "fingerprint": 274.5,
+    "anomaly_detection": 139.9,
+    "news_and_sentiment": 1.9,
+    "correlation_risk_evidence": 62.9,
+    "total": 632.9
+   },
+   "max_total_ms": 671.5
+  },
+  "mutual_fund": {
+   "instrument_id": "MF-IN:120716",
+   "observations": 1231,
+   "events_assessed": 2,
+   "news_status": "unavailable",
+   "first_call_ms": {
+    "market_data": 4219.2,
+    "features": 48.4,
+    "fingerprint": 262.9,
+    "anomaly_detection": 561.0,
+    "news_and_sentiment": 0.1,
+    "correlation_risk_evidence": 63.1,
+    "total": 5242.4
+   },
+   "median_ms": {
+    "market_data": 38.8,
+    "features": 48.1,
+    "fingerprint": 265.3,
+    "anomaly_detection": 137.5,
+    "news_and_sentiment": 0.1,
+    "correlation_risk_evidence": 63.9,
+    "total": 642.5
+   },
+   "max_total_ms": 654.8
+  }
+ }
+}

@@ -21,6 +21,7 @@ All automated suites run offline:
 - **Data:** capability-aware validation; calendars and sessions.
 - **Features and ML:** hand-computed features; **leakage** (future rows cannot change past features or fingerprints); feature-set selection (including `ohlcv_continuous`); fingerprint guarded update; detectors and ensemble.
 - **News to evidence:** news provider states and entity linking; correlation and risk decomposition; evidence provenance.
+- **Escalation and agreement:** accumulation, driver, start and alert limit from past rows only; every direction state.
 - **Evaluation and pipeline:** evaluation helpers; the end-to-end `TEST:DEMO` pipeline.
 
 **Backend suite covers:**
@@ -33,9 +34,23 @@ All automated suites run offline:
 - **API client:** envelope handling; typed codes and attempts; no retry of typed states; backend unavailable plus retry.
 - **Analysis polling:** job polling for queued analyses.
 - **Search:** debounce, keyboard selection, class badges, empty, empty-master and error states.
+- **Escalation and direction check:** driver, start and alert periods; unavailable for short histories and older stored results; every agreement state.
 - **Dashboard:** loading → every panel from the API; the search prompt when no ID is given; the "Data unavailable / insufficient source data" state with provider attempts; no retry for unknown instruments; backend unavailable → retry.
 - **Other pages:** capability page; NewsAnalysis.
 - **Formatting:** currency, yield and basis-point formatting.
+
+## Results on 2026-12-25
+
+- ML: 281 tests, OK (1 skipped: PostgreSQL variant).
+- Backend: 70 tests, OK.
+- Frontend: 269 tests, OK; typecheck clean. Production build made in the Docker image.
+- Browser: 22 addresses at 1366 and 360 px against the Docker stack, no overflow or page error. Shares answer 503 without a provider key, as designed.
+
+## Results on 2026-12-23
+
+- ML: 127 tests, OK (1 skipped: PostgreSQL variant, not run on this date).
+- Backend: 25 tests, OK.
+- Frontend: 49 tests, OK; typecheck and build clean.
 
 ## Results on 2026-09-27
 

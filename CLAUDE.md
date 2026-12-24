@@ -156,7 +156,7 @@ If similar code exists, extend it. Create a new module only if the existing one 
 - Keep exported names, props, CSS class names, URLs and JSON field names stable. If one must change, update every consumer in the same change and say so in the report.
 - Currency, timezone and value kind always come from the API (`asset`, `capabilities`); never hard-code ₹, IST or an instrument list in the UI.
 - Replacing a PLACEHOLDER with real data is encouraged. Keep the layout and styling, change the data source, and add the unavailable/empty states.
-- Before deleting anything (including the known dead files `App.css`, `react.svg`, `vite.svg`), confirm it has zero references and get the user's OK.
+- Before deleting anything, confirm it has zero references and get the user's OK.
 
 ---
 
