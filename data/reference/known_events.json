@@ -1,0 +1,382 @@
+{
+  "description": "Dated public events used by EXP-05 to check detectors on real market history. Fixed before any detector was scored on these dates (experiments/PROTOCOL.md).",
+  "fixed_on": "2026-12-12",
+  "selection_rule": "Each event has a calendar date in a public source and one instrument assigned in advance. Events are kept whatever the detectors do with them.",
+  "groups": {
+    "census": "Complete list of yen interventions since 2005 from the Japanese Ministry of Finance record (21 operation days; days at most five calendar days apart form one episode, dated by its first day). No selection by the authors.",
+    "act": "A dated policy, political, legal or corporate act. Chosen by the authors from public records, so the list is not a random sample.",
+    "shock": "A day that is documented because the market itself moved sharply. Easier by construction; reported separately."
+  },
+  "window_rule": "First observation on or after the event date and the next observation (evening acts and the 14:15 CET reference-rate fixing can move the effect to the next observation).",
+  "events": [
+    {
+      "id": "C01",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2010-09-15",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2010-09-15"
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2011-03-18",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2011-03-18"
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2011-08-04",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2011-08-04"
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2011-10-31",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2011-10-31",
+        "2011-11-01",
+        "2011-11-02",
+        "2011-11-03",
+        "2011-11-04"
+      ]
+    },
+    {
+      "id": "C05",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2022-09-22",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2022-09-22"
+      ]
+    },
+    {
+      "id": "C06",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2022-10-21",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2022-10-21",
+        "2022-10-24"
+      ]
+    },
+    {
+      "id": "C07",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2024-04-29",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2024-04-29",
+        "2024-05-01"
+      ]
+    },
+    {
+      "id": "C08",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2024-07-11",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2024-07-11",
+        "2024-07-12"
+      ]
+    },
+    {
+      "id": "C09",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2026-04-30",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2026-04-30",
+        "2026-05-04",
+        "2026-05-06"
+      ]
+    },
+    {
+      "id": "C10",
+      "group": "census",
+      "instrument_id": "FX:USDJPY",
+      "date": "2026-07-30",
+      "title": "Japanese Ministry of Finance yen intervention",
+      "source": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv",
+      "operation_days": [
+        "2026-07-30",
+        "2026-07-31",
+        "2026-08-03"
+      ]
+    },
+    {
+      "id": "A01",
+      "group": "act",
+      "instrument_id": "FX:USDCHF",
+      "date": "2015-01-15",
+      "title": "Swiss National Bank ends the minimum euro exchange rate",
+      "source": "https://www.snb.ch/en/publications/communication/press-releases/2015/pre_20150115"
+    },
+    {
+      "id": "A02",
+      "group": "act",
+      "instrument_id": "FX:USDCNY",
+      "date": "2015-08-11",
+      "title": "People's Bank of China changes the yuan central parity mechanism",
+      "source": "https://fortune.com/2015/08/11/why-china-devalued-yuan/"
+    },
+    {
+      "id": "A03",
+      "group": "act",
+      "instrument_id": "FX:USDZAR",
+      "date": "2015-12-09",
+      "title": "South Africa's president dismisses the finance minister (evening)",
+      "source": "https://fortune.com/2015/12/10/south-africa-jacob-zuma-investors/"
+    },
+    {
+      "id": "A04",
+      "group": "act",
+      "instrument_id": "FX:USDGBP",
+      "date": "2016-06-24",
+      "title": "United Kingdom votes to leave the European Union (result)",
+      "source": "https://money.cnn.com/2016/06/24/investing/pound-crash-eu-referendum/"
+    },
+    {
+      "id": "A05",
+      "group": "act",
+      "instrument_id": "FX:USDMXN",
+      "date": "2016-11-09",
+      "title": "United States presidential election result",
+      "source": "https://money.cnn.com/2016/11/09/investing/mexican-peso-trump-us-election/"
+    },
+    {
+      "id": "A06",
+      "group": "act",
+      "instrument_id": "FX:USDBRL",
+      "date": "2017-05-18",
+      "title": "Recording implicating Brazil's president becomes public",
+      "source": "https://fortune.com/2017/05/18/brazil-markets-temer-scandal-reform"
+    },
+    {
+      "id": "A07",
+      "group": "act",
+      "instrument_id": "FX:USDTRY",
+      "date": "2018-08-10",
+      "title": "United States doubles metal tariffs on Turkey",
+      "source": "https://www.aljazeera.com/economy/2018/08/10/erdogan-says-turkey-economy-under-attack-as-trump-doubles-tariffs/"
+    },
+    {
+      "id": "A08",
+      "group": "act",
+      "instrument_id": "FX:USDTRY",
+      "date": "2021-03-20",
+      "title": "Turkey's central bank governor dismissed (Saturday)",
+      "source": "https://www.aljazeera.com/economy/2021/3/22/turkish-lira-plunges-after-erdogan-sacks-central-bank-chief"
+    },
+    {
+      "id": "A09",
+      "group": "act",
+      "instrument_id": "FX:USDTRY",
+      "date": "2021-12-20",
+      "title": "Turkey announces currency-protected deposits (evening)",
+      "source": "https://www.aljazeera.com/economy/2021/12/21/turkish-lira-rebounds-after-erdogans-anti-dollarization-plan"
+    },
+    {
+      "id": "A10",
+      "group": "act",
+      "instrument_id": "FX:USDGBP",
+      "date": "2022-09-23",
+      "title": "United Kingdom mini-budget",
+      "source": "https://en.wikipedia.org/wiki/September_2022_United_Kingdom_mini-budget"
+    },
+    {
+      "id": "A11",
+      "group": "act",
+      "instrument_id": "FX:USDJPY",
+      "date": "2022-12-20",
+      "title": "Bank of Japan widens the yield-curve-control band",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2022/k221220a.htm"
+    },
+    {
+      "id": "A12",
+      "group": "act",
+      "instrument_id": "FX:USDKRW",
+      "date": "2024-12-03",
+      "title": "Martial law declared in South Korea (evening)",
+      "source": "https://www.koreatimes.co.kr/economy/20250126/south-korean-won-suffers-second-steepest-depreciation-in-december-amid-martial-law-turmoil"
+    },
+    {
+      "id": "A13",
+      "group": "act",
+      "instrument_id": "FX:USDTRY",
+      "date": "2025-03-19",
+      "title": "Istanbul mayor detained",
+      "source": "https://cyprus-mail.com/2025/03/19/turkeys-lira-plunges-to-record-low-after-erdogan-rivals-detention"
+    },
+    {
+      "id": "A14",
+      "group": "act",
+      "instrument_id": "CRYPTO:CB-BTC-USD",
+      "date": "2021-09-07",
+      "title": "Bitcoin becomes legal tender in El Salvador",
+      "source": "https://en.wikipedia.org/wiki/Bitcoin_in_El_Salvador"
+    },
+    {
+      "id": "A15",
+      "group": "act",
+      "instrument_id": "CRYPTO:CB-BTC-USD",
+      "date": "2022-05-09",
+      "title": "TerraUSD loses its dollar peg",
+      "source": "https://fortune.com/2022/05/09/bear-market-bitcoin-crash-29k-terra-stablecoin-ust-loses-peg/"
+    },
+    {
+      "id": "A16",
+      "group": "act",
+      "instrument_id": "CRYPTO:CB-BTC-USD",
+      "date": "2022-06-13",
+      "title": "Celsius Network pauses withdrawals",
+      "source": "https://en.wikipedia.org/wiki/Celsius_Network"
+    },
+    {
+      "id": "A17",
+      "group": "act",
+      "instrument_id": "CRYPTO:CB-BTC-USD",
+      "date": "2022-11-08",
+      "title": "Binance announces a non-binding plan to take over FTX",
+      "source": "https://www.coindesk.com/markets/2022/11/09/bitcoin-falls-below-17k-amid-latest-ftx-meltdown/"
+    },
+    {
+      "id": "A18",
+      "group": "act",
+      "instrument_id": "CRYPTO:CB-BTC-USD",
+      "date": "2023-03-10",
+      "title": "Silicon Valley Bank is closed by its regulator",
+      "source": "https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank"
+    },
+    {
+      "id": "A19",
+      "group": "act",
+      "instrument_id": "MF-IN:120716",
+      "date": "2016-11-09",
+      "title": "Banknote demonetisation in India and the United States election result",
+      "source": "https://en.wikipedia.org/wiki/2016_Indian_banknote_demonetisation"
+    },
+    {
+      "id": "A20",
+      "group": "act",
+      "instrument_id": "MF-IN:120716",
+      "date": "2019-09-20",
+      "title": "India cuts the corporate tax rate",
+      "source": "https://www.business-standard.com/article/news-ani/sensex-closes-1-921-points-up-after-govt-cuts-corporate-tax-to-revive-growth-119092000791_1.html"
+    },
+    {
+      "id": "A21",
+      "group": "act",
+      "instrument_id": "MF-IN:120716",
+      "date": "2021-02-01",
+      "title": "Union Budget of India",
+      "source": "https://www.thequint.com/news/business/sensex-nifty-markets-daily-update-figures-budget-day-parliament-2021"
+    },
+    {
+      "id": "A22",
+      "group": "act",
+      "instrument_id": "MF-IN:120716",
+      "date": "2022-02-24",
+      "title": "Russia invades Ukraine",
+      "source": "https://www.thequint.com/news/business/sensex-nifty-on-a-continuous-downward-slope-as-russia-declares-war-on-ukraine"
+    },
+    {
+      "id": "A23",
+      "group": "act",
+      "instrument_id": "MF-IN:120716",
+      "date": "2024-06-04",
+      "title": "Indian general election results",
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election"
+    },
+    {
+      "id": "S01",
+      "group": "shock",
+      "instrument_id": "FX:USDINR",
+      "date": "2013-08-28",
+      "title": "Rupee record low in the 2013 emerging-market sell-off",
+      "source": "https://www.business-standard.com/article/reuters/rupee-hits-life-low-of-68-85-loses-3-7-percent-in-a-day-113082800764_1.html"
+    },
+    {
+      "id": "S02",
+      "group": "shock",
+      "instrument_id": "CRYPTO:CB-BTC-USD",
+      "date": "2020-03-12",
+      "title": "Pandemic sell-off in crypto markets",
+      "source": "https://en.wikipedia.org/wiki/Cryptocurrency_bubble"
+    },
+    {
+      "id": "S03",
+      "group": "shock",
+      "instrument_id": "MF-IN:120716",
+      "date": "2020-03-12",
+      "title": "Pandemic sell-off in Indian equities",
+      "source": "https://www.business-standard.com/article/markets/market-live-markets-sensex-nifty-bse-nse-coronavirus-dow-jones-oil-120031200172_1.html"
+    },
+    {
+      "id": "S04",
+      "group": "shock",
+      "instrument_id": "MF-IN:120716",
+      "date": "2020-03-23",
+      "title": "Largest one-day fall of Indian equities",
+      "source": "https://www.businesstoday.in/markets/stocks/story/sbe-nse-sensex-worst-day-in-history-crashes-252759-2020-03-23"
+    },
+    {
+      "id": "S05",
+      "group": "shock",
+      "instrument_id": "CRYPTO:CB-BTC-USD",
+      "date": "2021-05-19",
+      "title": "Crypto sell-off after Chinese regulatory notices",
+      "source": "https://en.wikipedia.org/wiki/Cryptocurrency_bubble"
+    },
+    {
+      "id": "S06",
+      "group": "shock",
+      "instrument_id": "CRYPTO:CB-BTC-USD",
+      "date": "2024-08-05",
+      "title": "Unwinding of yen carry trades",
+      "source": "https://fortune.com/2024/08/05/bitcoin-price-plunges-ether-worst-drop/"
+    },
+    {
+      "id": "S07",
+      "group": "shock",
+      "instrument_id": "MF-IN:120716",
+      "date": "2025-04-07",
+      "title": "Tariff sell-off in Indian equities",
+      "source": "https://www.business-standard.com/markets/news/sensex-posts-worst-fall-in-10-months-tanks-2-226-pts-on-trump-tariff-woes-125040700713_1.html"
+    },
+    {
+      "id": "S08",
+      "group": "shock",
+      "instrument_id": "CRYPTO:CB-BTC-USD",
+      "date": "2025-10-10",
+      "title": "Crypto liquidations after a tariff announcement",
+      "source": "https://www.galaxy.com/insights/research/cryptos-flash-crash-liquidation-binance-adl-auto-deleveraging"
+    }
+  ]
+}

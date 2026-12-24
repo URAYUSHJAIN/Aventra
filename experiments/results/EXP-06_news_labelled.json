@@ -1,0 +1,67 @@
+{
+ "experiment_id": "EXP-06_news_labelled",
+ "generated_at": "2026-12-12T17:45:32Z",
+ "command": "py -3.12 -m ml.evaluation.news_branch labelled",
+ "dataset": "zeroshot/twitter-financial-news-sentiment, sent_valid.csv (MIT)",
+ "sha256": "31ea8274c98b52212daa68f2fb962811bf1913c1efe51b99765c8e2311806de6",
+ "n": 2388,
+ "model": "ProsusAI/finBERT (local weights)",
+ "model_version": "config-sha1:a182af27c725",
+ "accuracy": 0.7273869346733668,
+ "macro_f1": 0.6685969963133059,
+ "macro_f1_95": [
+  0.6471556868488247,
+  0.6905396460251236
+ ],
+ "per_class": {
+  "positive": {
+   "precision": 0.6091703056768559,
+   "recall": 0.5873684210526315,
+   "f1": 0.5980707395498392,
+   "support": 475
+  },
+  "negative": {
+   "precision": 0.5028790786948176,
+   "recall": 0.7550432276657061,
+   "f1": 0.6036866359447005,
+   "support": 347
+  },
+  "neutral": {
+   "precision": 0.8488289567068843,
+   "recall": 0.7637292464878672,
+   "f1": 0.8040336134453782,
+   "support": 1566
+  }
+ },
+ "majority_baseline": {
+  "label": "neutral",
+  "accuracy": 0.6557788944723618,
+  "macro_f1": 0.26403641881638845
+ },
+ "confusion_matrix": {
+  "labels": [
+   "positive",
+   "negative",
+   "neutral"
+  ],
+  "rows_true_cols_pred": [
+   [
+    279,
+    56,
+    140
+   ],
+   [
+    12,
+    262,
+    73
+   ],
+   [
+    167,
+    203,
+    1196
+   ]
+  ]
+ },
+ "seconds_cpu": 186.9,
+ "note": "Tweets differ from the news sentences FinBERT was fine-tuned on; their labels describe market direction (bearish/bullish), which is close to but not the same as sentiment."
+}

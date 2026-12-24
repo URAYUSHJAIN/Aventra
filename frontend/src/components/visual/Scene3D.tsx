@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FieldFallback, GlobeFallback, MountainFallback, TerrainFallback } from './Fallbacks'
 import type { Pointer, SceneHandle } from './scenes/types'
+import { reducedMotionQuery } from '../../utils/motion'
 
 // Lazy-loaded WebGL scenes (three.js is split into its own chunk and never blocks first paint).
 const LOADERS = { field: () => import('./scenes/field'), globe: () => import('./scenes/globe'), terrain: () => import('./scenes/terrain'), mountain: () => import('./scenes/mountain') }
@@ -8,6 +9,7 @@ const FALLBACKS = { field: FieldFallback, globe: GlobeFallback, terrain: Terrain
 export type SceneName = keyof typeof LOADERS
 
 const MAX_DPR = 1.75
+const LOAD_MARGIN = '300px'      // three.js is fetched when a container comes this close to the viewport
 let webglSupport: boolean | null = null
 
 function supports3D() {
@@ -24,7 +26,7 @@ function supports3D() {
 }
 
 /**
- * Decorative 3D container. Renders only while on screen and the tab is visible; renders one still frame for
+ * Decorative 3D container. Loads its scene only when it comes near the viewport and renders only while on screen and the tab is visible; renders one still frame for
  * prefers-reduced-motion; uses a lighter scene on small or low-core devices; falls back to static SVG without WebGL.
  */
 export function Scene3D({ scene, variant, className = '', tracking = 'self' }: { scene: SceneName; variant?: string; className?: string; tracking?: 'self' | 'section' }) {
@@ -36,7 +38,7 @@ export function Scene3D({ scene, variant, className = '', tracking = 'self' }: {
     const wrap = wrapRef.current, canvas = canvasRef.current
     if (!wrap || !canvas) return
     if (!supports3D()) { setMode('fallback'); return }
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const reduced = reducedMotionQuery()
     const lite = window.matchMedia('(max-width: 700px)').matches || (navigator.hardwareConcurrency ?? 8) <= 4
     let handle: SceneHandle | null = null, raf = 0, visible = false, disposed = false
     const pointer: Pointer = { x: 0, y: 0, active: 0 }, target: Pointer = { x: 0, y: 0, active: 0 }
@@ -57,11 +59,12 @@ export function Scene3D({ scene, variant, className = '', tracking = 'self' }: {
     const onPointer = (event: PointerEvent) => { if (event.pointerType !== 'mouse') return; const box = wrap.getBoundingClientRect(); target.x = clamp(((event.clientX - box.left) / box.width - 0.5) * 2); target.y = clamp(((event.clientY - box.top) / box.height - 0.5) * 2); target.active = 1; kick() }
     const onLeave = () => { target.x = 0; target.y = 0; target.active = 0 }
 
-    LOADERS[scene]().then((module) => {
+    const load = () => LOADERS[scene]().then((module) => {
       if (disposed) return
       try { handle = module.default(canvas, { lite, variant }); setMode('webgl'); resize() } catch { setMode('fallback') }
     }).catch(() => { if (!disposed) setMode('fallback') })
 
+    const near = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { near.disconnect(); void load() } }, { rootMargin: LOAD_MARGIN }); near.observe(wrap)
     const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(wrap)
     const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) kick() }, { rootMargin: '120px' }); visibility.observe(wrap)
     document.addEventListener('visibilitychange', kick)
@@ -71,7 +74,7 @@ export function Scene3D({ scene, variant, className = '', tracking = 'self' }: {
     return () => {
       disposed = true
       cancelAnimationFrame(raf)
-      resizeObserver.disconnect(); visibility.disconnect()
+      resizeObserver.disconnect(); visibility.disconnect(); near.disconnect()
       document.removeEventListener('visibilitychange', kick)
       reduced.removeEventListener('change', kick)
       area.removeEventListener('pointermove', onPointer)

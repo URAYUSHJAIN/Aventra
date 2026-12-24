@@ -2,7 +2,13 @@
 # Services: postgres (database + job queue), backend (Flask API, runs migrations on start), worker (background jobs + scheduler),
 # frontend (nginx serving the Vite build and proxying /api). No Redis: the job queue is a PostgreSQL table (FOR UPDATE SKIP LOCKED).
 x-aventra-env: &aventra-env
-  AVENTRA_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aventra}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-aventra}
+  # The connection is passed in parts so that any password works; the empty URL stops a value in .env from overriding them.
+  AVENTRA_DATABASE_URL: ""
+  AVENTRA_DB_HOST: postgres
+  AVENTRA_DB_PORT: "5432"
+  AVENTRA_DB_USER: ${POSTGRES_USER:-aventra}
+  AVENTRA_DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+  AVENTRA_DB_NAME: ${POSTGRES_DB:-aventra}
   AVENTRA_JOB_MODE: external            # the API enqueues; only the worker container runs jobs
   AVENTRA_DEFAULT_WATCHLIST: ${AVENTRA_DEFAULT_WATCHLIST:-}   # canonical IDs, e.g. CRYPTO:BTC-USDT,FX:USDINR (from .env or the shell)
 
@@ -39,7 +45,7 @@ services:
       - ${FINBERT_HOST_PATH:-./backend/models/finbert}:/models/finbert:ro
       - aventra-state:/app/state
     ports:
-      - "${BACKEND_PORT:-5050}:5000"   # optional direct API access; the frontend uses the internal network
+      - "127.0.0.1:${BACKEND_PORT:-5050}:5000"   # direct API access from this computer only; the frontend uses the internal network
     restart: unless-stopped
 
   worker:
@@ -66,6 +72,8 @@ services:
     build:
       context: .
       dockerfile: docker/frontend.Dockerfile
+      args:
+        VITE_CONTACT_EMAIL: ${VITE_CONTACT_EMAIL:-}   # public contact address, built into the page; empty = repository link
     depends_on:
       backend:
         condition: service_healthy

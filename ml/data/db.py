@@ -11,7 +11,7 @@ from pathlib import Path
 
 from sqlalchemy import (JSON, Boolean, Column, DateTime, Float, ForeignKey, Index, Integer, MetaData, String, Table, Text,
                         UniqueConstraint, create_engine, event)
-from sqlalchemy.engine import Engine
+from sqlalchemy.engine import URL, Engine
 
 from ml import config
 
@@ -235,11 +235,65 @@ watchlists = Table(
 )
 
 
+# --- Order book (ml/orderbook): derived summary of each finished capture, never raw books ---
+orderbook_captures = Table(
+    "orderbook_captures", metadata,
+    Column("capture_id", String(40), primary_key=True),
+    Column("instrument_id", ID, nullable=False),
+    Column("venue", String(24), nullable=False),
+    Column("symbol", String(64), nullable=False),
+    Column("mode", String(24), nullable=False),                # stream, sampled_snapshots
+    Column("status", String(16), nullable=False),              # done, partial
+    Column("started_at", TS, nullable=False),
+    Column("seconds", Integer, nullable=False),
+    Column("messages", Integer, nullable=False),
+    Column("summary", JSON, nullable=False),
+)
+Index("ix_orderbook_captures_instrument", orderbook_captures.c.instrument_id, orderbook_captures.c.started_at)
+# --- end order book ---
+
+# --- Adaptive layer (ml/adaptive): alerts ---
+alerts = Table(
+    "alerts", metadata,
+    Column("alert_id", String(120), primary_key=True),         # AL-<instrument key>-<YYYYMMDD>
+    Column("run_id", String(96), nullable=False),              # latest run that raised it
+    Column("instrument_id", ID, nullable=False),
+    Column("trading_date", String(10), nullable=False),
+    Column("is_current", Boolean, nullable=False),             # raised for the last observation of the latest run
+    Column("first_seen_at", TS, nullable=False),               # when it was first stored; never overwritten
+    Column("detail", JSON, nullable=False),
+)
+Index("ix_alerts_first_seen", alerts.c.first_seen_at, alerts.c.alert_id)
+Index("ix_alerts_instrument", alerts.c.instrument_id, alerts.c.first_seen_at)
+# --- end adaptive layer ---
+
+# --- Company families (ml/companies): normalised GLEIF answers ---
+company_cache = Table(
+    "company_cache", metadata,
+    Column("cache_key", String(200), primary_key=True),        # family:<LEI>, search:<name>, isin:<ISIN>, lei:<LEI>
+    Column("payload", JSON, nullable=False),
+    Column("fetched_at", TS, nullable=False),
+)
+Index("ix_company_cache_fetched", company_cache.c.fetched_at)
+# --- end company families ---
+
+
 def database_url() -> str:
-    """AVENTRA_DATABASE_URL (e.g. postgresql+psycopg://user:pass@db/aventra) or SQLite at AVENTRA_DB_PATH."""
+    """AVENTRA_DATABASE_URL (e.g. postgresql+psycopg://user:pass@db/aventra); else PostgreSQL built from AVENTRA_DB_HOST,
+    AVENTRA_DB_PORT, AVENTRA_DB_USER, AVENTRA_DB_PASSWORD and AVENTRA_DB_NAME; else SQLite at AVENTRA_DB_PATH.
+
+    The separate parts are given raw (no percent-encoding), so a password may contain @ / : % and similar.
+    """
     url = os.getenv("AVENTRA_DATABASE_URL", "").strip()
     if url:
         return url
+    host = os.getenv("AVENTRA_DB_HOST", "").strip()
+    if host:
+        return URL.create(
+            "postgresql+psycopg", host=host, port=int(os.getenv("AVENTRA_DB_PORT", "").strip() or 5432),
+            username=os.getenv("AVENTRA_DB_USER") or "aventra", password=os.getenv("AVENTRA_DB_PASSWORD") or None,
+            database=os.getenv("AVENTRA_DB_NAME") or "aventra",
+        ).render_as_string(hide_password=False)
     path = Path(config.DB_PATH)
     path.parent.mkdir(parents=True, exist_ok=True)
     return f"sqlite:///{path.as_posix()}"

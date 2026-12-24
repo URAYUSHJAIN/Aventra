@@ -4,6 +4,7 @@ import json
 import os
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -71,6 +72,54 @@ class DiscoveryTests(ApiTestCase):
         self.assertEqual(self.client.get("/api/instruments/search?q=a&asset_class=nonsense").status_code, 400)
         self.assertEqual(self.client.get("/api/instruments/search?q=").status_code, 400)
 
+    def _bitcoin_listings(self):
+        def row(iid, symbol, name, exchange, popularity, **kwargs):
+            return {**master.instrument_row(iid, symbol, name, "crypto", exchange, currency="USD", source="t", class_source="t", class_confidence=1, **kwargs),
+                    "popularity": popularity}
+        rows = [row("CRYPTO:CG-bitcoin", "BTC", "Bitcoin", "COINGECKO", 1.0, capabilities={"has_ohlc": False}),
+                row("CRYPTO:BTC-USDT", "BTCUSDT", "BTC / USDT", "BINANCE", 1.1), row("CRYPTO:CB-BTC-USD", "BTC-USD", "BTC / USD", "COINBASE", 1.2)]
+        aliases = [a for r in rows for a in master.alias_rows(r["instrument_id"], strong=["Bitcoin"])]
+        maps = [{"instrument_id": r["instrument_id"], "provider": p, "provider_symbol": r["symbol"], "priority": 10}
+                for r, p in zip(rows, ("coingecko", "binance", "coinbase"))]
+        store.upsert_instruments(rows, aliases, maps)
+
+    def _search(self, query):
+        with patch("requests.request", side_effect=AssertionError("search must not call a provider")):
+            return self.client.get(f"/api/instruments/search?{query}").get_json()["data"]
+
+    def test_search_recommends_one_ready_ohlc_listing(self):
+        self._bitcoin_listings()
+        items = self._search("q=bitcoin")["items"]
+        self.assertEqual(items[0]["instrument_id"], "CRYPTO:CG-bitcoin")     # ranking is unchanged
+        self.assertEqual({i["availability"] for i in items}, {"ready"})
+        self.assertEqual([i["instrument_id"] for i in items if i["recommended"]], ["CRYPTO:BTC-USDT"])
+        self._store_run("CRYPTO:CB-BTC-USD")
+        items = self._search("q=bitcoin")["items"]
+        self.assertEqual([i["instrument_id"] for i in items if i["recommended"]], ["CRYPTO:CB-BTC-USD"])
+        first = self._search("q=bitcoin&limit=1")
+        second = self._search(f"q=bitcoin&limit=1&cursor={first['next_cursor']}")
+        self.assertFalse(second["items"][0]["recommended"])
+
+    def _store_run(self, instrument_id):
+        with store.begin() as conn:
+            conn.execute(db.analysis_runs.insert().values(run_id=f"run-{instrument_id}", instrument_id=instrument_id, created_at=store.now_utc(),
+                                                          pipeline_version="t", result={}))
+
+    def test_search_availability_and_tie_break(self):
+        def listing(iid, exchange):
+            return master.instrument_row(iid, iid.split(":")[1], "Twin Industries", "equity", exchange, country="IN", currency="INR",
+                                         source="t", class_source="t", class_confidence=1)
+        store.upsert_instruments([listing("XBOM:500001", "XBOM"), listing("XNSE:TWINLONG", "XNSE")], [],
+                                 [{"instrument_id": "XNSE:TWINLONG", "provider": "upstox", "provider_symbol": "k", "priority": 10}])
+        items = self._search("q=twin industries")["items"]
+        self.assertEqual([(i["instrument_id"], i["availability"], i["recommended"]) for i in items],
+                         [("XBOM:500001", "needs_key", False), ("XNSE:TWINLONG", "needs_key", False)])
+        with patch.dict(os.environ, {"UPSTOX_ACCESS_TOKEN": "test-token"}):
+            items = self._search("q=twin industries")["items"]
+        self.assertEqual([(i["instrument_id"], i["availability"], i["recommended"]) for i in items],
+                         [("XNSE:TWINLONG", "ready", True), ("XBOM:500001", "needs_key", False)])
+        self.assertEqual(self._search("q=vodafone")["items"][0]["availability"], "unknown")
+
     def test_instrument_detail_lists_provider_configuration(self):
         data = self.client.get("/api/instruments/XNAS:AAPL").get_json()["data"]
         self.assertEqual(data["data_providers"][0]["provider"], "alpha_vantage")
@@ -124,22 +173,64 @@ class DataStateTests(ApiTestCase):
         self.assertTrue(all(i["snapshot"] is None for i in items))
 
 
+    def test_batch_survives_an_instrument_without_a_completed_bar(self):
+        today = datetime.now(timezone.utc).date()
+        rows = [[int(datetime(today.year, today.month, today.day, tzinfo=timezone.utc).timestamp() * 1000), "1", "2", "0.5", "1.5", "10"]]
+        store.upsert_instruments([master.instrument_row("CRYPTO:NEW-USDT", "NEWUSDT", "NEW / USDT", "crypto", "BINANCE", currency="USDT", source="t",
+                                                        class_source="t", class_confidence=1)], [],
+                                 [{"instrument_id": "CRYPTO:NEW-USDT", "provider": "binance", "provider_symbol": "NEWUSDT", "priority": 10}])
+        with patch("requests.request", return_value=fake_response(body=rows)):
+            response = self.client.get("/api/market/snapshots?ids=CRYPTO:NEW-USDT,XLON:VOD")
+            single = self.client.get("/api/market/CRYPTO:NEW-USDT")
+        self.assertEqual(response.status_code, 200)
+        items = response.get_json()["data"]["items"]
+        self.assertEqual([i["status"] for i in items], ["INSUFFICIENT_SOURCE_DATA", "NO_PROVIDER_FOR_ASSET"])
+        self.assertIn("No completed observation", items[0]["error"])
+        self.assertEqual(single.status_code, 422)
+
+
 @patch("ml.correlation.correlate.semantic.similarities", return_value=None)
 @patch("ml.news.ingest.get_news_analysis_service", side_effect=FinBertUnavailable("forced"))
 class IntelligenceTests(ApiTestCase):
+    def test_summary_view_only_drops_the_large_parts(self, _finbert, _sim):
+        full = self.client.get("/api/intelligence/TEST:DEMO").get_json()["data"]
+        short = self.client.get("/api/intelligence/TEST:DEMO?view=summary").get_json()["data"]
+        again = self.client.get("/api/intelligence/TEST:DEMO").get_json()["data"]
+        self.assertEqual(again, full)                                    # the cached result was not changed
+        self.assertNotIn("view", full)
+        self.assertTrue(full["events"] and full["events"][0]["evidence"] and full["fingerprint"]["series"] and full["adaptive"]["series"])
+        expected = {**full, "view": "summary", "events": [{k: v for k, v in e.items() if k != "evidence"} for e in full["events"]],
+                    "fingerprint": {k: v for k, v in full["fingerprint"].items() if k != "series"},
+                    "adaptive": {k: v for k, v in full["adaptive"].items() if k != "series"}}
+        self.assertEqual(short, expected)
+
+    def test_unknown_view_is_rejected_and_pending_result_is_shortened(self, _finbert, _sim):
+        self.assertEqual(self.client.get("/api/intelligence/TEST:DEMO?view=full").status_code, 400)
+        previous = {"events": [{"event_id": "e", "evidence": [1]}], "fingerprint": {"score": 1, "series": {}}}
+        pending = intelligence_service.AnalysisPending({"status": "queued", "id": 1}, previous)
+        with patch.object(intelligence_service, "get_intelligence", side_effect=pending):
+            response = self.client.get("/api/intelligence/TEST:DEMO?view=summary")
+        self.assertEqual(response.status_code, 202)
+        self.assertEqual(response.get_json()["data"]["previous_result"], {"view": "summary", "events": [{"event_id": "e"}], "fingerprint": {"score": 1}})
+
     def test_intelligence_round_trip_on_test_fixture(self, _finbert, _sim):
         data = self.client.get("/api/intelligence/TEST:DEMO").get_json()["data"]
         self.assertEqual(data["instrument_id"], "TEST:DEMO")
         self.assertIn("versions", data)
         event_id, anomaly_id = data["events"][0]["event_id"], data["events"][0]["anomaly"]["anomaly_id"]
         self.assertEqual(self.client.get("/api/fingerprint/TEST:DEMO").get_json()["data"]["instrument_id"], "TEST:DEMO")
-        self.assertIn("isolation_forest", self.client.get("/api/anomaly/TEST:DEMO").get_json()["data"]["models"])
+        anomaly = self.client.get("/api/anomaly/TEST:DEMO").get_json()["data"]
+        self.assertIn("isolation_forest", anomaly["models"])
+        self.assertEqual(anomaly["escalation"], data["escalation"])
+        self.assertEqual(anomaly["escalation"]["status"], "ok")
+        self.assertIn("state", data["events"][0]["correlation"]["agreement"])
         self.assertEqual(self.client.get(f"/api/anomalies/{anomaly_id}").get_json()["data"]["anomaly_id"], anomaly_id)
         self.assertEqual(self.client.get(f"/api/events/{event_id}").get_json()["data"]["event_id"], event_id)
         self.assertEqual(self.client.get("/api/events/TEST:DEMO").get_json()["data"]["events"][0]["event_id"], event_id)
         self.assertIn(self.client.get("/api/risk/TEST:DEMO").get_json()["data"]["current"]["level"], {"LOW", "MODERATE", "ELEVATED", "HIGH"})
         evidence = self.client.get(f"/api/evidence/{anomaly_id}").get_json()["data"]["evidence"]
         self.assertTrue(evidence and all("provenance" in item for item in evidence))
+        self.assertIn("cross_source_agreement", {item["signal"] for item in evidence})     # the stored chain keeps the direction check
         self.assertEqual(self.client.post("/api/anomaly/detect", json={"instrument_id": "TEST:DEMO"}).status_code, 200)
         self.assertEqual(self.client.get("/api/evidence/AN-MISSING").status_code, 404)
 

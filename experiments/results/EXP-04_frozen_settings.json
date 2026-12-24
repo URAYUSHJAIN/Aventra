@@ -1,0 +1,1836 @@
+{
+  "experiment_id": "EXP-04_controlled_anomalies",
+  "frozen_at": "2026-12-12T17:52:47Z",
+  "stage": "validation segment only; the test segment had not been scored",
+  "criterion": {
+    "ensemble": "mean PR-AUC on single-day anomalies per asset class",
+    "escalation": "event recall of the two-channel detector on several-day anomalies at a 2 % alarm budget, mean over the three classes"
+  },
+  "budget": 0.02,
+  "ensemble": {
+    "crypto": {
+      "weights": {
+        "statistical": 0.3,
+        "fingerprint": 0.0,
+        "isolation_forest": 0.0,
+        "lof": 0.7
+      },
+      "aggregator": "mean",
+      "validation_pr_auc": 0.6789447946180894,
+      "validation_pr_auc_default": 0.5594712514359483,
+      "settings_within_0.005_of_best": 15,
+      "settings_tested": 858
+    },
+    "forex": {
+      "weights": {
+        "statistical": 0.2,
+        "fingerprint": 0.1,
+        "isolation_forest": 0.5,
+        "lof": 0.2
+      },
+      "aggregator": "max",
+      "validation_pr_auc": 0.9762847507628224,
+      "validation_pr_auc_default": 0.9651156636418362,
+      "settings_within_0.005_of_best": 163,
+      "settings_tested": 858
+    },
+    "mutual_fund": {
+      "weights": {
+        "statistical": 0.5,
+        "fingerprint": 0.1,
+        "isolation_forest": 0.2,
+        "lof": 0.2
+      },
+      "aggregator": "max",
+      "validation_pr_auc": 0.9408979369470736,
+      "validation_pr_auc_default": 0.931245000076606,
+      "settings_within_0.005_of_best": 112,
+      "settings_tested": 858
+    }
+  },
+  "escalation": {
+    "method": "ewma",
+    "k": 0.4,
+    "clip": 2.0,
+    "cap": 1000000000.0,
+    "channels": null
+  },
+  "validation_recall_several_days": {
+    "two_channel": {
+      "crypto": 0.71,
+      "forex": 0.8055555555555556,
+      "mutual_fund": 0.7633333333333335
+    },
+    "ensemble_calibrated": {
+      "crypto": 0.5972500000000001,
+      "forex": 0.7979166666666666,
+      "mutual_fund": 0.7672916666666667
+    }
+  },
+  "designs_tested": 96,
+  "designs": [
+    {
+      "method": "ewma",
+      "k": 0.4,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.71,
+        "forex": 0.8055555555555556,
+        "mutual_fund": 0.7633333333333335
+      },
+      "mean_recall": 0.7596296296296297
+    },
+    {
+      "method": "ewma",
+      "k": 0.3,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6972499999999998,
+        "forex": 0.8,
+        "mutual_fund": 0.7533333333333334
+      },
+      "mean_recall": 0.7501944444444444
+    },
+    {
+      "method": "ewma",
+      "k": 0.4,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.66775,
+        "forex": 0.8055555555555556,
+        "mutual_fund": 0.7633333333333335
+      },
+      "mean_recall": 0.7455462962962964
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 2.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.689,
+        "forex": 0.7951388888888888,
+        "mutual_fund": 0.7460416666666666
+      },
+      "mean_recall": 0.7433935185185185
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 2.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6845,
+        "forex": 0.7951388888888888,
+        "mutual_fund": 0.7491666666666666
+      },
+      "mean_recall": 0.7429351851851851
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.683,
+        "forex": 0.7951388888888888,
+        "mutual_fund": 0.7499999999999999
+      },
+      "mean_recall": 0.7427129629629629
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 2.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.67825,
+        "forex": 0.8030092592592593,
+        "mutual_fund": 0.7445833333333332
+      },
+      "mean_recall": 0.7419475308641975
+    },
+    {
+      "method": "ewma",
+      "k": 0.4,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6772500000000001,
+        "forex": 0.7787037037037038,
+        "mutual_fund": 0.7681250000000001
+      },
+      "mean_recall": 0.7413595679012346
+    },
+    {
+      "method": "ewma",
+      "k": 0.3,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6649999999999999,
+        "forex": 0.8,
+        "mutual_fund": 0.7533333333333334
+      },
+      "mean_recall": 0.7394444444444445
+    },
+    {
+      "method": "ewma",
+      "k": 0.3,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.679,
+        "forex": 0.7763888888888887,
+        "mutual_fund": 0.7587500000000001
+      },
+      "mean_recall": 0.7380462962962963
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 3.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.67575,
+        "forex": 0.789351851851852,
+        "mutual_fund": 0.7404166666666665
+      },
+      "mean_recall": 0.7351728395061728
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 2.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.66525,
+        "forex": 0.7988425925925926,
+        "mutual_fund": 0.73875
+      },
+      "mean_recall": 0.7342808641975309
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6629999999999999,
+        "forex": 0.7988425925925926,
+        "mutual_fund": 0.740625
+      },
+      "mean_recall": 0.7341558641975309
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 3.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6799999999999999,
+        "forex": 0.7833333333333333,
+        "mutual_fund": 0.7347916666666666
+      },
+      "mean_recall": 0.7327083333333334
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 3.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.67425,
+        "forex": 0.7780092592592592,
+        "mutual_fund": 0.7402083333333334
+      },
+      "mean_recall": 0.7308225308641975
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.67325,
+        "forex": 0.7773148148148147,
+        "mutual_fund": 0.7406249999999999
+      },
+      "mean_recall": 0.7303966049382714
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6492499999999999,
+        "forex": 0.7988425925925926,
+        "mutual_fund": 0.740625
+      },
+      "mean_recall": 0.7295725308641975
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6427499999999998,
+        "forex": 0.7951388888888888,
+        "mutual_fund": 0.7499999999999999
+      },
+      "mean_recall": 0.7292962962962962
+    },
+    {
+      "method": "ewma",
+      "k": 0.2,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6704999999999999,
+        "forex": 0.7835648148148148,
+        "mutual_fund": 0.7320833333333333
+      },
+      "mean_recall": 0.728716049382716
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 2.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.63475,
+        "forex": 0.8030092592592593,
+        "mutual_fund": 0.7445833333333332
+      },
+      "mean_recall": 0.7274475308641973
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 2.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6372499999999999,
+        "forex": 0.7951388888888888,
+        "mutual_fund": 0.7491666666666666
+      },
+      "mean_recall": 0.727185185185185
+    },
+    {
+      "method": "ewma",
+      "k": 0.2,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.66225,
+        "forex": 0.780324074074074,
+        "mutual_fund": 0.73875
+      },
+      "mean_recall": 0.727108024691358
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 2.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6397499999999999,
+        "forex": 0.7951388888888888,
+        "mutual_fund": 0.7460416666666666
+      },
+      "mean_recall": 0.7269768518518518
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 3.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.659,
+        "forex": 0.7824074074074074,
+        "mutual_fund": 0.7347916666666666
+      },
+      "mean_recall": 0.7253996913580246
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6587500000000001,
+        "forex": 0.7807870370370371,
+        "mutual_fund": 0.7360416666666666
+      },
+      "mean_recall": 0.7251929012345678
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 2.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.63475,
+        "forex": 0.7988425925925926,
+        "mutual_fund": 0.73875
+      },
+      "mean_recall": 0.7241141975308643
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 2.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.62525,
+        "forex": 0.7974537037037037,
+        "mutual_fund": 0.7372916666666666
+      },
+      "mean_recall": 0.7199984567901234
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 4.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.66025,
+        "forex": 0.7664351851851849,
+        "mutual_fund": 0.7293749999999999
+      },
+      "mean_recall": 0.7186867283950615
+    },
+    {
+      "method": "ewma",
+      "k": 0.2,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.63925,
+        "forex": 0.7835648148148148,
+        "mutual_fund": 0.7320833333333333
+      },
+      "mean_recall": 0.7182993827160494
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.647,
+        "forex": 0.7706018518518518,
+        "mutual_fund": 0.7339583333333334
+      },
+      "mean_recall": 0.7171867283950618
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 4.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.649,
+        "forex": 0.7650462962962963,
+        "mutual_fund": 0.7375
+      },
+      "mean_recall": 0.7171820987654322
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 2.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.62525,
+        "forex": 0.7893518518518519,
+        "mutual_fund": 0.7345833333333331
+      },
+      "mean_recall": 0.7163950617283951
+    },
+    {
+      "method": "ewma",
+      "k": 0.3,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.635,
+        "forex": 0.7601851851851852,
+        "mutual_fund": 0.7535416666666666
+      },
+      "mean_recall": 0.7162422839506172
+    },
+    {
+      "method": "ewma",
+      "k": 0.4,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.62225,
+        "forex": 0.7641203703703703,
+        "mutual_fund": 0.7602083333333335
+      },
+      "mean_recall": 0.7155262345679012
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 4.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6402500000000001,
+        "forex": 0.764814814814815,
+        "mutual_fund": 0.7402083333333335
+      },
+      "mean_recall": 0.7150910493827162
+    },
+    {
+      "method": "ewma",
+      "k": 0.3,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6100000000000001,
+        "forex": 0.7763888888888887,
+        "mutual_fund": 0.7587500000000001
+      },
+      "mean_recall": 0.7150462962962963
+    },
+    {
+      "method": "ewma",
+      "k": 0.4,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.598,
+        "forex": 0.7787037037037038,
+        "mutual_fund": 0.7681250000000001
+      },
+      "mean_recall": 0.7149429012345679
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.62225,
+        "forex": 0.7831018518518519,
+        "mutual_fund": 0.7393749999999998
+      },
+      "mean_recall": 0.7149089506172839
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.622,
+        "forex": 0.7831018518518519,
+        "mutual_fund": 0.7393749999999998
+      },
+      "mean_recall": 0.7148256172839506
+    },
+    {
+      "method": "ewma",
+      "k": 0.15,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.64225,
+        "forex": 0.7756944444444444,
+        "mutual_fund": 0.7258333333333334
+      },
+      "mean_recall": 0.7145925925925926
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 2.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6049999999999999,
+        "forex": 0.7974537037037037,
+        "mutual_fund": 0.7372916666666666
+      },
+      "mean_recall": 0.7132484567901235
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.63525,
+        "forex": 0.7631944444444444,
+        "mutual_fund": 0.7410416666666667
+      },
+      "mean_recall": 0.7131620370370371
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.64275,
+        "forex": 0.7692129629629628,
+        "mutual_fund": 0.7260416666666668
+      },
+      "mean_recall": 0.7126682098765432
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 4.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6475,
+        "forex": 0.7668981481481479,
+        "mutual_fund": 0.7231249999999999
+      },
+      "mean_recall": 0.7125077160493826
+    },
+    {
+      "method": "ewma",
+      "k": 0.2,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.63625,
+        "forex": 0.7587962962962963,
+        "mutual_fund": 0.7379166666666668
+      },
+      "mean_recall": 0.7109876543209875
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6159999999999999,
+        "forex": 0.7807870370370371,
+        "mutual_fund": 0.7360416666666666
+      },
+      "mean_recall": 0.7109429012345679
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6377499999999999,
+        "forex": 0.7631944444444443,
+        "mutual_fund": 0.7289583333333333
+      },
+      "mean_recall": 0.7099675925925926
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 3.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6212500000000001,
+        "forex": 0.7824074074074074,
+        "mutual_fund": 0.7256249999999999
+      },
+      "mean_recall": 0.7097608024691358
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 3.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.62675,
+        "forex": 0.7736111111111112,
+        "mutual_fund": 0.7285416666666665
+      },
+      "mean_recall": 0.7096342592592593
+    },
+    {
+      "method": "ewma",
+      "k": 0.2,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6095,
+        "forex": 0.780324074074074,
+        "mutual_fund": 0.73875
+      },
+      "mean_recall": 0.7095246913580247
+    },
+    {
+      "method": "ewma",
+      "k": 0.15,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6327499999999999,
+        "forex": 0.7749999999999999,
+        "mutual_fund": 0.7174999999999999
+      },
+      "mean_recall": 0.7084166666666666
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 3.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5952500000000001,
+        "forex": 0.789351851851852,
+        "mutual_fund": 0.7404166666666665
+      },
+      "mean_recall": 0.7083395061728396
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 2.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5962499999999998,
+        "forex": 0.7893518518518519,
+        "mutual_fund": 0.7345833333333331
+      },
+      "mean_recall": 0.7067283950617282
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6152499999999999,
+        "forex": 0.7706018518518518,
+        "mutual_fund": 0.7339583333333334
+      },
+      "mean_recall": 0.7066033950617284
+    },
+    {
+      "method": "ewma",
+      "k": 0.15,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6295,
+        "forex": 0.7613425925925926,
+        "mutual_fund": 0.7260416666666668
+      },
+      "mean_recall": 0.705628086419753
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 3.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.599,
+        "forex": 0.7824074074074074,
+        "mutual_fund": 0.7347916666666666
+      },
+      "mean_recall": 0.7053996913580246
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 4.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.62975,
+        "forex": 0.7583333333333334,
+        "mutual_fund": 0.7235416666666669
+      },
+      "mean_recall": 0.703875
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5899999999999999,
+        "forex": 0.7773148148148147,
+        "mutual_fund": 0.7406249999999999
+      },
+      "mean_recall": 0.7026466049382716
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 4.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.6220000000000001,
+        "forex": 0.7636574074074074,
+        "mutual_fund": 0.7208333333333333
+      },
+      "mean_recall": 0.7021635802469136
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 3.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.58675,
+        "forex": 0.7833333333333333,
+        "mutual_fund": 0.7347916666666666
+      },
+      "mean_recall": 0.7016249999999999
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 3.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.58425,
+        "forex": 0.7780092592592592,
+        "mutual_fund": 0.7402083333333334
+      },
+      "mean_recall": 0.7008225308641975
+    },
+    {
+      "method": "ewma",
+      "k": 0.15,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.6079999999999999,
+        "forex": 0.7749999999999999,
+        "mutual_fund": 0.7174999999999999
+      },
+      "mean_recall": 0.7001666666666666
+    },
+    {
+      "method": "ewma",
+      "k": 0.15,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.595,
+        "forex": 0.7756944444444444,
+        "mutual_fund": 0.7258333333333334
+      },
+      "mean_recall": 0.6988425925925926
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5902499999999999,
+        "forex": 0.7631944444444443,
+        "mutual_fund": 0.7289583333333333
+      },
+      "mean_recall": 0.6941342592592591
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5805,
+        "forex": 0.7692129629629628,
+        "mutual_fund": 0.7260416666666668
+      },
+      "mean_recall": 0.6919182098765432
+    },
+    {
+      "method": "ewma",
+      "k": 0.3,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5579999999999999,
+        "forex": 0.7601851851851852,
+        "mutual_fund": 0.7535416666666666
+      },
+      "mean_recall": 0.6905756172839506
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 3.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5635000000000001,
+        "forex": 0.7824074074074074,
+        "mutual_fund": 0.7256249999999999
+      },
+      "mean_recall": 0.6905108024691358
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 3.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5685,
+        "forex": 0.7736111111111112,
+        "mutual_fund": 0.7285416666666665
+      },
+      "mean_recall": 0.6902175925925925
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 4.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5782499999999999,
+        "forex": 0.7668981481481479,
+        "mutual_fund": 0.7231249999999999
+      },
+      "mean_recall": 0.6894243827160493
+    },
+    {
+      "method": "cusum",
+      "k": 0.75,
+      "clip": 4.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5695000000000001,
+        "forex": 0.7664351851851849,
+        "mutual_fund": 0.7293749999999999
+      },
+      "mean_recall": 0.6884367283950615
+    },
+    {
+      "method": "ewma",
+      "k": 0.2,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.56725,
+        "forex": 0.7587962962962963,
+        "mutual_fund": 0.7379166666666668
+      },
+      "mean_recall": 0.6879876543209876
+    },
+    {
+      "method": "ewma",
+      "k": 0.4,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5325000000000001,
+        "forex": 0.7641203703703703,
+        "mutual_fund": 0.7602083333333335
+      },
+      "mean_recall": 0.6856095679012345
+    },
+    {
+      "method": "ewma",
+      "k": 0.15,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.56775,
+        "forex": 0.7613425925925926,
+        "mutual_fund": 0.7260416666666668
+      },
+      "mean_recall": 0.6850447530864198
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 4.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5475,
+        "forex": 0.7650462962962963,
+        "mutual_fund": 0.7375
+      },
+      "mean_recall": 0.6833487654320987
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 4.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.54425,
+        "forex": 0.764814814814815,
+        "mutual_fund": 0.7402083333333335
+      },
+      "mean_recall": 0.6830910493827161
+    },
+    {
+      "method": "cusum",
+      "k": 1.0,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5435000000000001,
+        "forex": 0.7631944444444444,
+        "mutual_fund": 0.7410416666666667
+      },
+      "mean_recall": 0.6825787037037038
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.5790000000000001,
+        "forex": 0.7511574074074074,
+        "mutual_fund": 0.7077083333333333
+      },
+      "mean_recall": 0.6792885802469136
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 4.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5535,
+        "forex": 0.7583333333333334,
+        "mutual_fund": 0.7235416666666669
+      },
+      "mean_recall": 0.6784583333333334
+    },
+    {
+      "method": "cusum",
+      "k": 0.5,
+      "clip": 4.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5457500000000001,
+        "forex": 0.7636574074074074,
+        "mutual_fund": 0.7208333333333333
+      },
+      "mean_recall": 0.676746913580247
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.5805,
+        "forex": 0.7444444444444445,
+        "mutual_fund": 0.70375
+      },
+      "mean_recall": 0.6762314814814815
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.5507500000000001,
+        "forex": 0.7622685185185185,
+        "mutual_fund": 0.7089583333333332
+      },
+      "mean_recall": 0.6739922839506173
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 3.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.55975,
+        "forex": 0.7511574074074074,
+        "mutual_fund": 0.7077083333333333
+      },
+      "mean_recall": 0.6728719135802469
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 2.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5469999999999999,
+        "forex": 0.7622685185185185,
+        "mutual_fund": 0.7089583333333332
+      },
+      "mean_recall": 0.6727422839506172
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 4.0,
+      "cap": 1000000000.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.54925,
+        "forex": 0.7444444444444445,
+        "mutual_fund": 0.70375
+      },
+      "mean_recall": 0.6658148148148149
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 3.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.5705,
+        "forex": 0.741435185185185,
+        "mutual_fund": 0.684375
+      },
+      "mean_recall": 0.6654367283950616
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 4.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.5587500000000001,
+        "forex": 0.7458333333333333,
+        "mutual_fund": 0.6885416666666665
+      },
+      "mean_recall": 0.664375
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 2.0,
+      "cap": 10.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.5465,
+        "forex": 0.7546296296296295,
+        "mutual_fund": 0.6864583333333332
+      },
+      "mean_recall": 0.6625293209876543
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 2.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.513,
+        "forex": 0.7546296296296295,
+        "mutual_fund": 0.6864583333333332
+      },
+      "mean_recall": 0.6513626543209876
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 2.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.539,
+        "forex": 0.7296296296296296,
+        "mutual_fund": 0.6720833333333333
+      },
+      "mean_recall": 0.6469043209876543
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 3.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.50425,
+        "forex": 0.741435185185185,
+        "mutual_fund": 0.684375
+      },
+      "mean_recall": 0.6433533950617283
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 3.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.53925,
+        "forex": 0.7182870370370369,
+        "mutual_fund": 0.6683333333333333
+      },
+      "mean_recall": 0.6419567901234567
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 4.0,
+      "cap": 10.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.484,
+        "forex": 0.7458333333333333,
+        "mutual_fund": 0.6885416666666665
+      },
+      "mean_recall": 0.6394583333333332
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 4.0,
+      "cap": 6.0,
+      "channels": null,
+      "recall": {
+        "crypto": 0.53125,
+        "forex": 0.7164351851851852,
+        "mutual_fund": 0.669375
+      },
+      "mean_recall": 0.6390200617283951
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 2.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.5135000000000001,
+        "forex": 0.7296296296296296,
+        "mutual_fund": 0.6720833333333333
+      },
+      "mean_recall": 0.6384043209876543
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 3.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.50675,
+        "forex": 0.7182870370370369,
+        "mutual_fund": 0.6683333333333333
+      },
+      "mean_recall": 0.6311234567901235
+    },
+    {
+      "method": "cusum",
+      "k": 0.25,
+      "clip": 4.0,
+      "cap": 6.0,
+      "channels": [
+        "price_up",
+        "price_down",
+        "price_swings",
+        "volume_up",
+        "range_up",
+        "rate_up",
+        "rate_down",
+        "rate_swings"
+      ],
+      "recall": {
+        "crypto": 0.4899999999999999,
+        "forex": 0.7164351851851852,
+        "mutual_fund": 0.669375
+      },
+      "mean_recall": 0.625270061728395
+    }
+  ],
+  "snapshot": {
+    "cutoff": "2026-12-11",
+    "study_start": "2021-12-12",
+    "instruments": {
+      "CRYPTO:CB-BTC-USD": "3fe9485a4558aa48",
+      "CRYPTO:CB-ETH-USD": "26b71d6ab1cf32d6",
+      "CRYPTO:CB-SOL-USD": "5e45d06ed49d9733",
+      "CRYPTO:CB-ZEC-USD": "02f6a63d68c534df",
+      "CRYPTO:CB-DOGE-USD": "9193d52e9c2b88a9",
+      "CRYPTO:CB-LINK-USD": "d6570189cd8ad99e",
+      "CRYPTO:CB-ADA-USD": "26aa58ae4de3fa59",
+      "CRYPTO:CB-XLM-USD": "fcb745f991735f8f",
+      "CRYPTO:CB-BCH-USD": "3c4969655ce3a41f",
+      "CRYPTO:CB-LTC-USD": "ba85fd05b1a8698f",
+      "CRYPTO:CB-AVAX-USD": "caa043d8ab9e6a82",
+      "CRYPTO:CB-UNI-USD": "097c0b71ff6c4c7f",
+      "CRYPTO:CB-SHIB-USD": "9bc4c4ed0f9560ba",
+      "CRYPTO:CB-CRO-USD": "b1baa15a38b5e0e9",
+      "CRYPTO:CB-QNT-USD": "bf90d41fa1af8589",
+      "CRYPTO:CB-AAVE-USD": "16be877784e011cc",
+      "CRYPTO:CB-DOT-USD": "660ffee379b7aaa8",
+      "CRYPTO:CB-ALGO-USD": "2d9da9a890943285",
+      "CRYPTO:CB-ICP-USD": "e46991e18b5226c2",
+      "CRYPTO:CB-ETC-USD": "7c502b3a525e336b",
+      "FX:USDAUD": "d757c63f69e49fdb",
+      "FX:USDBRL": "e8e03e86aa5b203f",
+      "FX:USDCAD": "2ebbc4f16b43f313",
+      "FX:USDCHF": "86f8cae76db36c9c",
+      "FX:USDCNY": "5e8d9f6c36dceca7",
+      "FX:USDCZK": "48e82295d9a92f47",
+      "FX:USDEUR": "4255df03cdd40d7b",
+      "FX:USDGBP": "329e70e3760db8a3",
+      "FX:USDHUF": "1b68357a7f9a383d",
+      "FX:USDIDR": "20edde189f13e11a",
+      "FX:USDILS": "5753354a52c3ae6e",
+      "FX:USDINR": "e3107490f344165b",
+      "FX:USDISK": "bd26d3ebf88365bf",
+      "FX:USDJPY": "dae4c785cd8ad7e7",
+      "FX:USDKRW": "dedab334a54a87e2",
+      "FX:USDMXN": "4bfe2deed397f8d9",
+      "FX:USDMYR": "6a92572f33884f79",
+      "FX:USDNOK": "f08adb6c04e45fb1",
+      "FX:USDNZD": "2b17d776188da91d",
+      "FX:USDPHP": "295e769e0a35c57c",
+      "FX:USDPLN": "9126c645b00572af",
+      "FX:USDRON": "2eea1c38ec3ed1a2",
+      "FX:USDSEK": "fdb3054e57e81fd6",
+      "FX:USDSGD": "8cb1c88aa46df821",
+      "FX:USDTHB": "d660aa9a3c73df34",
+      "FX:USDTRY": "3e77c216daf397df",
+      "FX:USDZAR": "1638e8640bc7bb11",
+      "MF-IN:148789": "97bc9d3729eb592a",
+      "MF-IN:147750": "17d00eff7e0d59fd",
+      "MF-IN:118632": "491334bd2635f076",
+      "MF-IN:120837": "b55fd6f553f6cda0",
+      "MF-IN:120684": "abef7cfdc09668dc",
+      "MF-IN:140296": "35afcdb97f503489",
+      "MF-IN:148073": "8b8ea726f0c55a73",
+      "MF-IN:145895": "af60ff9424d0866e",
+      "MF-IN:148733": "07e60b5c542dba7e",
+      "MF-IN:140613": "2da4c82ab86b7e4c",
+      "MF-IN:119279": "47bae201ad7a2513",
+      "MF-IN:148468": "638790833baa4f36",
+      "MF-IN:118672": "15b3503cc1f98bec",
+      "MF-IN:120517": "812abf879da7f25f",
+      "MF-IN:139538": "7d8d637276b25f58",
+      "MF-IN:120486": "10f1cc9f04c88ba8",
+      "MF-IN:147606": "a0a0ed9f40bb26d9",
+      "MF-IN:128006": "9b97a8467da89466",
+      "MF-IN:119312": "54b39310ba4415f8",
+      "MF-IN:120435": "b148f0668b1cefaf",
+      "MF-IN:119620": "3247f71132443a81",
+      "MF-IN:120505": "a1402e3c59a7f7b7",
+      "MF-IN:119132": "d8c5e73790ba2f2d",
+      "MF-IN:143508": "e8463350a74d236b",
+      "MF-IN:147794": "b45f1c1ef9c5e845",
+      "MF-IN:120059": "41983b486b887684",
+      "MF-IN:118498": "8dba4234d121d4a1",
+      "MF-IN:120323": "45a9ea44bdfce258",
+      "MF-IN:147772": "7f7ec6159cb8da8b",
+      "MF-IN:145678": "6f33d129b331b91a"
+    }
+  }
+}

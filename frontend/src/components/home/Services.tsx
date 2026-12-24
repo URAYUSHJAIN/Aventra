@@ -11,7 +11,7 @@ export function Services() {
         <SectionHeading id="capabilities-title" eyebrow="CAPABILITIES" title={<>Five capabilities. <em>One line of reasoning.</em></>} />
         <p className="section-intro">Each module answers one question and hands its answer to the next, from how an asset normally behaves to why a session was flagged. Diagrams are schematic, not data.</p>
       </div>
-      <div className="modules">{services.map((service) => <article key={service.number} id={`service-${service.number}`} className={`module module-${service.visual} reveal`}>
+      <div className="modules">{services.map((service) => <article key={service.number} id={`service-${service.number}`} className={`module module-${service.visual}`}>
         <div className="module-copy">
           <span className="module-number">{service.number}</span>
           <h3>{service.title}</h3>

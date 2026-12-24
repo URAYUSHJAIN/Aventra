@@ -79,10 +79,13 @@ def get_intelligence(instrument_id: str, refresh: bool = False) -> dict:
     raise AnalysisPending(job, stored)
 
 
-def peek(instrument_id: str) -> dict | None:
-    """A cached or stored result without triggering a run (used for detail lookups)."""
-    hit = _cache.get(instrument_id)
-    return hit[1] if hit else store.latest_run(instrument_id)
+def summary_view(result: dict) -> dict:
+    """The full result without its large parts (`?view=summary`). The input is cached, so it is copied, never changed."""
+    out = {**result, "view": "summary", "events": [{k: v for k, v in event.items() if k != "evidence"} for event in result["events"]]}
+    for key in ("fingerprint", "adaptive"):
+        if key in result:      # runs stored before the adaptive layer have no `adaptive`
+            out[key] = {k: v for k, v in result[key].items() if k != "series"}
+    return out
 
 
 def fingerprint_view(result: dict) -> dict:
@@ -94,7 +97,8 @@ def anomaly_view(result: dict) -> dict:
     return {"instrument_id": result["instrument_id"], "symbol": result["symbol"], "generated_at": result["generated_at"], "data_source": result["data_source"]["market"],
             **result["anomaly"], "flagged": [event["anomaly"] for event in result["events"]],
             "series": [{k: row[k] for k in ("date", "close", "anomaly_score", "is_anomaly", "severity")} for row in result["market"]["series"]],
-            "models": {"isolation_forest": result["models"]["isolation_forest"]}}
+            "models": {"isolation_forest": result["models"]["isolation_forest"]},
+            "escalation": result.get("escalation")}      # null for runs stored before the escalation channel existed
 
 
 def risk_view(result: dict) -> dict:

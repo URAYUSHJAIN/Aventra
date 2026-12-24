@@ -49,7 +49,7 @@ npm run dev                                    # http://localhost:5173, proxies 
 
 If port 5000 is taken, run the backend with `$env:PORT=5001` and start Vite with `$env:AVENTRA_API_PROXY="http://127.0.0.1:5001"`.
 
-To use PostgreSQL locally, set `AVENTRA_DATABASE_URL=postgresql+psycopg://user:password@host:5432/db`. To run a separate worker, set `AVENTRA_JOB_MODE=external` and start `py -3.12 -m ml.jobs.worker`.
+To use PostgreSQL locally, set `AVENTRA_DATABASE_URL=postgresql+psycopg://user:password@host:5432/db`. Alternatively give the parts raw (no percent-encoding): `AVENTRA_DB_HOST`, `AVENTRA_DB_PORT`, `AVENTRA_DB_USER`, `AVENTRA_DB_PASSWORD`, `AVENTRA_DB_NAME`; `docker-compose.yml` does this. To run a separate worker, set `AVENTRA_JOB_MODE=external` and start `py -3.12 -m ml.jobs.worker`.
 
 ## Option C — Vercel frontend + separately hosted backend
 
@@ -70,6 +70,11 @@ py -3.12 -m ml.pipelines.run --instrument CRYPTO:BTC-USDT
 py -3.12 -m ml.pipelines.batch --instruments CRYPTO:BTC-USDT,FX:USDINR
 py -3.12 -m ml.evaluation.run_experiments --instruments ... [--no-lstm]   # EXP-03
 py -3.12 -m ml.evaluation.finbert_phrasebank             # EXP-02
+py -3.12 -m ml.evaluation.research_data                  # data snapshot for EXP-04 to EXP-06 (network, keyless)
+py -3.12 -m ml.evaluation.controlled_report test         # EXP-04 (needs the frozen settings file)
+py -3.12 -m ml.evaluation.known_events                   # EXP-05
+py -3.12 -m ml.evaluation.news_branch labelled           # EXP-06 (also: timing)
+py -3.12 -m ml.evaluation.run_time --repeats 7           # EXP-07
 py -3.12 -m scripts.verify_providers                     # Phase 0 provider evidence
 ```
 

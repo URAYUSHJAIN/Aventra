@@ -16,13 +16,14 @@ import logging
 import sys
 
 from ml.data import store
+from ml.instruments import ids
 from ml.instruments.master import alias_rows
 from ml.providers import registry
 from ml.providers.base import ProviderError
 from ml.providers.funds_and_reference import refine_class_from_figi
 
 logger = logging.getLogger(__name__)
-LISTING_ORDER = ("upstox", "sec", "alpha_vantage", "binance", "coingecko", "frankfurter", "amfi")
+LISTING_ORDER = ("upstox", "sec", "alpha_vantage", "binance", "coinbase", "coingecko", "frankfurter", "amfi")
 REFINED_SOURCE = "openfigi"
 QUOTE_PREFERENCE = {"USDT": 0.1, "USDC": 0.2, "FDUSD": 0.3, "USD": 0.1, "INR": 0.4, "EUR": 0.5, "BTC": 0.6, "ETH": 0.7}
 
@@ -50,8 +51,8 @@ def sync_listing(provider_name: str) -> dict:
 
 
 def enrich_crypto(pages: int = 4) -> dict:
-    """CoinGecko market-cap ranks → popularity for coins, and coin names as aliases for Binance pairs whose base
-    asset is the symbol of the highest-ranked coin (resolves e.g. 'bitcoin' → CRYPTO:BTC-USDT)."""
+    """CoinGecko market-cap ranks → popularity for coins, and coin names as aliases for Binance and Coinbase pairs whose
+    base asset is the symbol of the highest-ranked coin (resolves e.g. 'bitcoin' → CRYPTO:BTC-USDT)."""
     from ml.providers import http
     provider = registry.get("coingecko")
     popularity, best_by_symbol = {}, {}
@@ -68,23 +69,23 @@ def enrich_crypto(pages: int = 4) -> dict:
                 popularity[f"CRYPTO:CG-{coin['id']}"] = float(coin["market_cap_rank"])
                 best_by_symbol.setdefault((coin.get("symbol") or "").upper(), (coin["market_cap_rank"], coin.get("name")))
     store.set_popularity({iid: rank for iid, rank in popularity.items() if store.get_instrument(iid)})
-    aliases, binance_popularity = [], {}
+    aliases, pair_popularity = [], {}
     with store.begin() as conn:
         from sqlalchemy import select
         from ml.data import db
-        pairs = conn.execute(select(db.instruments.c.instrument_id).where(db.instruments.c.exchange == "BINANCE")).scalars().all()
-    for iid in pairs:
-        base = iid.split(":", 1)[1].split("-")[0].upper()
+        pairs = conn.execute(select(db.instruments.c.instrument_id, db.instruments.c.exchange).where(db.instruments.c.exchange.in_(["BINANCE", "COINBASE"]))).all()
+    for iid, venue in pairs:
+        base = ids.crypto_base(iid)
         if base in best_by_symbol:
             rank, name = best_by_symbol[base]
             aliases += alias_rows(iid, strong=[name] if name and len(name) >= 3 else [], source="coingecko_markets")
-            # Ordering heuristic only: within one coin, USD-stablecoin quotes sort before other quote assets.
+            # Ordering heuristic only: within one coin, USD-stablecoin quotes sort before other quote assets, Binance before Coinbase.
             quote = iid.rsplit("-", 1)[-1]
-            binance_popularity[iid] = float(rank) + QUOTE_PREFERENCE.get(quote, 0.9)
+            pair_popularity[iid] = float(rank) + QUOTE_PREFERENCE.get(quote, 0.9) + (0.05 if venue == "COINBASE" else 0.0)
     if aliases:
         store.upsert_instruments([], aliases)
-    store.set_popularity(binance_popularity)
-    return {"coins_ranked": len(popularity), "binance_pairs_named": len(binance_popularity)}
+    store.set_popularity(pair_popularity)
+    return {"coins_ranked": len(popularity), "exchange_pairs_named": len(pair_popularity)}
 
 
 def refine_with_openfigi(limit: int = 250, exchange: str = "XNSE", exch_code: str = "IN") -> dict:
@@ -115,7 +116,7 @@ def refine_with_openfigi(limit: int = 250, exchange: str = "XNSE", exch_code: st
 
 def sync_all(providers: list[str] | None = None) -> list[dict]:
     results = [sync_listing(name) for name in (providers or LISTING_ORDER)]
-    if providers is None or {"binance", "coingecko"} & set(providers):
+    if providers is None or {"binance", "coinbase", "coingecko"} & set(providers):
         results.append({"provider": "crypto_enrichment", **enrich_crypto()})
     return results
 

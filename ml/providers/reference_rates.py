@@ -13,6 +13,8 @@ from datetime import date, timedelta
 
 import pandas as pd
 
+from ml import config
+from ml.data import cache
 from ml.instruments import ids
 from ml.instruments.master import alias_rows, instrument_row
 from ml.providers import http
@@ -20,6 +22,8 @@ from ml.providers.base import InstrumentNotSupported, MalformedResponse, Provide
 
 FRANKFURTER = "https://api.frankfurter.dev/v1"
 ECB = "https://data-api.ecb.europa.eu/service/data/EXR"
+CISS = "https://data-api.ecb.europa.eu/service/data/CISS"
+CISS_ATTRIBUTION = "Source: ECB"
 FRED = "https://api.stlouisfed.org/fred"
 FRED_ATTRIBUTION = "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."
 
@@ -96,6 +100,27 @@ class EcbProvider(Provider):
         frame["close"] = frame["value"]
         return Series(frame, self.name, provider_symbol, quote, "UTC", value_kind="reference_rate",
                       meta={"endpoint": "EXR D.*.EUR.SP00.A", "derivation": "direct" if "EUR" in (base, quote) else "cross via EUR reference rates"})
+
+
+def fetch_ciss(area: str, years: int = 7) -> pd.Series:
+    """ECB Composite Indicator of Systemic Stress, daily (area "U2" = euro area, "US"), indexed by ascending naive dates. Cached for 6 hours.
+    Logged under its own provider name, so a failure here never opens the circuit breaker of the exchange-rate fallback."""
+    if area not in {"U2", "US"}:
+        raise InstrumentNotSupported(f"No CISS series for area {area}.", "ecb_ciss")
+
+    def load() -> pd.Series:
+        first = date.today() - timedelta(days=365 * years)
+        response = http.request("ecb_ciss", "CISS", f"{CISS}/D.{area}.Z0Z.4F.EC.SS_CIN.IDX", per_minute=30, timeout=25.0, retries=0,
+                                params={"format": "csvdata", "startPeriod": first.isoformat()}, headers={"Accept": "text/csv"})
+        if not response.ok:
+            raise InstrumentNotSupported(f"ECB has no CISS series for area {area}.", "ecb_ciss")
+        frame = pd.read_csv(io.StringIO(response.text))
+        if not {"TIME_PERIOD", "OBS_VALUE"} <= set(frame.columns) or frame.empty:
+            raise MalformedResponse("ECB CSV is missing TIME_PERIOD/OBS_VALUE.", "ecb_ciss")
+        values = pd.Series(frame["OBS_VALUE"].astype(float).to_numpy(), index=pd.to_datetime(frame["TIME_PERIOD"])).dropna().sort_index()
+        return values[~values.index.duplicated(keep="last")]
+
+    return cache.get_or_set(f"ciss:{area}", config.HISTORY_CACHE_SECONDS, load)
 
 
 class FredProvider(Provider):

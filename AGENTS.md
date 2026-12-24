@@ -3,7 +3,7 @@
 Repository-wide rules for any coding agent (Claude Code, Codex, Cursor, Copilot, etc.) working on Aventra.
 Claude Code additionally follows [CLAUDE.md](CLAUDE.md), which adds a mandatory workflow on top of these rules.
 
-Last verified against the repository: **2026-09-28**, after the frontend redesign to the design specification (see §7, §32 C9–C26).
+Last verified against the repository: **2026-12-24** (§4 structure, §7 status and test counts, §32 C9–C27).
 If you find this file out of date with the repository, the repository wins — then fix this file (see §28).
 
 ---
@@ -28,24 +28,27 @@ Aventra is **not**: a price predictor, trading bot, buy/sell recommender, portfo
 | Layer | Actually in the repo | Planned / not present |
 |---|---|---|
 | Frontend | React 19, TypeScript (strict), Vite 8, Tailwind CSS v4 via `@tailwindcss/vite`, `lucide-react`, `three` (lazy-loaded decorative scenes only); dev: vitest 5, @testing-library/react, jsdom | React Router, chart library (both deliberately not added — C9, C15) |
-| Styling | `styles/index.css` (entry) → `tokens.css` (design tokens) → `base.css` (primitives) → `site.css` (nav, footer, home, pages) → `intelligence.css` (workspace). Fonts: Instrument Serif, Inter, DM Mono (index.html) | — |
+| Styling | `styles/index.css` (entry) → `tokens.css` (design tokens) → `base.css` (primitives) → `site.css` (nav, footer, home, pages) → `intelligence.css` (workspace). Fonts: Instrument Serif, Inter, DM Mono, self-hosted (`public/fonts`, `styles/fonts.css`) | — |
 | Backend | Python 3.12, Flask 3, Flask-Cors, requests, SQLAlchemy 2 (Core), Alembic, psycopg 3; gunicorn in Docker | Pydantic/Marshmallow (C16) |
 | ML | pandas, NumPy (<2), scikit-learn (Isolation Forest, LOF), PyTorch (<2.5; FinBERT + experimental LSTM-AE), Transformers (<4.41), sentence-transformers (MiniLM), ruptures (PELT), exchange_calendars, NLTK | SHAP, LightGBM/XGBoost (no labelled risk data yet) |
 | Data | Instrument Master (~68,600 instruments from permitted listings); providers in `ml/providers/` (Upstox, Alpha Vantage, Binance, CoinGecko, Frankfurter, ECB, FRED, AMFI, mfapi, OpenFIGI, SEC); PostgreSQL (Docker) or SQLite (local/tests); `data/reference/` seeds; synthetic `data/demo/` for tests only | Parquet feature store |
 | Jobs | PostgreSQL/SQLite `jobs` table (`FOR UPDATE SKIP LOCKED`), `ml/jobs/worker.py` (worker + scheduler) | Redis/Celery (deliberately not used) |
-| Deploy | Docker Compose (`postgres`, `backend`, `worker`, `frontend`), `docker/`, `frontend/vercel.json` | CI |
+| Deploy | Docker Compose (`postgres`, `backend`, `worker`, `frontend`), `docker/`, `frontend/vercel.json`; GitHub Actions CI | — |
 
 Do not add a dependency that duplicates one already listed (e.g., a second icon set, a second HTTP client, a second chart library).
 
-## 4. Repository structure (actual, 2026-09-27)
+## 4. Repository structure (actual, 2026-12-24)
 
 ```text
 Aventra/
 ├── AGENTS.md, CLAUDE.md          agent instructions (this file + Claude-specific)
 ├── readme.md                     project README (lowercase filename; current)
+├── NEXT_STEPS.md                 open questions for the team, next features and improvements
 ├── .gitignore, .dockerignore, .env.example, docker-compose.yml
-├── context/                      MASTER DOCUMENTS (read-only for agents unless asked) — untracked in git
+├── context/                      MASTER DOCUMENTS (read-only for agents unless asked) — tracked in git
 ├── docs/                         engineering docs (04 architecture, 05 ML, 06 providers, 14 API, 17 evaluation, 19 testing, 21 deployment, 25 limitations)
+├── publications/                 patent record picture, review-paper and research-paper status (no manuscripts)
+├── .github/workflows/ci.yml      CI: Python tests, frontend typecheck, tests and build
 ├── docker/                       backend.Dockerfile (API + worker image), frontend.Dockerfile, nginx.conf
 ├── scripts/                      verify_providers.py (Phase 0 evidence), generate_demo_data.py (synthetic TEST fixtures)
 ├── data/
@@ -53,26 +56,29 @@ Aventra/
 │   ├── demo/                     SYNTHETIC fixtures for automated tests only (TEST:DEMO); not in the Docker image
 │   └── aventra.sqlite3, processed/, raw/, external/   generated, git-ignored
 ├── artifacts/                    trained model artefacts (git-ignored)
-├── experiments/results/          EXP-01 (v0.1, Yahoo-era), EXP-02, EXP-03 records (JSON + Markdown, committed)
+├── experiments/                  PROTOCOL.md (EXP-04 to EXP-08) and results/ with the EXP-01 to EXP-08 records (JSON + Markdown)
 ├── ml/
 │   ├── config.py                 thresholds/weights/windows (uncalibrated defaults), env reads
 │   ├── instruments/              ids (canonical IDs), profiles (capabilities per class), master (search, seed, manual NSE import), sync (listing CLI)
-│   ├── providers/                base, http (rate limit/retry/circuit/budget/log), registry (router), upstox, alpha_vantage, crypto, reference_rates, funds_and_reference, synthetic_test
+│   ├── providers/                base, http (rate limit/retry/circuit/budget/log), registry (router), upstox, alpha_vantage, crypto (Binance, Coinbase, CoinGecko), reference_rates, funds_and_reference, synthetic_test
 │   ├── data/                     db (tables), store (upserts/reads), migrate (Alembic), market_data, validation, calendars, sessions, cache
 │   ├── features/                 engineering (past-only), sets (feature sets + versions)
-│   ├── fingerprint/, anomaly/, news/ (Alpha Vantage news, FinBERT, entity, events, ingest), correlation/, temporal/, risk/, evidence/
+│   ├── fingerprint/, anomaly/, news/ (Alpha Vantage and GDELT news, FinBERT, entity, events, ingest), correlation/ (incl. agreement), temporal/ (incl. escalation), risk/, evidence/
+│   ├── adaptive/                 additional signals: regime, own alert limit, Mahalanobis/cosine/VAE, attribution, trajectory map, sentiment dynamics, alerts
+│   ├── companies/                GLEIF client, cache and matching to instruments (company families)
+│   ├── orderbook/                live Binance depth captures: book, metrics, indicators, monitor (never feeds the risk score)
 │   ├── pipelines/                intelligence (orchestrator), run, batch, artifacts
 │   ├── jobs/                     queue, worker (handlers, scheduler, CLI)
-│   ├── evaluation/               synthetic injection, run_experiments (EXP-03), finbert_phrasebank (EXP-02)
-│   └── tests/                    73 unittest cases (1 PostgreSQL-only, skipped without AVENTRA_TEST_DATABASE_URL)
+│   ├── evaluation/               research_data + controlled(_report) (EXP-04), known_events (EXP-05), news_branch (EXP-06), run_time (EXP-07), adaptive_limit (EXP-08), orderbook_simulation (rule check), event_replay (day-by-day data for `/replay`); earlier: run_experiments (EXP-03), finbert_phrasebank (EXP-02)
+│   └── tests/                    284 unittest cases (1 PostgreSQL-only, skipped without AVENTRA_TEST_DATABASE_URL)
 ├── backend/
 │   ├── app.py                    app factory; runs migrations; typed error handlers; /api/health
-│   ├── routes/                   instrument_routes, market_routes, intelligence_routes, news_routes
-│   ├── services/                 market_service, intelligence_service (job modes), news_analysis_service (re-export of ml.news.finbert)
+│   ├── routes/                   instrument_routes, market_routes, intelligence_routes, news_routes, alert_routes (REST + SSE), orderbook_routes, company_routes, today_routes, replay_routes
+│   ├── services/                 market_service, intelligence_service (job modes), news_analysis_service (re-export of ml.news.finbert), alert_service, orderbook_service, instrument_service, company_service, today_service, replay_service
 │   ├── utils/responses.py        envelope, ApiError(code), instrument-ID/int/choice validation
-│   ├── migrations/, alembic.ini  Alembic 0001–0004
+│   ├── migrations/, alembic.ini  Alembic 0001–0007
 │   ├── models/finbert/           FinBERT weights (438 MB, git-ignored)
-│   └── tests/                    25 tests (news routes, API routes, jobs)
+│   └── tests/                    70 tests (API, news, jobs, alerts, order book, companies, today)
 └── frontend/
     ├── vite.config.ts            dev proxy /api → AVENTRA_API_PROXY or 127.0.0.1:5000
     ├── vitest.config.ts, eslint.config.js
@@ -83,16 +89,18 @@ Aventra/
         ├── hooks/                useApiResource, useHealth, useScrollSpy, useReveal; utils/format.ts (currency/timezone/value-kind aware)
         ├── data/                 services.ts (the five modules), project.ts (public repository/doc links)
         ├── styles/               index.css entry → tokens, base, site, intelligence
-        ├── pages/                Home, IntelligencePage, CapabilityPage, NewsAnalysisPage, AboutPage, ResearchPage, DocPage, ContactPage, NotFoundPage (+ pages.test.tsx)
+        ├── pages/                Home, IntelligencePage, CapabilityPage, NewsAnalysisPage, AboutPage, ResearchPage, DocPage, TodayPage, ReplayPage, CompaniesPage, AlertsPage, PatentPage, ContactPage, NotFoundPage (+ pages.test.tsx)
         ├── components/common/    Navbar, Footer (API status), Logo, Button, Badge (tones), Metric, Panel, SectionHeading
         ├── components/visual/    Scene3D (lazy three.js container) + scenes/ (field, globe, terrain, mountain) + SVG fallbacks
         ├── components/search/    GlobalSearch (+ test)
         ├── components/intelligence/  IntelligenceWorkspace, panels, FingerprintGlyph, EvidenceChain, LineChart, StateViews (DataUnavailableState)
-        ├── components/home/      Hero, IntelligencePreview, LiveMarketData, Services (+ CapabilityVisual), WhyAventra, HowItWorks, ClosingCta
+        ├── components/adaptive/  VerdictBar, limit, attribution, behaviour map and 3D tunnel, sentiment, order book, alert cards
+        ├── components/patent/, company/, today/  patent demo and claims, company family view, daily ranking and peer comparison
+        ├── components/home/      Hero, AnswerCard, IntelligencePreview, LiveMarketData, Services (+ CapabilityVisual), ClosingCta; WhyAventra and HowItWorks are shown on About
         └── test/                 fetchMock, fixtures/intelligence-demo.json (TEST:DEMO pipeline output)
 ```
 
-Still absent: CI, LICENSE. Unused files: `App.css`, `react.svg`, `vite.svg`, and (since the 2026-09-28 redesign) `assets/about.png`, `assets/hero page.png`, `assets/hero-shadow.png`.
+Still absent: LICENSE (undecided, see NEXT_STEPS.md). The 8 unused template files and old illustrations were deleted on 2026-12-24.
 
 ## 5. Source-of-truth documents and hierarchy
 
@@ -160,22 +168,33 @@ Legend: **REAL** = working code exists · **PARTIAL** = works only in some condi
 | Instrument Master + search (`/api/instruments/search`) | REAL | ~68,600 instruments synced from permitted listings; ranking, filters, cursor pagination |
 | Canonical IDs + capability profiles | REAL | `ml/instruments/ids.py`, `profiles.py` (11 classes) |
 | Provider registry / router / rate limits / circuit breaker / budget | REAL | `ml/providers/`; `GET /api/providers` |
-| Market data: crypto, forex, Indian mutual funds | REAL (keyless) | Binance, CoinGecko, Frankfurter/ECB, AMFI + mfapi |
+| Market data: crypto, forex, Indian mutual funds | REAL (keyless) | Binance, Coinbase, CoinGecko, Frankfurter/ECB, AMFI + mfapi |
 | Market data: US/BSE equities & ETFs, NSE equities/ETFs/REITs/InvITs/bonds/indices, rates | KEY-GATED | Alpha Vantage, Upstox, FRED; without keys → `PROVIDER_UNAVAILABLE` with attempts |
 | Yahoo Finance, Google News RSS, automated NSE downloads | REMOVED | terms / robots.txt (docs/06, C22, C23); manual NSE import only |
 | Validation, calendars, UTC alignment | REAL | `ml/data/validation.py` (capability-aware), `calendars.py` (XBOM = NSE proxy) |
 | Feature sets + versions | REAL | `ml/features/sets.py` (`ohlcv`, `ohlcv_continuous`, `close_volume`, `close`, `yield`) |
 | Behavioural fingerprint | REAL | `ml/fingerprint/baseline.py` |
 | Anomaly detection | REAL (statistical + fingerprint + IF ensemble); EXPERIMENTAL (LOF, LSTM-AE); retrospective PELT | `ml/anomaly/` |
+| Temporal escalation (driver, start, alert periods) | REAL (settings chosen on validation data, EXP-04; own alert state, not in flags or risk) | `ml/temporal/escalation.py`, `EscalationPanel.tsx` |
+| News/price direction check | REAL (not evaluated; `not_applicable` for forex and rates) | `ml/correlation/agreement.py`, `CorrelationPanel.tsx` |
+| Calibrated ensemble weights | EXPERIMENTAL | EXP-04 only (per class, with LOF); the product keeps the defaults in `ml/config.py` |
 | News + FinBERT + entity linking | KEY-GATED (Alpha Vantage NEWS_SENTIMENT: US tickers, crypto, forex); Indian instruments: no permitted source → `unavailable` | `ml/news/` |
 | Correlation, temporal analysis, risk, evidence (with provenance) | REAL (uncalibrated weights) | `ml/correlation/`, `ml/temporal/`, `ml/risk/`, `ml/evidence/` |
-| Database + migrations | REAL | PostgreSQL (Docker, verified) / SQLite; Alembic 0001–0004 (incl. v0.1 legacy import) |
+| Database + migrations | REAL | PostgreSQL (Docker, verified) / SQLite; Alembic 0001–0007 (incl. v0.1 legacy import, order-book captures, alerts, company cache) |
 | Background jobs (queue, worker, scheduler, async API 202 + polling) | REAL | `ml/jobs/`, `intelligence_service.py`, verified in Docker |
 | Intelligence dashboard, capability pages, homepage monitor + preview | REAL | search-driven, `?id=`; section tabs; fingerprint glyph and evidence chain drawn from API data; typed unavailable states; dynamic currency/timezone |
 | FinBERT text analysis `POST /api/news/analyze` + `/news-analysis` | REAL | unchanged contract; EXP-02 |
-| Evaluation | PARTIAL | EXP-03 (13 real keyless instruments, per class), EXP-01 (v0.1 Yahoo-era record), EXP-02. Equities, known-event benchmark, correlation quality, risk calibration: PLANNED |
+| Adaptive layer: own alert limit, volatility regime, distance metrics, attribution, trajectory map | REAL, additional signals; never changes the anomaly score, the 0.65 flag or the risk score (golden test) | `ml/adaptive/`, `components/adaptive/`, docs/05 |
+| Alerts (stored, REST + SSE) | REAL | `ml/adaptive/alerts.py`, `alert_routes.py`, `AlertsPage` |
+| Order-book monitor (crypto) | REAL (Binance, on demand, 30 s); spoofing-like patterns are not evidence of manipulation | `ml/orderbook/`, `OrderBookPanel` |
+| GDELT headlines | REAL (keyless, on demand; feeds the additional sentiment signals only, never correlation or risk) | `ml/news/gdelt.py` |
+| Company families (`/companies`, `/api/companies/*`) | REAL (keyless, GLEIF, CC0); accounting subsidiaries only, no associates, ownership percentages or financial figures | `ml/companies/`, `company_service.py`, `CompaniesPage` |
+| Unusual today, comparison with the asset class, watched assets | REAL; ranks the newest stored analyses by score ÷ adaptive limit, starts no analysis; `PEER_*` and `TODAY_*` settings are not validated | `today_service.py`, `TodayPage`, `PeerContext`, `utils/watch.ts` (browser storage) |
+| Event replay | REAL; precomputed from the EXP-05 data, past-only | `ml/evaluation/event_replay.py`, `replay_routes.py`, `data/reference/event_replays.json` (scores only, never prices) |
+| Patent page | REAL; every claim part is marked Implemented, Partial or Not implemented | `data/patentClaims.ts`, `PatentPage` |
+| Evaluation | PARTIAL | EXP-04 (77 instruments), EXP-05 (41 documented events), EXP-06 (news branch), EXP-07 (run time), EXP-08 (adaptive limit against the fixed limit); earlier records EXP-01 to EXP-03. Equities, entity-linking quality, news/price direction, risk calibration, analyst study: PLANNED |
 | Docker / Compose | REAL | Verified 2026-09-27: postgres + backend + worker + frontend; migrations, listing sync, scheduled analyses, nginx |
-| Tests | REAL | ML 73 (1 PostgreSQL-only skipped by default), backend 25, frontend 39. CI: PLANNED |
+| Tests | REAL | ML 284 (1 PostgreSQL-only skipped by default), backend 70, frontend 273. CI: `.github/workflows/ci.yml` |
 | Synthetic data | TEST-ONLY | `TEST:DEMO` only with `AVENTRA_ENABLE_SYNTHETIC_TEST_DATA=1`; never a production fallback |
 | Contact form | PARTIAL | `mailto:` only if `VITE_CONTACT_EMAIL` is set |
 
@@ -234,7 +253,7 @@ When extending:
 
 ## 11. Data architecture
 
-Current: SQLAlchemy Core schema in `ml/data/db.py` on PostgreSQL (Docker) or SQLite (local/tests), migrated with Alembic (`backend/migrations/`). Tables: `instruments, instrument_aliases, provider_symbols, listing_snapshots, provider_calls, prices, news, news_links, sentiment, analysis_runs, fingerprints, anomalies, events, risks, evidence, jobs, watchlists` (docs/04). Every price row records provider, currency, timezone, adjustment, quality and retrieval time. Identity is the canonical instrument ID, never a provider symbol.
+Current: SQLAlchemy Core schema in `ml/data/db.py` on PostgreSQL (Docker) or SQLite (local/tests), migrated with Alembic (`backend/migrations/`). Tables: `instruments, instrument_aliases, provider_symbols, listing_snapshots, provider_calls, prices, news, news_links, sentiment, analysis_runs, fingerprints, anomalies, events, risks, evidence, jobs, watchlists, orderbook_captures, alerts, company_cache` (docs/04). Every price row records provider, currency, timezone, adjustment, quality and retrieval time. Identity is the canonical instrument ID, never a provider symbol.
 
 Directory intent (create only when content exists):
 - `data/raw/` — immutable provider downloads, with provenance (source, fetch time, parameters).
@@ -353,12 +372,16 @@ All backend variables are listed, with comments, in the root `.env.example` (the
 | `ALPHAVANTAGE_API_KEY`, `UPSTOX_ACCESS_TOKEN`, `FRED_API_KEY` | backend | Provider credentials (optional; missing → `PROVIDER_UNAVAILABLE`) |
 | `COINGECKO_DEMO_API_KEY`, `OPENFIGI_API_KEY` | backend | Optional higher limits |
 | `AVENTRA_ALPHAVANTAGE_DAILY_BUDGET` | backend | Alpha Vantage daily request budget (default 25) |
+| `AVENTRA_BINANCE_BASE_URL` | backend | Binance market-data host (default: the public `data-api.binance.vision`; non-commercial use) |
+| `AVENTRA_VAE`, `AVENTRA_MACRO`, `AVENTRA_GDELT` | backend | Adaptive layer: autoencoder, ECB stress index (context only), GDELT mode |
+| `AVENTRA_ORDERBOOK`, `AVENTRA_ORDERBOOK_COINBASE` | backend | Order-book captures on/off; Coinbase stays off until its display terms are checked |
 | `AVENTRA_SEC_USER_AGENT` | backend | SEC fair-access User-Agent with a real contact |
 | `AVENTRA_DATABASE_URL` / `AVENTRA_DB_PATH` | backend | PostgreSQL URL, else SQLite file |
+| `AVENTRA_DB_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_NAME` | backend | PostgreSQL parts used by Compose, so any password character works; ignored when a URL is set |
 | `AVENTRA_JOB_MODE`, `AVENTRA_INLINE_JOB_THREADS`, `AVENTRA_WORKER_POLL_SECONDS` | backend | `inline` (default, local) / `external` (Docker worker) / `sync` (tests) |
 | `AVENTRA_DEFAULT_WATCHLIST` | backend | Canonical IDs for the home page and scheduled analysis (empty by default) |
 | `AVENTRA_ENABLE_SYNTHETIC_TEST_DATA` | backend | Tests only; enables `TEST:DEMO` |
-| `FINBERT_MODEL_PATH`, `CORS_ORIGINS`, `AVENTRA_ARTIFACT_DIR`, `AVENTRA_DATA_DIR`, `AVENTRA_ANOMALY_THRESHOLD`, `AVENTRA_SEMANTIC_MODEL`, `PORT`, `FLASK_DEBUG` | backend | Paths, CORS, pipeline settings, dev server |
+| `FINBERT_MODEL_PATH`, `CORS_ORIGINS`, `AVENTRA_ARTIFACT_DIR`, `AVENTRA_DATA_DIR`, `AVENTRA_ANOMALY_THRESHOLD`, `AVENTRA_SEMANTIC_MODEL`, `HOST`, `PORT`, `FLASK_DEBUG` | backend | Paths, CORS, pipeline settings, dev server |
 | `POSTGRES_PASSWORD` (required), `POSTGRES_USER`, `POSTGRES_DB`, `FRONTEND_PORT`, `BACKEND_PORT`, `FINBERT_HOST_PATH` | Docker Compose | Stack configuration |
 | `VITE_API_BASE_URL`, `VITE_CONTACT_EMAIL` | frontend | Public build-time values (never secrets) |
 | `AVENTRA_API_PROXY` | frontend dev server | Vite `/api` proxy target |
@@ -387,7 +410,7 @@ Rules:
 Authority: `context/Aventra_Design_Specification.md`.
 - Product feel: "a serious financial intelligence product that happens to use AI". Dark financial terminal, restrained 3D depth.
 - Colour roles (design spec §3, tokens in `styles/tokens.css`): near-black surfaces `#08090B` / `#0D1013` / `#11151A` / `#151A1F`; **green `#4DFF9A`** = intelligence, positive/stable, primary action (never decoration); amber = warning/elevated; red = anomaly/negative; cyan = informational; grey = neutral. Do not add colours outside the tokens.
-- Fonts: Instrument Serif (editorial display), Inter (UI), DM Mono (numbers, IDs, technical labels), loaded in `index.html`. Do not add fonts.
+- Fonts: Instrument Serif (editorial display), Inter (UI), DM Mono (numbers, IDs, technical labels), self-hosted in `public/fonts`. Do not add fonts.
 - Avoid generic AI/robot imagery, excess neon/glow, particle backgrounds, heavy glassmorphism, random decorative animation, overcrowded cards and stock imagery.
 - Motion: fade, slide, small scale, subtle parallax, slow 3D hover. No bouncing, spinning cards, scroll hijacking or constant background animation. Honour `prefers-reduced-motion: reduce` for every decorative animation.
 - Every visible link and button must lead to a real destination. No dead `#` links.
@@ -429,7 +452,7 @@ Authority: `context/Aventra_Design_Specification.md`.
 3. Make the smallest change that meets the requirement. Do not reformat, rename or restructure unrelated code in the same change.
 4. Match the local style. Many existing frontend files are dense one-line components — edit them in the same style, and do not reflow a whole file to make a small edit.
 5. Keep public contracts stable: API JSON shapes, exported component names/props, URLs and env-var names.
-6. Before removing code, confirm it has no consumers. State why it is being removed in the change report. Known dead code: `App.css`, `react.svg`, `vite.svg`. Only remove these when asked.
+6. Before removing code, confirm it has no consumers. State why it is being removed in the change report.
 7. Replacing placeholders with real data is expected work. Keep the visual design, swap the data source, and add loading, empty and error states.
 
 ## 26. Rules for adding new features
@@ -507,16 +530,18 @@ A feature is done only when it is **implemented → integrated → tested → ve
 
 Full list: docs/25_LIMITATIONS.md. The ones agents trip over most:
 
-- Without keys, only crypto, forex and Indian mutual funds return data. Equities, ETFs, indices, rates and all news are KEY-GATED. That is correct behaviour, not a bug.
-- Indian equities have no permitted news source. Alpha Vantage news timestamps are assumed to be UTC.
+- Without keys, only crypto, forex and Indian mutual funds return data. Equities, ETFs, indices, rates and the news used for correlation and risk are KEY-GATED. That is correct behaviour, not a bug.
+- Indian equities have no news source for correlation or risk; GDELT gives additional sentiment context for some companies. Alpha Vantage news timestamps are assumed to be UTC.
 - NSE uses the XBOM calendar as a proxy (no XNSE calendar).
-- All thresholds and weights are uncalibrated defaults. In EXP-03 the ensemble is not uniformly best (LOF and ablations win on crypto) and it misses most single-day volume/volatility spikes. Do not describe the ensemble as better. EXP-01 is a v0.1 Yahoo-era record.
+- The product's ensemble, correlation and risk weights and the 0.65 threshold are uncalibrated defaults; only the escalation settings were chosen on validation data. The calibrated weights in EXP-04 are an experiment, so do not describe the product as calibrated. With the default weights the ensemble misses most single-day volume and range spikes on crypto, and no ensemble is significantly best on every class.
 - Classification is rule-based (listing fields, name rules). OpenFIGI refinement has not run over the whole master.
 - FinBERT: 64-token sentence inputs, unweighted sentence mean, English only, about 2 GB RAM together with MiniLM. The PhraseBank result overlaps with its training data.
 - TypeScript is not linted (C12). Routing is manual, so every navigation is a full page load.
 - Port 5000 may already be taken on a developer machine. Use `PORT` / `AVENTRA_API_PROXY` (docs/21_DEPLOYMENT.md).
 - A global `pip install -r backend/requirements.txt` upgraded `packaging`, which conflicts with an unrelated Streamlit install on the development machine. Use a virtual environment.
-- Unused leftovers: `App.css`, `react.svg`, `vite.svg`, and the old illustration PNGs (`about.png`, `hero page.png`, `hero-shadow.png`).
+- EXP-08: the adaptive limit found fewer inserted anomalies than the fixed 0.65 limit on crypto and more on forex and mutual funds, with more false alarms there. Never describe it as better in general.
+- Event replay found signals before 11 of 41 documented events, fewer than the 16.5 expected by chance. Never suggest that Aventra predicts events.
+- Company families come from GLEIF: companies with an LEI that report an accounting parent. No associates, joint ventures, ownership percentages or financial figures.
 - The first page with a 3D scene downloads the lazy three.js chunk (~133 kB gzip). Without WebGL (or in jsdom) an SVG fallback is shown.
 
 ## 32. Known conflicts and open questions
@@ -533,10 +558,10 @@ Record new conflicts here. On 2026-09-27 the user authorised autonomous decision
 | C6 | Market data through Flask | **Resolved:** `/api/market/*` (snapshots by canonical ID). `marketApi.ts` was removed in Phase 10; market calls live in `intelligenceApi.ts`. |
 | C7 | Anomaly scope and scale | **Resolved:** the production ensemble is statistical + fingerprint + Isolation Forest, scored 0–1 with LOW/MEDIUM/HIGH/CRITICAL. LOF and LSTM-AE appear in EXP-01 only. PELT change points are retrospective context only (they use later bars within the window). |
 | C8 | Risk formula | **Resolved:** the ML Pipeline's six components plus a documented **anomaly gate** (context terms × anomaly score), added after the ungated sum gave ordinary sessions risk ≈ 48 on real data. The Final Plan's price/volume/event-severity/change-point terms are not used. |
-| C9 | Routes / React Router | **Resolved 2026-09-28 (frontend redesign brief):** manual routing kept (no new dependency); `/about`, `/research`, `/doc`, `/contact` added. `/#about` and `/#contact` redirect to the new pages; `/#services`, `/#how-it-works`, `/#why-aventra`, `/#market`, `/#intelligence` remain home anchors. No `/services/*` routes: the five capability routes already exist. |
+| C9 | Routes / React Router | **Resolved 2026-09-28 (frontend redesign brief):** manual routing kept (no new dependency); `/about`, `/research`, `/doc`, `/contact` added. `/#about`, `/#contact`, `/#how-it-works` and `/#why-aventra` redirect to the pages; `/#services`, `/#market`, `/#intelligence` remain home anchors. No `/services/*` routes: the five capability routes already exist. |
 | C10 | Palette | **Resolved 2026-09-28:** migrated to the design-spec palette (near-black + green `#4DFF9A` + semantic amber/red/cyan) via `styles/tokens.css`, as the redesign brief instructed. |
-| C11 | Homepage structure vs Design Spec | **Resolved 2026-09-28:** Hero → Market intelligence (story + real preview) → Watchlist monitor → Capabilities → Why Aventra → How it works → Closing CTA. About and Contact became pages. |
-| C12 | ESLint ignores TS | **Open:** `npm run typecheck` is the gate; `typescript-eslint` not added. |
+| C11 | Homepage structure vs Design Spec | **Resolved 2026-09-28:** Hero → Market intelligence (story + real preview) → Watchlist monitor → Capabilities → Why Aventra → How it works → Closing CTA. About and Contact became pages. **Updated 2026-12:** the home page is shorter; Why Aventra and How it works moved to About. |
+| C12 | ESLint ignores TS | **Open:** `npm run typecheck` is the gate. The user approved `typescript-eslint` on 2026-12-24, but 8.77 supports TypeScript below 6.1 and the project uses 7. |
 | C13 | Asset universe | **Superseded (Phases 1–12):** the universe is the Instrument Master synced from permitted listings. Support is claimed only where a legitimate provider supplies data (docs/06 §0). The v0.1 five-name registry remains only as a seed. |
 | C14 | Leftover `three` deps / `.neural-*` CSS | **Resolved 2026-09-28:** `three` now powers the lazy decorative scenes; the unused `.neural-*` / `.demo-visual` rules went with the old `index.css` (recoverable from git history). |
 | C15 | Chart library | **Resolved:** no library. The dependency-free SVG `LineChart` component follows the existing hand-drawn SVG approach. |
@@ -544,7 +569,8 @@ Record new conflicts here. On 2026-09-27 the user authorised autonomous decision
 | C17 | Sentiment output shape | **Resolved:** additive fields only (`sentiment`, `confidence`, `model`, `model_version`, `timestamp`, `source`, `text`); `label` is unchanged. |
 | C18 | ±15 min window vs available data | **Resolved:** daily observations for analytics. The correlation window is session-based ([open − 24 h, close + 12 h], configurable). No intraday data is used. |
 | C19 | Vercel vs Docker | **Resolved:** both are supported (docs/21_DEPLOYMENT.md). |
-| C20 | Research/patent cards without documents | **Resolved 2026-09-28:** `/doc` shows PATENT, RESEARCH PAPER and REVIEW PAPER cards, all marked **Coming Soon** with neutral copy (no invented publication or patent information). Replace with real links when documents exist. |
+| C20 | Research/patent cards without documents | **Resolved 2026-09-28:** `/doc` shows PATENT, RESEARCH PAPER and REVIEW PAPER cards, all marked **Coming Soon** with neutral copy (no invented publication or patent information). **Updated 2026-12:** the patent card links to `/patent` (published application, not granted). The papers stay without links until they are published. |
+| C27 | Patent wording | **Resolved 2026-12:** the application is published, not granted. Never write "patented" or "granted" without "not", never name inventors in the product, and lower a claim's status when the code does not do it. |
 | C25 | Fonts: §21 said "do not add fonts"; design spec §4 requires an editorial serif + an Inter-style sans | **Resolved 2026-09-28 by the §5 hierarchy (spec rank 4 > AGENTS rank 6):** Instrument Serif + Inter + DM Mono; Manrope dropped. |
 | C26 | Design spec file: `context/Aventra_Design_Specification.md` had been replaced by an untracked `…_Final.md`; the redesign brief names the canonical path | **Resolved 2026-09-28:** the final spec was moved to `context/Aventra_Design_Specification.md`; no second design spec remains. |
 | C22 | **Provider terms (Phase 0, 2026-09-27):** Yahoo's Terms of Service §2.4(i) prohibit automated data collection without permission, and the NSE Terms of Use prohibit automated collection from the NSE website. | **Resolved by the user (master implementation instruction):** Yahoo removed from production (no fallback); legacy Yahoo rows excluded from reads. NSE: no automated download; manual import only (`ml.instruments.sync --import-nse`). |

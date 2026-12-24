@@ -6,10 +6,11 @@ import logging
 
 from ml import config
 from ml.data import cache, store
+from ml.news import gdelt
 from ml.news.entity import link_entities
 from ml.news.finbert import FinBertUnavailable, get_news_analysis_service
 from ml.news.preprocessing import clean_text, deduplicate
-from ml.news.providers import NewsProviderError, news_provider_for
+from ml.news.providers import GdeltGalProvider, NewsProviderError, news_provider_for
 from ml.providers.base import ProviderError
 
 logger = logging.getLogger(__name__)
@@ -19,7 +20,10 @@ TEST_PROVIDER = "aventra_demo_dataset"
 
 def _from_store(instrument_id: str) -> list[dict]:
     items = []
-    for row in store.load_news(instrument_id, limit=200):
+    # GDELT rows live in the same tables but never belong to the news of an analysis (gdelt_context); they must not use up the limit either.
+    for row in store.load_news(instrument_id, limit=200 + gdelt.stored_count(instrument_id)):
+        if row["provider"] == gdelt.PROVIDER or len(items) == 200:
+            continue
         sentiment = {key: row[key] for key in SENTIMENT_KEYS} if row.get("label") else None
         items.append({
             "news_id": row["news_id"], "headline": row["headline"], "summary": row["summary"], "source": row["source"], "url": row["url"],
@@ -41,8 +45,8 @@ def ingest_news(instrument_id: str, instrument: dict) -> dict:
     provider, reason = news_provider_for(instrument)
     if provider is None:
         return {"provider": None, "is_demo": False, "fetched_at": store.now_iso(), "status": "unavailable", "message": f"News context unavailable: {reason}",
-                "items": [], "duplicates_removed": 0, "sentiment_status": "not_applicable", "reason": "NO_NEWS_PROVIDER_FOR_ASSET"}
-    report = {"provider": provider.name, "is_demo": provider.is_demo, "fetched_at": store.now_iso(), "status": "ok", "message": None}
+                "items": [], "duplicates_removed": 0, "sentiment_status": "not_applicable", "reason": "NO_NEWS_PROVIDER_FOR_ASSET", "window_start": None}
+    report = {"provider": provider.name, "is_demo": provider.is_demo, "fetched_at": store.now_iso(), "status": "ok", "message": None, "window_start": None}
     try:
         raw = cache.get_or_set(f"news:{instrument_id}", config.NEWS_CACHE_SECONDS, lambda: provider.search(instrument))
     except (NewsProviderError, ProviderError) as error:
@@ -53,6 +57,8 @@ def ingest_news(instrument_id: str, instrument: dict) -> dict:
         report["sentiment_status"] = "stored" if items else "unavailable"
         return report
 
+    # Start of the period this fetch covers (before linking): older stored articles have gaps, so counts per day are only valid from here on.
+    report["window_start"] = min((item["published_at"] for item in raw), default=None)
     cleaned = [{**item, "headline": clean_text(item["headline"]), "summary": clean_text(item.get("summary")) or None} for item in raw]
     items, removed = deduplicate(cleaned)
     linked = []
@@ -90,3 +96,70 @@ def ingest_news(instrument_id: str, instrument: dict) -> dict:
     report["fresh_count"], report["stored_history_count"] = len(linked), len(history)
     report["items"] = sorted(linked + history, key=lambda item: item["published_at"], reverse=True)
     return report
+
+
+# ------------------------------------------------------------------------------------------------ GDELT context (adaptive layer only)
+def gdelt_context(instrument: dict, on_demand: bool = True) -> dict:
+    """GDELT headlines about one instrument with FinBERT sentiment, for the additional sentiment signals only. Never raises.
+
+    The items have the shape of `ingest_news` items plus `seen_at` and `published_at_basis: "gdelt_first_seen"`: their `published_at` equals
+    `seen_at`, the time at which GDELT saw the article. They must not reach correlation, risk or the news list of an analysis.
+
+    status  ok | no_relevant_news (searched, nothing found) | stale_cache (the source failed; earlier articles) | unavailable
+    reason  null, or GDELT_DISABLED | NO_NEWS_PROVIDER_FOR_ASSET | NEWS_SOURCE_FAILED | NOT_SEARCHED_YET | INTERNAL_ERROR
+    searched_from / searched_to  the latest continuous searched period; `periods` lists all of them. Outside them nothing may be concluded.
+    """
+    context = {"provider": gdelt.PROVIDER, "status": "unavailable", "reason": None, "message": None, "items": [], "searched_from": None, "searched_to": None, "periods": [],
+               "attribution": gdelt.ATTRIBUTION, "published_at_basis": gdelt.PUBLISHED_AT_BASIS, "fetched_at": store.now_iso(), "sentiment_status": "not_applicable"}
+    try:
+        return _gdelt_context(context, instrument, on_demand)
+    except Exception:      # an additional signal must never fail an analysis
+        logger.exception("GDELT context failed for %s", instrument.get("instrument_id"))
+        return {**context, "status": "unavailable", "items": [], "reason": "INTERNAL_ERROR", "message": "News context unavailable: the GDELT search failed unexpectedly."}
+
+
+def _gdelt_context(context: dict, instrument: dict, on_demand: bool) -> dict:
+    iid = instrument["instrument_id"]
+    if config.gdelt_mode() == "off":
+        return {**context, "reason": "GDELT_DISABLED", "message": "News context unavailable: the GDELT source is switched off (AVENTRA_GDELT=off)."}
+    if not gdelt.supported(instrument):
+        return {**context, "reason": "NO_NEWS_PROVIDER_FOR_ASSET", "message": "News context unavailable: this instrument has no name that can be searched reliably in general news."}
+    provider, run = GdeltGalProvider(), {"error": None}
+    if on_demand:
+        run = cache.get_or_set(f"gdelt:{iid}", config.GDELT_RETRY_SECONDS, lambda: (provider.search(instrument), provider.last_run)[1])
+    items, cut = gdelt.stored_items(iid)
+    searched = gdelt.periods(gdelt.searched_slots(iid))
+    if cut:            # older stored articles were left out, so nothing is claimed about the time before
+        searched = [{**period, "from": max(period["from"], cut)} for period in searched if period["to"] > cut]
+    if not searched:
+        failed = run["error"] is not None
+        return {**context, "reason": "NEWS_SOURCE_FAILED" if failed else "NOT_SEARCHED_YET",
+                "message": f"News context unavailable: {run['error']}" if failed else "News context unavailable: no period has been searched for this instrument yet."}
+    context.update(periods=searched, searched_from=searched[-1]["from"], searched_to=searched[-1]["to"])
+    outdated = (store.now_utc() - store.utc(searched[-1]["to"])).total_seconds() > config.GDELT_FRESH_MINUTES * 60
+    if outdated and not items:
+        return {**context, "reason": "NEWS_SOURCE_FAILED" if run["error"] else "NOT_SEARCHED_YET",
+                "message": f"News context unavailable: the latest search ended at {searched[-1]['to']} and found no article." + (f" {run['error']}" if run["error"] else "")}
+    context["status"] = "stale_cache" if outdated else "ok" if items else "no_relevant_news"
+    if outdated:
+        context["reason"] = "NEWS_SOURCE_FAILED" if run["error"] else "NOT_SEARCHED_YET"
+        context["message"] = f"GDELT was last searched up to {searched[-1]['to']}; showing the articles found until then."
+    elif not items:
+        context["message"] = f"GDELT was searched from {searched[-1]['from']} to {searched[-1]['to']}; no article about this instrument was found."
+    if not items:
+        return context
+
+    known = store.sentiment_for([item["news_id"] for item in items])
+    missing = [item for item in items if item["news_id"] not in known]
+    context["sentiment_status"] = "ok"
+    if missing:
+        try:
+            results = get_news_analysis_service().analyze_many([item["headline"] for item in missing])
+            store.upsert_sentiment({item["news_id"]: result for item, result in zip(missing, results) if result})
+            known = store.sentiment_for([item["news_id"] for item in items])
+        except FinBertUnavailable:
+            context["sentiment_status"] = "partial" if known else "unavailable"
+    for item in items:
+        row = known.get(item["news_id"])
+        item["sentiment"] = {key: row[key] for key in SENTIMENT_KEYS} if row else None
+    return {**context, "items": items}

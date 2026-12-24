@@ -1,6 +1,6 @@
 # Aventra API (Flask)
 
-Flask app factory in `app.py`; blueprints in `routes/` (`news_routes`, `market_routes`, `intelligence_routes`); orchestration in `services/`; shared envelope and validation in `utils/responses.py`. All model and data logic lives in the `ml/` package at the repository root — the backend only orchestrates it.
+Flask app factory in `app.py`; blueprints in `routes/` (`news_routes`, `market_routes`, `instrument_routes`, `intelligence_routes`, `alert_routes`, `orderbook_routes`); orchestration in `services/`; shared envelope and validation in `utils/responses.py`. All model and data logic lives in the `ml/` package at the repository root — the backend only orchestrates it.
 
 `services/news_analysis_service.py` re-exports the FinBERT service now located in `ml/news/finbert.py`, so existing imports keep working. The model loads from `backend/models/finbert` once per process (the directory is git-ignored because of the 438 MB weights).
 

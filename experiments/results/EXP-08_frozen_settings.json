@@ -1,0 +1,419 @@
+{
+  "experiment_id": "EXP-08_adaptive_limit",
+  "frozen_at": "2026-12-23T19:55:29Z",
+  "stage": "validation segment only; the EXP-08 test stage had not been run",
+  "criterion": "highest mean single-day recall with a mean false-alarm rate of at most 2 % in every class; ties: smaller gain, smaller alpha, higher floor",
+  "settings": {
+    "alpha": 0.01,
+    "gain": 0.3,
+    "floor": 0.2,
+    "cap": 0.9,
+    "macro_weight": 0.0
+  },
+  "constraint_met": true,
+  "validation": {
+    "recall": {
+      "crypto": 0.44350000000000006,
+      "forex": 0.914814814814815,
+      "mutual_fund": 0.8483333333333333
+    },
+    "false_alarm_rate": {
+      "crypto": 0.009489051094890512,
+      "forex": 0.008294753086419753,
+      "mutual_fund": 0.005247909086289703
+    },
+    "mean_recall": 0.7355493827160494
+  },
+  "grid": [
+    {
+      "alpha": 0.01,
+      "gain": 0.0,
+      "floor": 0.2,
+      "recall": {
+        "crypto": 0.4272499999999999,
+        "forex": 0.9175925925925926,
+        "mutual_fund": 0.8479166666666668
+      },
+      "false_alarm_rate": {
+        "crypto": 0.00894160583941606,
+        "forex": 0.0063657407407407395,
+        "mutual_fund": 0.006421693918877101
+      },
+      "mean_recall": 0.7309197530864199,
+      "qualifies": true
+    },
+    {
+      "alpha": 0.01,
+      "gain": 0.0,
+      "floor": 0.35,
+      "recall": {
+        "crypto": 0.42699999999999994,
+        "forex": 0.9175925925925926,
+        "mutual_fund": 0.8475000000000003
+      },
+      "false_alarm_rate": {
+        "crypto": 0.00894160583941606,
+        "forex": 0.005787037037037036,
+        "mutual_fund": 0.005695033541238405
+      },
+      "mean_recall": 0.7306975308641976,
+      "qualifies": true
+    },
+    {
+      "alpha": 0.01,
+      "gain": 0.15,
+      "floor": 0.2,
+      "recall": {
+        "crypto": 0.4335,
+        "forex": 0.9166666666666666,
+        "mutual_fund": 0.8508333333333333
+      },
+      "false_alarm_rate": {
+        "crypto": 0.00894160583941606,
+        "forex": 0.006558641975308642,
+        "mutual_fund": 0.005654126351309533
+      },
+      "mean_recall": 0.7336666666666666,
+      "qualifies": true
+    },
+    {
+      "alpha": 0.01,
+      "gain": 0.15,
+      "floor": 0.35,
+      "recall": {
+        "crypto": 0.43324999999999997,
+        "forex": 0.9166666666666666,
+        "mutual_fund": 0.8504166666666666
+      },
+      "false_alarm_rate": {
+        "crypto": 0.008759124087591243,
+        "forex": 0.005979938271604938,
+        "mutual_fund": 0.004927465973670838
+      },
+      "mean_recall": 0.7334444444444443,
+      "qualifies": true
+    },
+    {
+      "alpha": 0.01,
+      "gain": 0.3,
+      "floor": 0.2,
+      "recall": {
+        "crypto": 0.44350000000000006,
+        "forex": 0.914814814814815,
+        "mutual_fund": 0.8483333333333333
+      },
+      "false_alarm_rate": {
+        "crypto": 0.009489051094890512,
+        "forex": 0.008294753086419753,
+        "mutual_fund": 0.005247909086289703
+      },
+      "mean_recall": 0.7355493827160494,
+      "qualifies": true
+    },
+    {
+      "alpha": 0.01,
+      "gain": 0.3,
+      "floor": 0.35,
+      "recall": {
+        "crypto": 0.44275000000000003,
+        "forex": 0.9143518518518519,
+        "mutual_fund": 0.8479166666666668
+      },
+      "false_alarm_rate": {
+        "crypto": 0.009306569343065695,
+        "forex": 0.006751543209876543,
+        "mutual_fund": 0.004158919165993595
+      },
+      "mean_recall": 0.7350061728395062,
+      "qualifies": true
+    },
+    {
+      "alpha": 0.02,
+      "gain": 0.0,
+      "floor": 0.2,
+      "recall": {
+        "crypto": 0.608,
+        "forex": 0.9810185185185185,
+        "mutual_fund": 0.9241666666666667
+      },
+      "false_alarm_rate": {
+        "crypto": 0.021715328467153284,
+        "forex": 0.017939814814814815,
+        "mutual_fund": 0.013029554589088424
+      },
+      "mean_recall": 0.8377283950617285,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.02,
+      "gain": 0.0,
+      "floor": 0.35,
+      "recall": {
+        "crypto": 0.60425,
+        "forex": 0.9805555555555556,
+        "mutual_fund": 0.9220833333333334
+      },
+      "false_alarm_rate": {
+        "crypto": 0.020802919708029194,
+        "forex": 0.01273148148148148,
+        "mutual_fund": 0.010148095580741123
+      },
+      "mean_recall": 0.8356296296296296,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.02,
+      "gain": 0.15,
+      "floor": 0.2,
+      "recall": {
+        "crypto": 0.6082500000000001,
+        "forex": 0.9777777777777777,
+        "mutual_fund": 0.9187500000000001
+      },
+      "false_alarm_rate": {
+        "crypto": 0.020985401459854013,
+        "forex": 0.01871141975308642,
+        "mutual_fund": 0.013337894368614647
+      },
+      "mean_recall": 0.834925925925926,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.02,
+      "gain": 0.15,
+      "floor": 0.35,
+      "recall": {
+        "crypto": 0.60375,
+        "forex": 0.9773148148148146,
+        "mutual_fund": 0.9166666666666666
+      },
+      "false_alarm_rate": {
+        "crypto": 0.020072992700729923,
+        "forex": 0.012924382716049385,
+        "mutual_fund": 0.010456435360267342
+      },
+      "mean_recall": 0.8325771604938271,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.02,
+      "gain": 0.3,
+      "floor": 0.2,
+      "recall": {
+        "crypto": 0.6045,
+        "forex": 0.974074074074074,
+        "mutual_fund": 0.9095833333333334
+      },
+      "false_alarm_rate": {
+        "crypto": 0.022627737226277374,
+        "forex": 0.02141203703703704,
+        "mutual_fund": 0.01345606402341796
+      },
+      "mean_recall": 0.8293858024691358,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.02,
+      "gain": 0.3,
+      "floor": 0.35,
+      "recall": {
+        "crypto": 0.5987499999999999,
+        "forex": 0.973611111111111,
+        "mutual_fund": 0.9075000000000001
+      },
+      "false_alarm_rate": {
+        "crypto": 0.020985401459854013,
+        "forex": 0.013503086419753087,
+        "mutual_fund": 0.010046258150090132
+      },
+      "mean_recall": 0.8266203703703704,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.03,
+      "gain": 0.0,
+      "floor": 0.2,
+      "recall": {
+        "crypto": 0.6565000000000001,
+        "forex": 0.987962962962963,
+        "mutual_fund": 0.9420833333333334
+      },
+      "false_alarm_rate": {
+        "crypto": 0.029562043795620434,
+        "forex": 0.023148148148148147,
+        "mutual_fund": 0.01668494687470299
+      },
+      "mean_recall": 0.8621820987654321,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.03,
+      "gain": 0.0,
+      "floor": 0.35,
+      "recall": {
+        "crypto": 0.64625,
+        "forex": 0.9875,
+        "mutual_fund": 0.9387500000000002
+      },
+      "false_alarm_rate": {
+        "crypto": 0.02572992700729927,
+        "forex": 0.015432098765432098,
+        "mutual_fund": 0.012346983441907265
+      },
+      "mean_recall": 0.8575,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.03,
+      "gain": 0.15,
+      "floor": 0.2,
+      "recall": {
+        "crypto": 0.6555,
+        "forex": 0.9828703703703704,
+        "mutual_fund": 0.9362499999999999
+      },
+      "false_alarm_rate": {
+        "crypto": 0.029927007299270076,
+        "forex": 0.025655864197530867,
+        "mutual_fund": 0.016436581614485697
+      },
+      "mean_recall": 0.8582067901234568,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.03,
+      "gain": 0.15,
+      "floor": 0.35,
+      "recall": {
+        "crypto": 0.64375,
+        "forex": 0.9824074074074074,
+        "mutual_fund": 0.93375
+      },
+      "false_alarm_rate": {
+        "crypto": 0.025364963503649633,
+        "forex": 0.015432098765432098,
+        "mutual_fund": 0.011931632497742763
+      },
+      "mean_recall": 0.8533024691358024,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.03,
+      "gain": 0.3,
+      "floor": 0.2,
+      "recall": {
+        "crypto": 0.6519999999999999,
+        "forex": 0.9819444444444444,
+        "mutual_fund": 0.9266666666666665
+      },
+      "false_alarm_rate": {
+        "crypto": 0.029927007299270076,
+        "forex": 0.027391975308641976,
+        "mutual_fund": 0.016586446640188327
+      },
+      "mean_recall": 0.8535370370370371,
+      "qualifies": false
+    },
+    {
+      "alpha": 0.03,
+      "gain": 0.3,
+      "floor": 0.35,
+      "recall": {
+        "crypto": 0.6385000000000001,
+        "forex": 0.9814814814814815,
+        "mutual_fund": 0.9241666666666666
+      },
+      "false_alarm_rate": {
+        "crypto": 0.024817518248175185,
+        "forex": 0.0158179012345679,
+        "mutual_fund": 0.011199798037094743
+      },
+      "mean_recall": 0.8480493827160492,
+      "qualifies": false
+    }
+  ],
+  "macro_weight_note": "Weight 0.25 was not tested: the ECB stress index is not in the frozen snapshot and the run used no network.",
+  "snapshot": {
+    "cutoff": "2026-12-11",
+    "study_start": "2021-12-12",
+    "instruments": {
+      "CRYPTO:CB-BTC-USD": "3fe9485a4558aa48",
+      "CRYPTO:CB-ETH-USD": "26b71d6ab1cf32d6",
+      "CRYPTO:CB-SOL-USD": "5e45d06ed49d9733",
+      "CRYPTO:CB-ZEC-USD": "02f6a63d68c534df",
+      "CRYPTO:CB-DOGE-USD": "9193d52e9c2b88a9",
+      "CRYPTO:CB-LINK-USD": "d6570189cd8ad99e",
+      "CRYPTO:CB-ADA-USD": "26aa58ae4de3fa59",
+      "CRYPTO:CB-XLM-USD": "fcb745f991735f8f",
+      "CRYPTO:CB-BCH-USD": "3c4969655ce3a41f",
+      "CRYPTO:CB-LTC-USD": "ba85fd05b1a8698f",
+      "CRYPTO:CB-AVAX-USD": "caa043d8ab9e6a82",
+      "CRYPTO:CB-UNI-USD": "097c0b71ff6c4c7f",
+      "CRYPTO:CB-SHIB-USD": "9bc4c4ed0f9560ba",
+      "CRYPTO:CB-CRO-USD": "b1baa15a38b5e0e9",
+      "CRYPTO:CB-QNT-USD": "bf90d41fa1af8589",
+      "CRYPTO:CB-AAVE-USD": "16be877784e011cc",
+      "CRYPTO:CB-DOT-USD": "660ffee379b7aaa8",
+      "CRYPTO:CB-ALGO-USD": "2d9da9a890943285",
+      "CRYPTO:CB-ICP-USD": "e46991e18b5226c2",
+      "CRYPTO:CB-ETC-USD": "7c502b3a525e336b",
+      "FX:USDAUD": "d757c63f69e49fdb",
+      "FX:USDBRL": "e8e03e86aa5b203f",
+      "FX:USDCAD": "2ebbc4f16b43f313",
+      "FX:USDCHF": "86f8cae76db36c9c",
+      "FX:USDCNY": "5e8d9f6c36dceca7",
+      "FX:USDCZK": "48e82295d9a92f47",
+      "FX:USDEUR": "4255df03cdd40d7b",
+      "FX:USDGBP": "329e70e3760db8a3",
+      "FX:USDHUF": "1b68357a7f9a383d",
+      "FX:USDIDR": "20edde189f13e11a",
+      "FX:USDILS": "5753354a52c3ae6e",
+      "FX:USDINR": "e3107490f344165b",
+      "FX:USDISK": "bd26d3ebf88365bf",
+      "FX:USDJPY": "dae4c785cd8ad7e7",
+      "FX:USDKRW": "dedab334a54a87e2",
+      "FX:USDMXN": "4bfe2deed397f8d9",
+      "FX:USDMYR": "6a92572f33884f79",
+      "FX:USDNOK": "f08adb6c04e45fb1",
+      "FX:USDNZD": "2b17d776188da91d",
+      "FX:USDPHP": "295e769e0a35c57c",
+      "FX:USDPLN": "9126c645b00572af",
+      "FX:USDRON": "2eea1c38ec3ed1a2",
+      "FX:USDSEK": "fdb3054e57e81fd6",
+      "FX:USDSGD": "8cb1c88aa46df821",
+      "FX:USDTHB": "d660aa9a3c73df34",
+      "FX:USDTRY": "3e77c216daf397df",
+      "FX:USDZAR": "1638e8640bc7bb11",
+      "MF-IN:148789": "97bc9d3729eb592a",
+      "MF-IN:147750": "17d00eff7e0d59fd",
+      "MF-IN:118632": "491334bd2635f076",
+      "MF-IN:120837": "b55fd6f553f6cda0",
+      "MF-IN:120684": "abef7cfdc09668dc",
+      "MF-IN:140296": "35afcdb97f503489",
+      "MF-IN:148073": "8b8ea726f0c55a73",
+      "MF-IN:145895": "af60ff9424d0866e",
+      "MF-IN:148733": "07e60b5c542dba7e",
+      "MF-IN:140613": "2da4c82ab86b7e4c",
+      "MF-IN:119279": "47bae201ad7a2513",
+      "MF-IN:148468": "638790833baa4f36",
+      "MF-IN:118672": "15b3503cc1f98bec",
+      "MF-IN:120517": "812abf879da7f25f",
+      "MF-IN:139538": "7d8d637276b25f58",
+      "MF-IN:120486": "10f1cc9f04c88ba8",
+      "MF-IN:147606": "a0a0ed9f40bb26d9",
+      "MF-IN:128006": "9b97a8467da89466",
+      "MF-IN:119312": "54b39310ba4415f8",
+      "MF-IN:120435": "b148f0668b1cefaf",
+      "MF-IN:119620": "3247f71132443a81",
+      "MF-IN:120505": "a1402e3c59a7f7b7",
+      "MF-IN:119132": "d8c5e73790ba2f2d",
+      "MF-IN:143508": "e8463350a74d236b",
+      "MF-IN:147794": "b45f1c1ef9c5e845",
+      "MF-IN:120059": "41983b486b887684",
+      "MF-IN:118498": "8dba4234d121d4a1",
+      "MF-IN:120323": "45a9ea44bdfce258",
+      "MF-IN:147772": "7f7ec6159cb8da8b",
+      "MF-IN:145678": "6f33d129b331b91a"
+    }
+  }
+}

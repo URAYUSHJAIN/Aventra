@@ -33,10 +33,6 @@ def session_bounds(trading_date, calendar_code: str | None = DEFAULT_CALENDAR) -
     return calendars.session_bounds(trading_date, calendar_code)
 
 
-def local_date(ts, calendar_code: str | None = DEFAULT_CALENDAR, tz_name: str | None = LOCAL_TZ) -> pd.Timestamp:
-    return calendars.local_trading_date(ts, calendar_code, tz_name)
-
-
 def is_session_in_progress(trading_date, now: datetime | None = None, calendar_code: str | None = DEFAULT_CALENDAR) -> bool:
     return calendars.is_session_in_progress(trading_date, calendar_code, now)
 

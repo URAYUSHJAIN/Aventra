@@ -2,7 +2,96 @@
 
 Every number below was produced by the command shown and is stored in `experiments/results/`. Re-running a command on the same data reproduces its numbers. Live data changes daily, so each JSON records a SHA-1 of the exact observations used.
 
-## EXP-03 — Synthetic anomaly injection on real multi-asset data (current)
+## EXP-04 — Controlled anomalies in real series (current)
+
+- **Protocol:** `experiments/PROTOCOL.md`, written before any detector was scored on this data.
+- **Commands:** `py -3.12 -m ml.evaluation.research_data` (data snapshot), then `py -3.12 -m ml.evaluation.controlled_report test`. The test stage needs the settings frozen on validation data (`EXP-04_frozen_settings.json`).
+- **Results:** `experiments/results/EXP-04_controlled_anomalies.{json,md}` (2026-12-12, seed 42).
+- **Data:** 20 cryptocurrencies (Coinbase Exchange, OHLCV), 27 exchange rates (ECB via Frankfurter, close) and 30 Indian mutual funds (mfapi.in, NAV), 2021-12-12 to 2026-12-11, chronological 70/15/15 split.
+- **Anomalies:** ten types, one per copy of the series; 21,680 in the test segment. Alarm limits come from clean validation days (at most 2 % alarms) and are applied unchanged to the test segment.
+
+| Detector | PR-AUC, single day: crypto / forex / funds | Event recall, several days: crypto / forex / funds |
+|---|---|---|
+| 20-day z-score | 0.618 / 0.928 / 0.731 | 0.426 / 0.675 / 0.519 |
+| Isolation Forest | 0.476 / 0.915 / 0.615 | 0.424 / 0.798 / 0.764 |
+| LOF | 0.639 / 0.802 / 0.653 | 0.574 / 0.680 / 0.682 |
+| LSTM autoencoder | 0.598 / 0.965 / 0.784 | 0.437 / 0.788 / 0.752 |
+| Fingerprint only | 0.523 / 0.870 / 0.378 | 0.510 / 0.640 / 0.435 |
+| Ensemble, default weights (the weights the product uses) | 0.585 / 0.956 / 0.784 | 0.464 / 0.771 / 0.711 |
+| Ensemble, calibrated weights | 0.685 / 0.965 / 0.812 | 0.590 / 0.791 / 0.743 |
+| Escalation only | 0.081 / 0.189 / 0.113 | 0.724 / 0.761 / 0.582 |
+| Calibrated ensemble + escalation, 1 % + 1 % budget | n/a | 0.725 / 0.819 / 0.741 |
+
+**Interpretation (honest reading):**
+- **Single days (H1).** The calibrated ensemble is significantly better than every other detector on crypto only. On forex and funds its lead over the LSTM autoencoder and over the default weights is not significant.
+- **Several days (H2).** Adding escalation raises crypto recall from 0.590 to 0.725 (adjusted p = 0.021). The gain is not significant on forex (p = 0.81) and there is none on funds.
+- **Cost.** Sharing the alarm budget lowers single-day recall on crypto from 0.80 to 0.62.
+- **Ablation.** Escalation on ordinary 20-day z-scores does about as well (0.699 / 0.816 / 0.759). The gain comes from adding deviations up, not from the robust baseline.
+- **Calibrated weights.** They were chosen per asset class. The fingerprint received 0.0 (crypto) and 0.1 (forex, funds). As a detector of single days the fingerprint alone is weak.
+- **Explanations (H3).** The top fingerprint dimension belongs to the changed signal in 83.7 % of crypto cases, against 63.1 % for Isolation Forest occlusion and 39.8 % by chance. Ordinary z-scores reach 80.0 %.
+- **Build-up description.** When escalation detects an event, its driver belongs to the changed signal in 82 % / 86 % / 72 % of cases and the reported start is within two days in 62 % / 64 % / 55 %.
+- **Alarm budget not kept.** The combined detector alarmed on 3.6 % / 2.6 % / 9.3 % of clean test days instead of 2 %.
+
+**What the product uses.** The escalation settings (EWMA, 0.4, limit 2 units) are the ones chosen here. The calibrated ensemble weights are **not** in the product: `ml/config.py` keeps 0.35 / 0.35 / 0.30 and the fixed threshold 0.65, and LOF is not a production component. Escalation has its own alert state; it does not flag a session, create an event or enter the risk score.
+
+## EXP-05 — Documented public events (current)
+
+Command: `py -3.12 -m ml.evaluation.known_events` · Events with sources: `data/reference/known_events.json` · Results: `experiments/results/EXP-05_documented_events.{json,md}`.
+
+41 dated events: all 10 yen-intervention episodes since 2005 found in the Japanese Ministry of Finance record, 23 policy, political or corporate acts, and 8 market-shock days. Each detector runs as of the event date. A hit is an alarm on the event observation or the next one.
+
+| Detector | Interventions (10) | Acts (23) | Shocks (8) | All (41) | Expected by chance |
+|---|---|---|---|---|---|
+| 20-day z-score | 9 | 18 | 6 | 33 | 1.3 |
+| Ensemble, default weights, 2 % budget | 8 | 18 | 8 | 34 | 1.3 |
+| Ensemble, calibrated weights, 2 % budget | 8 | 19 | 7 | 34 | 1.3 |
+| Escalation only | 2 | 6 | 5 | 13 | 1.2 |
+| Calibrated ensemble + escalation | 7 | 18 | 8 | 33 | 1.2 |
+| **Product setting (default weights, fixed threshold 0.65)** | 3 | 15 | 6 | 24 | 0.3 |
+
+- Every detector is far above its chance level (H4), but the simple z-score does almost as well as the ensembles.
+- The product's fixed threshold is stricter than the 2 % budget: fewer alarms, and 24 instead of 34 hits.
+- Events other than the interventions were chosen by the authors, and shock days are documented because the market moved. Detection happens after the close; it is not prediction.
+
+**Event replay (exploratory, not part of the protocol).** `py -3.12 -m ml.evaluation.event_replay` · Data for the `/replay` page: `data/reference/event_replays.json`. It uses the EXP-05 setup and stops if the fixed limit does not give the EXP-05 outcomes.
+- In the 30 observations before an event, at least one of the three signals (fixed limit, adaptive limit, build-up) appeared for 11 of 41 events; about 16.5 are expected by chance (p = 0.985). The signals did not announce the events.
+- On the event observation itself at least one signal appeared for 27 of 41 (fixed limit 21, adaptive limit 22, build-up 6). The 24 in the table above is the fixed limit on the event observation or the next one.
+
+## EXP-06 — News branch (current)
+
+- **FinBERT on unfamiliar text.** `py -3.12 -m ml.evaluation.news_branch labelled` · 2,388 labelled financial tweets: accuracy 0.7274, macro-F1 0.6686 (95 % interval 0.647–0.691). Always answering "neutral" gives 0.6558 and 0.2640. Compare EXP-02, whose dataset overlaps with FinBERT's training data.
+- **News volume on unusual days.** `py -3.12 -m ml.evaluation.news_branch timing` · 62,051 headlines from 2020 to 2024 linked to Bitcoin or Ether. The headline-count surprise is 0.69 higher on the 41 unusual Bitcoin days (p = 0.0076). For Ether (54 days) the gap is 0.15 and not significant (p = 0.23), so H5 holds for Bitcoin only.
+- **Not evaluated:** whether the tone of the news agrees with the direction of the move. The check exists in the product, but scoring all headlines was too slow on the test machine.
+
+## EXP-07 — Run time
+
+Command: `py -3.12 -m ml.evaluation.run_time --repeats 7` (Intel i7-12650H, no GPU). Median repeated analysis with stored data and without news: 808 ms (BTC), 633 ms (USD/INR), 642 ms (mutual fund). First call, including download and model fitting: 10.7 s, 2.6 s and 5.2 s.
+
+These times were measured before the adaptive layer was added, so today's analyses take longer.
+
+## EXP-08 — Adaptive alert limit (current)
+
+- **Question:** does the product's adaptive limit (`ml/adaptive`) find more than the fixed limit 0.65, and what does it cost in false alarms?
+- **Protocol:** `experiments/PROTOCOL.md` §7, written before any score of this experiment was computed. Same data, split and inserted anomalies as EXP-04.
+- **Commands:** `py -3.12 -m ml.evaluation.adaptive_limit validation`, then `… test`. **Results:** `experiments/results/EXP-08_adaptive_limit.{json,md}` (2026-12-24, seed 42).
+- **Settings, chosen on validation data only:** target share of alarms 1 %, regime gain 0.30, floor 0.20, cap 0.90. The product uses them, as the protocol required whatever the test showed.
+
+| Class | Single-day recall: fixed 0.65 → adaptive (adjusted p) | False alarms: fixed → adaptive | Recall over several days: fixed → adaptive |
+|---|---|---|---|
+| Crypto (20) | 0.571 → **0.476** (p = 0.0008) | 1.0 % → 1.1 % | 0.337 → 0.284 |
+| Forex (27) | 0.881 → 0.915 (p = 0.039) | 0.15 % → 0.8 % | 0.308 → 0.543 |
+| Mutual funds (30) | 0.545 → 0.626 (p = 0.012) | 0.5 % → 1.1 % | 0.265 → 0.296 |
+
+**Interpretation (honest reading):**
+- **H6 holds on forex and mutual funds, not on crypto.** On crypto the adaptive limit finds *fewer* anomalies than 0.65 at about the same false-alarm rate. On the other two classes it finds more and raises more false alarms (significant).
+- **H7 holds in all three classes:** a limit that is renewed every day keeps false alarms near 1 %, while the limit frozen in EXP-04 drifted to 2.3 %, 2.6 % and 11.0 %. That frozen limit also finds more anomalies.
+- **H8 holds only on mutual funds.** Scaling by the volatility regime lowers false alarms on turbulent days there (p = 0.004), and it lowers recall on turbulent days in all three classes by 0.10 to 0.16.
+- **At equal false alarms the fixed limit's score is as good or better.** With exactly 2 % false alarms on the test days, recall for the plain score against score ÷ adaptive limit is 0.610 / 0.609 (crypto), 0.984 / 0.958 (forex) and 0.800 / 0.733 (funds); PR-AUC is 0.585 / 0.552, 0.956 / 0.938 and 0.784 / 0.722. The extra finds on forex and funds come from a lower limit, not from a better ranking of days.
+- **Distance metrics.** The cosine measure alone finds almost nothing (single-day recall 0.05 or less in every class). The Mahalanobis distance finds more than the adaptive limit on crypto (0.534) and less elsewhere.
+- **Not evaluated:** the macro index as part of the limit (not in the frozen data; its weight stays 0).
+- The several-day column is descriptive; no test was planned for it. The test segment had already been used in EXP-04.
+
+## EXP-03 — Synthetic anomaly injection on real multi-asset data (pilot, superseded by EXP-04)
 
 - **Command:** `py -3.12 -m ml.evaluation.run_experiments --no-lstm --instruments CRYPTO:BTC-USDT,CRYPTO:ETH-USDT,CRYPTO:SOL-USDT,CRYPTO:BNB-USDT,CRYPTO:XRP-USDT,FX:USDINR,FX:EURUSD,FX:GBPUSD,FX:USDJPY,MF-IN:135762,MF-IN:122639,MF-IN:118482,MF-IN:119091`
 - **Results:** `experiments/results/EXP-03_synthetic_injection_multi_asset.{json,md}` (run on 2026-09-27T18:35Z, seed 42).
@@ -99,7 +188,8 @@ Sentences_AllAgree (2,264 sentences, sha256-verified download): **accuracy 0.971
 
 ## Not yet evaluated
 
-- **Known-event benchmark** (Final Plan §27): requires a curated, sourced list of historical events per asset. Not created — events must not be invented. Template fields: event date, asset, category, market movement, volume behaviour, relevant news (with URL), expected detection window.
+- **Equities, ETFs, indices and rates**: their data feeds need keys, so none of the experiments since EXP-03 covers them.
+- **News tone against price direction** (the agreement check) and the usefulness of the evidence chain for analysts.
 - **Correlation quality** (entity-matching accuracy, relevant-news precision): needs a hand-labelled sample of Alpha Vantage news items (requires a key).
 - **Risk calibration**: needs labelled outcomes; the risk score is a transparent formula, not a validated predictor.
-- **End-to-end metrics** (alerts/day, API latency under load): per-stage timings are recorded in each result (`timings_ms`); cold analyses of keyless instruments took 2–4 s in Docker after the one-off model load (2026-09-27).
+- **API latency under load**: single-analysis run times are in EXP-07 and per-stage timings in each result (`timings_ms`); cold analyses of keyless instruments took 2–4 s in Docker after the one-off model load (2026-09-27).

@@ -1,11 +1,12 @@
 import type { Assessment, EvidenceItem } from '../../types/api'
 import { fmtDateTime } from '../../utils/format'
+import { readable } from '../../utils/verdict'
 
 // Signal → Context → Event/News → Interpretation → Risk, built only from the backend's evidence items for this assessment
 // (ml/evidence/chain.py item types). A stage with no items says so; nothing is inferred.
 const STAGES: Array<{ key: string; label: string; types: string[]; empty: string }> = [
   { key: 'signal', label: 'Signal', types: ['price', 'volume', 'volatility', 'rate', 'market'], empty: 'No dimension deviated beyond 2 robust σ.' },
-  { key: 'context', label: 'Context', types: ['anomaly', 'regime'], empty: 'No detector context recorded.' },
+  { key: 'context', label: 'Context', types: ['anomaly', 'escalation', 'regime'], empty: 'No detector context recorded.' },
   { key: 'news', label: 'Event / news', types: ['news', 'sentiment'], empty: 'No aligned news in the analysis window.' },
   { key: 'interpretation', label: 'Interpretation', types: ['correlation'], empty: 'No cross-source alignment to interpret.' },
   { key: 'risk', label: 'Risk', types: ['risk'], empty: 'No risk item recorded.' },
@@ -22,8 +23,8 @@ export function EvidenceChain({ assessment, timeZone }: { assessment: Assessment
       {items.length === 0 ? <p className="chain-empty">{stage.key === 'news' && newsEmpty ? newsEmpty : stage.empty}</p>
         : <ul className="chain-nodes">{items.map((item, i) => <li key={`${item.type}-${item.signal}-${i}`} className={`chain-node node-${item.type}`}>
           <span className="node-type">{item.type}</span>
-          <p>{item.url ? <a href={item.url} target="_blank" rel="noreferrer">{item.description}</a> : item.description}</p>
-          <small><time dateTime={item.timestamp}>{fmtDateTime(item.timestamp, timeZone)}</time> · {item.source}</small>
+          <p>{item.url ? <a href={item.url} target="_blank" rel="noreferrer">{item.description}</a> : readable(item.description)}</p>
+          <small><time dateTime={item.timestamp}>{fmtDateTime(item.timestamp, timeZone)}</time>{item.timestamp === assessment.correlation.window.session_close && ' (session close)'} · {item.source}</small>
         </li>)}</ul>}
     </li>)}
   </ol>

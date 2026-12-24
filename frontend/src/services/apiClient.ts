@@ -5,10 +5,10 @@ import type { ProviderAttempt } from '../types/api'
 export type ApiErrorKind = 'unavailable' | 'client' | 'server' | 'timeout'
 
 export class ApiError extends Error {
-  constructor(message: string, readonly kind: ApiErrorKind, readonly status?: number, readonly code?: string, readonly attempts: ProviderAttempt[] = []) { super(message) }
+  constructor(message: string, readonly kind: ApiErrorKind, readonly status?: number, readonly code?: string, readonly attempts: ProviderAttempt[] = [], readonly retryAfter?: number) { super(message) }
 }
 
-interface Envelope<T> { success: boolean; data?: T; error?: string; code?: string; attempts?: ProviderAttempt[] }
+interface Envelope<T> { success: boolean; data?: T; error?: string; code?: string; attempts?: ProviderAttempt[]; retry_after?: number }
 interface RequestOptions { signal?: AbortSignal; timeoutMs?: number; retries?: number }
 export interface ApiResponse<T> { status: number; data: T }
 
@@ -38,7 +38,7 @@ async function request<T>(path: string, init: RequestInit, { signal, timeoutMs =
       const payload = await response.json().catch(() => ({})) as Envelope<T>
       if (response.ok && payload.success && payload.data !== undefined) return { status: response.status, data: payload.data }
       const kind: ApiErrorKind = response.status >= 500 ? (response.status === 502 || response.status === 503 ? 'unavailable' : 'server') : 'client'
-      throw new ApiError(payload.error ?? `Request failed (HTTP ${response.status}).`, kind, response.status, payload.code, payload.attempts ?? [])
+      throw new ApiError(payload.error ?? `Request failed (HTTP ${response.status}).`, kind, response.status, payload.code, payload.attempts ?? [], payload.retry_after)
     } catch (error) {
       const typed = error instanceof ApiError && error.code !== undefined && DATA_STATES.has(error.code)
       const retryable = error instanceof ApiError && !typed && (error.kind === 'unavailable' || error.kind === 'timeout' || error.kind === 'server')

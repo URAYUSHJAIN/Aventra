@@ -29,6 +29,8 @@ def snapshot(instrument_id: str) -> dict:
     def build():
         instrument = resolve_instrument(instrument_id)
         bars, source, report = load_series(instrument)
+        if bars.empty:      # e.g. a new listing whose only bar belongs to the running session
+            raise InsufficientHistory("No completed observation yet.")
         last, prev = bars.iloc[-1], (bars.iloc[-2] if len(bars) > 1 else None)
         change = None if prev is None or not prev["close"] else (last["close"] - prev["close"]) / prev["close"] * 100
         change_bp = None if prev is None else (last["close"] - prev["close"]) * 100

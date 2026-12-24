@@ -1,0 +1,37 @@
+/* Behaviour map: view switch, replay controls and the tunnel (the map with time as its third axis). Tokens from tokens.css. */
+.map-views { display: inline-flex; gap: 2px; margin-bottom: var(--s-3); padding: 3px; border: 1px solid var(--line-2); border-radius: var(--r-pill); background: var(--bg-2); }
+.map-views button { min-height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: none; color: var(--text-2); font-size: .8125rem; font-weight: 500; transition: color var(--t-fast), background-color var(--t-fast); }
+.map-views button:hover { color: var(--text); }
+.map-views button[aria-pressed='true'] { background: var(--bg-4); color: var(--text); }
+.map-views button[aria-busy='true'] { color: var(--text-3); }
+
+.map-layout.is-tunnel { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+.map-layout.is-tunnel .metrics ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s-6); }
+.tunnel-plot { position: relative; height: 460px; margin: 6px 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
+.tunnel-plot:active { cursor: grabbing; }
+.tunnel-plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tunnel-end { position: absolute; top: 0; left: 0; color: var(--text-2); font: .75rem/1.4 var(--font-mono); white-space: nowrap; opacity: 0; pointer-events: none; }
+.tunnel-axes { display: flex; flex-wrap: wrap; gap: 4px var(--s-5); margin: 0; color: var(--text-3); font: .75rem/1.5 var(--font-mono); }
+.map-axis-x, .map-axis-y, .replay output { font-size: .75rem; }
+
+.key-path-outside { border-top: 2px solid var(--orange); }
+.key-signal { width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+
+/* The second row is always there, so the way back appears without moving the page. */
+.replay-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); min-height: 34px; margin-top: var(--s-2); }
+
+@media (max-width: 980px) { .map-layout.is-tunnel .metrics ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .tunnel-plot { height: 300px; } }
+@media (max-width: 560px) {      /* the slider gets its own row, so it stays long enough to use */
+  .replay { flex-wrap: wrap; }
+  .replay input[type='range'] { order: -1; flex: 1 0 100%; }
+  .replay output { margin-left: auto; }
+}
+@media (pointer: coarse) {
+  .map-views button, .replay-more .chip-button { min-height: 44px; }
+  .replay .icon-button { width: 44px; height: 44px; }
+  .replay input[type='range'] { height: 44px; }
+}
+
+html[data-motion='off'] .map-trail.is-drawing line { animation: none; opacity: var(--o); }
+html[data-motion='off'] .map-pulse { display: none; }

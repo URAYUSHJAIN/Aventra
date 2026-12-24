@@ -1,6 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 import { Button } from '../components/common/Button'
 import { Scene3D } from '../components/visual/Scene3D'
+import { HowItWorks } from '../components/home/HowItWorks'
+import { WhyAventra } from '../components/home/WhyAventra'
 
 const APPROACH = [
   ['Signal', 'Detect what changed relative to the instrument’s own behaviour, not a market-wide rule.'],
@@ -11,7 +13,7 @@ const APPROACH = [
 const NOT = ['a price predictor', 'a trading bot', 'a buy/sell recommender', 'a portfolio manager', 'a fraud or manipulation detector', 'a fake-news detector']
 const PRINCIPLES = [
   ['Real data only', 'Analysis runs only where a permitted provider supplies real observations. Otherwise Aventra says “unavailable” and lists what it tried.'],
-  ['Honest scores', 'Thresholds and weights are uncalibrated defaults and are labelled as such. Scores are scores, not probabilities.'],
+  ['Honest scores', 'Most thresholds and weights are uncalibrated defaults and are labelled as such; the adaptive alert limit was tested and is worse than the fixed one on crypto. Scores are scores, not probabilities.'],
   ['Association, not causation', 'News is reported as temporally aligned with a session. Aventra never claims an article caused a move.'],
   ['Reproducible research', 'Every reported metric comes from a command in the repository, with its seed, data and limitations written down.'],
 ]
@@ -38,10 +40,14 @@ export function AboutPage() {
       </div>
     </section>
 
+    <WhyAventra />
+
     <section className="wrap about-block" aria-labelledby="approach">
       <h2 id="approach" className="block-label">How it approaches intelligence</h2>
       <ol className="approach">{APPROACH.map(([title, text], i) => <li key={title}><span>{String(i + 1).padStart(2, '0')}</span><strong>{title}</strong><p>{text}</p></li>)}</ol>
     </section>
+
+    <HowItWorks />
 
     <section className="wrap about-block" aria-labelledby="principles">
       <h2 id="principles" className="block-label">Explainability philosophy</h2>
@@ -53,7 +59,7 @@ export function AboutPage() {
       <h2 id="direction" className="block-label">Research direction</h2>
       <div className="about-columns">
         <p>Aventra is a B.Tech final-year research and development project at ABES Engineering College, Ghaziabad. Its open question is whether asset-specific behavioural fingerprints, combined with news context, make unusual-behaviour signals more useful than generic statistical rules.</p>
-        <p>The current evaluation measures sensitivity to synthetic anomalies injected into real series; it does not yet answer that question. The methodology, results and limitations are published in full.</p>
+        <p>Two tests measure how well the detectors react: EXP-04 inserts anomalies into 77 real market series, and EXP-05 checks 41 documented public events. Neither tests whether analysts find the result more useful, so that question is still open. The methodology, results and limitations are public in full.</p>
       </div>
       <div className="about-actions"><Button href="/research">Read the research <ArrowRight size={15} aria-hidden="true" /></Button><Button href="/intelligence" variant="secondary">Explore Intelligence</Button></div>
     </section>

@@ -1,6 +1,7 @@
 Flask>=3.0,<4
 Flask-Cors>=4.0,<7
 requests>=2.31,<3
+websockets>=12,<17   # live order-book captures (ml/orderbook); without it the monitor samples REST snapshots
 # Database (SQLite locally/tests, PostgreSQL in Docker), migrations and market calendars.
 SQLAlchemy>=2.0.30,<2.1
 alembic>=1.13,<2

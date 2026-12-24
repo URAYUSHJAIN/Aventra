@@ -16,11 +16,11 @@ Job queue (jobs table) ◄── worker (ml.jobs.worker: claim → run → compl
 ML package  ml/
    instruments/  canonical IDs · Instrument Master (search, seed, sync, manual NSE import) · capability profiles
    providers/    registry + capability matrix · router (legitimate fallback only) · http (rate limit, retry, circuit breaker, budget, call log)
-                 upstox · alpha_vantage · binance · coingecko · frankfurter · ecb · fred · mfapi · amfi · openfigi · sec · synthetic_test (tests only)
+                 upstox · alpha_vantage · binance · coinbase · coingecko · frankfurter · ecb · fred · mfapi · amfi · openfigi · sec · synthetic_test (tests only)
    data/         db (SQLAlchemy Core tables) · store (portable upserts) · migrate (Alembic) · market_data (cache → provider → stale fallback)
                  validation (capability-aware) · calendars (exchange_calendars, 24/7, 24/5)
    features/ · fingerprint/ · anomaly/ · news/ (Alpha Vantage news, entity linking, FinBERT) · correlation/ · temporal/ · risk/ · evidence/
-   pipelines/ intelligence · run · batch          jobs/ queue · worker          evaluation/ synthetic injection · FinBERT PhraseBank
+   pipelines/ intelligence · run · batch          jobs/ queue · worker          evaluation/ EXP-02 to EXP-07
    ▼
 PostgreSQL 16 (Docker) or SQLite (local/tests) · FinBERT weights · MiniLM cache · model artefacts
 ```
@@ -47,9 +47,9 @@ Canonical ID = `NAMESPACE:CODE` (`ml/instruments/ids.py`, validated with a stric
    - `202 {status, job, previous_result}` after enqueueing `analyze` (deduplicated per instrument).
 3. The worker (`AVENTRA_JOB_MODE=external`; in-process threads when `inline`) runs `run_intelligence`:
    - **Data:** resolve the instrument → capability profile → `load_series` (6-hour database cache → router → provider → stale stored data on failure) → validation → benchmark.
-   - **Detection:** feature set chosen from capabilities → features → fingerprint → detectors (Isolation Forest artefact reused when still valid) → ensemble → change points.
+   - **Detection:** feature set chosen from capabilities → features → fingerprint → detectors (Isolation Forest artefact reused when still valid) → ensemble → change points → temporal escalation.
    - **News:** news ingest (a permitted provider or `unavailable` with the reason).
-   - **Per flagged observation:** correlation → risk → evidence → explanation.
+   - **Per flagged observation:** correlation and news/price direction check → risk → evidence → explanation.
    - The result is persisted: `analysis_runs`, `fingerprints`, `anomalies`, `events`, `risks`, `evidence`.
 4. The UI polls `GET /api/jobs/<id>` every 2 s (for up to 180 s), then fetches the result.
 

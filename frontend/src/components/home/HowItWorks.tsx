@@ -9,7 +9,7 @@ const steps: Array<{ key: string; label: string; text: string; detail?: string[]
   { key: 'data', label: 'Real data', text: 'Daily observations with provenance: provider, retrieval time, currency and adjustment. Unavailable data is reported, never invented.' },
   { key: 'validate', label: 'Validation', text: 'Remove duplicates and impossible values, keep extreme but valid moves, align to UTC and the instrument’s own sessions.' },
   { key: 'features', label: 'Feature engineering', text: 'Past-only features chosen from what the data supports: returns, volume, volatility, range, gaps, drawdown.' },
-  { key: 'ml', label: 'ML intelligence', text: 'Four analyses run on the same features.', detail: ['Behavioural fingerprint: rolling median/MAD baseline', 'Anomaly ensemble: statistical, fingerprint, Isolation Forest', 'News: linked articles, FinBERT sentiment', 'Correlation: news aligned to the session window'] },
+  { key: 'ml', label: 'ML intelligence', text: 'These analyses run on the same features.', detail: ['Behavioural fingerprint: rolling median/MAD baseline', 'Anomaly ensemble: statistical, fingerprint, Isolation Forest', 'Added signals: build-up over days, adaptive limit, share of each behaviour in percent', 'News: linked articles, FinBERT sentiment', 'Correlation: news aligned to the session window'] },
   { key: 'risk', label: 'Risk + evidence', text: 'A transparent weighted risk score and a timestamped evidence chain with provenance.' },
   { key: 'back', label: 'You', text: 'Read what happened, how unusual it was, what else happened at the same time, and why it was flagged.' },
 ]
@@ -21,7 +21,7 @@ export function HowItWorks() {
         <SectionHeading id="how-title" eyebrow="HOW IT WORKS" title={<>From a search <em>to evidence.</em></>} intro="The path a request actually takes through Aventra. Every stage is implemented; each hands a typed result (or an explicit “unavailable”) to the next." />
         <p className="how-principle"><span>Signal</span><span>Context</span><span>Explanation</span><span>Evidence</span></p>
       </div>
-      <ol className="pipeline">{steps.map((step, index) => <li key={step.key} className={`pipeline-step step-${step.key} reveal`}>
+      <ol className="pipeline">{steps.map((step, index) => <li key={step.key} className={`pipeline-step step-${step.key}`}>
         <span className="pipeline-index">{String(index + 1).padStart(2, '0')}</span>
         <div><strong>{step.label}</strong><p>{step.text}</p>{step.detail && <ul>{step.detail.map((d) => <li key={d}>{d}</li>)}</ul>}</div>
       </li>)}</ol>

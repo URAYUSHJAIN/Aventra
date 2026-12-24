@@ -66,3 +66,23 @@ def is_session_in_progress(trading_date, calendar_code: str | None, now: datetim
     now_ts = now_ts.tz_localize("UTC") if now_ts.tzinfo is None else now_ts.tz_convert("UTC")
     open_utc, close_utc = session_bounds(trading_date, calendar_code)
     return open_utc <= now_ts < close_utc + timedelta(minutes=15)
+
+
+def _ecb_closed(day) -> bool:
+    """Days without ECB reference rates (TARGET closing days), the source of the 24/5 series."""
+    from dateutil.easter import easter
+    return (day.month, day.day) in {(1, 1), (5, 1), (12, 25), (12, 26)} or (day - easter(day.year)).days in {-2, 1}
+
+
+def missed_sessions(last_date, calendar_code: str | None, delay_hours: float, now: datetime | None = None) -> tuple[int, str | None]:
+    """Completed sessions after `last_date` whose value should exist by now (`delay_hours` after their close): (count, date of the newest one)."""
+    now_ts = pd.Timestamp(now or datetime.now(timezone.utc))
+    now_ts = now_ts.tz_localize("UTC") if now_ts.tzinfo is None else now_ts.tz_convert("UTC")
+    first, last = pd.Timestamp(last_date).normalize() + timedelta(days=1), (now_ts - timedelta(hours=delay_hours)).tz_localize(None).normalize()
+    days = pd.date_range(first, last, freq="D" if not calendar_code or calendar_code == "24/7" else "B")
+    if calendar_code == "24/5":
+        days = [d for d in days if not _ecb_closed(d.date())]
+    elif calendar_code and calendar_code not in ROUND_THE_CLOCK and (cal := _calendar(calendar_code)) is not None:
+        days = [d for d in days if not cal.first_session <= d <= cal.last_session or cal.is_session(d)]
+    due = [d for d in days if session_bounds(d, calendar_code)[1] + timedelta(hours=delay_hours) <= now_ts]
+    return len(due), due[-1].strftime("%Y-%m-%d") if due else None

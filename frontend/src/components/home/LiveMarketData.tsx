@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, RefreshCw } from 'lucide-react'
 import { SectionHeading } from '../common/SectionHeading'
 import { Badge, changeTone } from '../common/Badge'
 import { GlobalSearch } from '../search/GlobalSearch'
-import { getNews, getSnapshots, getWatchlist } from '../../services/intelligenceApi'
+import { getNews, getSnapshots } from '../../services/intelligenceApi'
+import type { ResourceState } from '../../hooks/useApiResource'
 import { DATA_UNAVAILABLE } from '../../services/apiClient'
 import type { NewsItem, SnapshotItem, Watchlist } from '../../types/api'
 import { ASSET_CLASS_LABEL, fmtBp, fmtCompact, fmtDate, fmtLevel, fmtPct } from '../../utils/format'
@@ -22,28 +23,32 @@ function change(item: SnapshotItem): { value: number | null; text: string } {
   return { value: s.change_pct === null ? null : s.change_pct / 100, text: fmtPct(s.change_pct === null ? null : s.change_pct / 100) }
 }
 
-type Load<T> = { state: 'loading' } | { state: 'ok'; data: T } | { state: 'error'; message: string }
+const clock = (date: Date) => date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+// What a row shows; a refresh tints only the rows where this differs.
+const shown = (item: SnapshotItem) => `${item.snapshot?.last}|${change(item).text}`
 
 // Market monitor for the configured watchlist (AVENTRA_DEFAULT_WATCHLIST). Every value is a real provider observation or an explicit unavailable state.
-export function LiveMarketData() {
-  const [watchlist, setWatchlist] = useState<Load<Watchlist>>({ state: 'loading' })
+export function LiveMarketData({ watchlist }: { watchlist: ResourceState<Watchlist> }) {
   const [items, setItems] = useState<SnapshotItem[]>([])
   const [loading, setLoading] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [checked, setChecked] = useState<Date | null>(null)      // last successful request for the daily observations
+  const [changes, setChanges] = useState<{ round: number; rows: Record<string, number> }>({ round: 0, rows: {} })
+  const previous = useRef<SnapshotItem[]>([])
   const [news, setNews] = useState<{ items: NewsItem[]; state: 'idle' | 'loading' | 'ok' | 'error'; message?: string }>({ items: [], state: 'idle' })
 
-  useEffect(() => {
-    const controller = new AbortController()
-    getWatchlist(controller.signal).then((data) => setWatchlist({ state: 'ok', data }))
-      .catch((reason: unknown) => { if (!controller.signal.aborted) setWatchlist({ state: 'error', message: reason instanceof Error ? reason.message : 'Watchlist unavailable.' }) })
-    return () => controller.abort()
-  }, [])
-
-  const ids = useMemo(() => (watchlist.state === 'ok' ? watchlist.data.items.filter((i) => i.status !== 'not_in_master').map((i) => i.instrument_id) : []), [watchlist])
+  const ids = useMemo(() => (watchlist.status === 'success' ? watchlist.data.items.filter((i) => i.status !== 'not_in_master').map((i) => i.instrument_id) : []), [watchlist])
   const loadSnapshots = useCallback(async () => {
     if (ids.length === 0) return
     setLoading(true)
-    try { setItems(await getSnapshots(ids)) }
+    try {
+      const next = await getSnapshots(ids)
+      const differs = next.filter((item) => { const before = previous.current.find((p) => p.instrument_id === item.instrument_id); return before?.snapshot && item.snapshot && shown(before) !== shown(item) }).map((item) => item.instrument_id)
+      previous.current = next
+      setItems(next)
+      setChecked(new Date())
+      setChanges(({ round }) => ({ round: round + 1, rows: Object.fromEntries(differs.map((id) => [id, round + 1])) }))
+    }
     catch (reason) { setItems(ids.map((id) => ({ instrument_id: id, status: 'PROVIDER_UNAVAILABLE', snapshot: null, error: reason instanceof Error ? reason.message : DATA_UNAVAILABLE }))) }
     finally { setLoading(false) }
   }, [ids])
@@ -61,12 +66,12 @@ export function LiveMarketData() {
 
   const selected = items.find((i) => i.instrument_id === selectedId)
   const snap = selected?.snapshot ?? null
-  const meta = watchlist.state === 'ok' ? watchlist.data.items.find((i) => i.instrument_id === selectedId) : undefined
+  const meta = watchlist.status === 'success' ? watchlist.data.items.find((i) => i.instrument_id === selectedId) : undefined
   const path = useMemo(() => chartPath(snap?.series.map((p) => p.close) ?? []), [snap])
   const gradientId = `market-gradient-${(selectedId ?? 'none').replace(/[^A-Za-z0-9]/g, '')}`
   const selectedChange = selected ? change(selected) : { value: null, text: 'n/a' }
-  const empty = watchlist.state === 'ok' && ids.length === 0
-  const rows = ids.map((id) => ({ id, item: items.find((i) => i.instrument_id === id), meta: watchlist.state === 'ok' ? watchlist.data.items.find((i) => i.instrument_id === id) : undefined }))
+  const empty = watchlist.status === 'success' && ids.length === 0
+  const rows = ids.map((id) => ({ id, item: items.find((i) => i.instrument_id === id), meta: watchlist.status === 'success' ? watchlist.data.items.find((i) => i.instrument_id === id) : undefined }))
 
   return <section className="section monitor" id="market" aria-labelledby="monitor-title">
     <div className="wrap">
@@ -74,20 +79,22 @@ export function LiveMarketData() {
         <SectionHeading id="monitor-title" eyebrow="WATCHLIST MONITOR" title="Observed daily. Never estimated." intro="The configured watchlist can mix stocks, funds, forex and crypto. Each is shown in its own currency, with real provider observations only." />
         <div className="monitor-status">
           <span className={`live-label${snap && !snap.quality.stale ? ' is-live' : ''}`}><i aria-hidden="true" />{loading ? 'REFRESHING' : snap ? (snap.quality.stale ? 'STORED DATA' : 'PROVIDER DATA') : 'NO DATA'}</span>
+          {checked && <span className="checked-at">Checked {clock(checked)}</span>}
+          <span className="sr-only" role="status">{Object.keys(changes.rows).length > 0 ? `Watchlist rows changed: ${Object.keys(changes.rows).length}.` : ''}</span>
           <button type="button" className="chip-button" onClick={() => void loadSnapshots()} disabled={loading || ids.length === 0} aria-label="Refresh snapshots"><RefreshCw size={14} className={loading ? 'spinning' : ''} aria-hidden="true" /> Refresh</button>
         </div>
       </div>
 
-      {watchlist.state === 'loading' && <p className="state state-loading" role="status">Loading watchlist…</p>}
-      {watchlist.state === 'error' && <p className="state state-error" role="alert">{watchlist.message}</p>}
+      {watchlist.status === 'loading' && <p className="state state-loading" role="status">Loading watchlist…</p>}
+      {watchlist.status === 'error' && <p className="state state-error" role="alert">{watchlist.error}</p>}
       {empty && <div className="monitor-empty"><p>No watchlist is configured. Set <code>AVENTRA_DEFAULT_WATCHLIST</code> on the server (e.g. <code>CRYPTO:BTC-USDT,FX:USDINR</code>), or search any instrument:</p><GlobalSearch /></div>}
 
       {ids.length > 0 && <div className="monitor-grid">
         <ul className="monitor-list" aria-label="Watchlist instruments">{rows.map(({ id, item, meta: m }) => { const c = item ? change(item) : { value: null, text: 'n/a' }; const s = item?.snapshot; const spark = s ? chartPath(s.series.map((p) => p.close), 10, 80) : ''
           return <li key={id}><button type="button" className={id === selectedId ? 'is-selected' : ''} aria-pressed={id === selectedId} onClick={() => setSelectedId(id)} title={item?.error}>
             <span className="row-id"><b>{s?.instrument.symbol ?? m?.symbol ?? shortCode(id)}</b><small>{s?.instrument.name ?? m?.name ?? id}</small></span>
-            {spark ? <svg className={`row-spark text-${changeTone(c.value)}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={spark} /></svg> : <span className="row-spark" aria-hidden="true" />}
-            <span className="row-value"><b>{s ? fmtLevel(s.last, s.value_kind, s.instrument.currency) : item ? 'unavailable' : '…'}</b><small className={`text-${changeTone(c.value)}`}>{c.text}</small></span>
+            {spark ? <svg className="row-spark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={spark} /></svg> : <span className="row-spark" aria-hidden="true" />}
+            <span key={changes.rows[id] ?? 0} className={`row-value${changes.rows[id] ? ' is-changed' : ''}`}><b>{s ? fmtLevel(s.last, s.value_kind, s.instrument.currency) : item ? 'unavailable' : '…'}</b><small className={`text-${changeTone(c.value)}`}>{c.text}</small></span>
           </button></li> })}</ul>
 
         <div className="monitor-detail">

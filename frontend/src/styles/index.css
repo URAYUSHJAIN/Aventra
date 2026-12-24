@@ -1,7 +1,15 @@
-/* Stylesheet entry: Tailwind preflight → tokens → base primitives → site sections → intelligence workspace.
-   Fonts (Instrument Serif, Inter, DM Mono) are loaded in index.html. */
+/* Stylesheet entry: fonts → Tailwind preflight → tokens → base primitives → site sections → intelligence workspace.
+   Fonts (Instrument Serif, Inter, DM Mono) are self-hosted: see fonts.css. */
+@import "./fonts.css";
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css";
+@import "./search.css";
 @import "./site.css";
 @import "./intelligence.css";
+@import "./adaptive.css";
+@import "./charts.css";
+@import "./tunnel.css";
+@import "./alerts-patent.css";
+@import "./company.css";
+@import "./today.css";

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 // Adds `is-visible` to static `.reveal` blocks as they scroll into view. The hidden starting state only applies under
-// `html.reveal-ready` (set in main.tsx when IntersectionObserver exists and motion is allowed), so content never stays hidden.
+// `html.reveal-ready` (set in main.tsx when IntersectionObserver exists) while motion is on, so content never stays hidden.
 export function useRevealAll() {
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return

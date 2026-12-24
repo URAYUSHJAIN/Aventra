@@ -1,0 +1,34 @@
+/* Search results and data-availability answers. Extends the .search-* and .state rules in base.css. */
+.page-loading { min-height: 160svh; }      /* beyond the 300 px at which the footer scene starts to load */
+
+.search-results { animation: search-in var(--t-fast) var(--ease); }
+@keyframes search-in { from { opacity: 0; } }
+.search-option { grid-template-areas: 'name tags' 'meta tags'; min-height: 48px; align-content: center; }
+.search-option:disabled { cursor: default; background: none; }
+.is-stale { opacity: .45; transition: opacity var(--t-fast) var(--ease); }
+.search-name { display: flex; align-items: center; gap: var(--s-2); color: var(--text); }
+.search-name > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.search-meta { color: var(--text-2); font: .75rem/1.5 var(--font-ui); }
+.search-name:has(mark), .search-meta:has(mark) { color: var(--text-2); }
+.search-option mark { background: none; color: var(--text); font-weight: 500; }
+.search-tags { grid-area: tags; display: grid; justify-items: end; align-content: center; gap: var(--s-1); }
+.search-option .class-badge { grid-area: auto; }
+.search-option .class-badge, .search-option .badge { padding-block: 2px; font-size: .75rem; letter-spacing: .02em; text-transform: none; }
+.search-suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); padding: 0 10px 10px; color: var(--text-2); font-size: .84rem; }
+.search-suggestions .chip-button { font-size: .75rem; }
+.search-more { font-size: .75rem; }
+.search-more[aria-disabled='true'] { opacity: .6; cursor: progress; }
+@media (hover: none) { .search-hint { display: none; } }
+@media (pointer: coarse) { .search-suggestions .chip-button, .search-more, .state-actions .button, .state .chip-button, .state-details summary { min-height: 44px; } }
+
+/* "We can't show this asset yet": answer first, working alternatives next, raw provider answers last. */
+.state-unavailable .state-body { flex-basis: 100%; margin: 0; color: var(--text-2); }
+.state-actions { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.state-details { flex-basis: 100%; margin-top: 0; }
+.state-details p { margin: 0 0 var(--s-2); color: var(--text-2); font-size: .8rem; }
+.state-details[open] { padding-bottom: var(--s-2); }
+.state-details summary { font-size: .75rem; }
+
+/* Contact page without a configured address. */
+.contact-note { display: grid; justify-items: start; gap: var(--s-4); margin-top: var(--s-6); color: var(--text-2); }
+.contact-note p { margin: 0; }

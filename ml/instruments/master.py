@@ -78,8 +78,11 @@ def _lit(value: str) -> str:
 
 
 def search(query: str, *, asset_class: str | None = None, exchange: str | None = None, country: str | None = None,
-           limit: int = 20, cursor: str | None = None) -> dict:
-    """Ranked, paginated search over the Instrument Master. Returns {items, next_cursor, total_estimate}."""
+           limit: int = 20, cursor: str | None = None, ready=None) -> dict:
+    """Ranked, paginated search over the Instrument Master. Returns {items, next_cursor, total_estimate}.
+
+    `ready(rows) -> set of instrument IDs` (optional) moves those rows first among rows of this page that are otherwise equal
+    (same match rank, status and popularity). It never crosses a match rank, so exact matches stay first."""
     q = (query or "").strip()
     qn, qu = normalise(q), q.upper()
     if len(qn) < 1:
@@ -110,7 +113,12 @@ def search(query: str, *, asset_class: str | None = None, exchange: str | None =
     with db.get_engine().connect() as conn:
         rows = [dict(r) for r in conn.execute(stmt).mappings().all()]
     has_more = len(rows) > limit
-    items = [_public(row) for row in rows[:limit]]
+    page = rows[:limit]
+    if ready:
+        ready_ids = ready(page)
+        page = sorted(page, key=lambda r: (r["rank"], r["status"] not in ("listed", "resolved"), r["popularity"] is None, r["popularity"] or 0.0,
+                                           r["instrument_id"] not in ready_ids))   # stable: the SQL order decides the rest
+    items = [_public(row) for row in page]
     return {"items": items, "next_cursor": _cursor_encode(offset + limit) if has_more else None}
 
 

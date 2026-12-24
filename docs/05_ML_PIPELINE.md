@@ -24,7 +24,7 @@ All defaults are in `ml/config.py` and are **uncalibrated engineering defaults**
 
 ## 1. Data (`ml/data`, `ml/providers`, `ml/instruments`)
 
-- **Instrument Master.** The master is synced from permitted listings: Upstox instrument file, SEC company tickers, Binance `exchangeInfo`, CoinGecko `coins/list`, Frankfurter currencies and the AMFI NAV file.
+- **Instrument Master.** The master is synced from permitted listings: Upstox instrument file, SEC company tickers, Binance `exchangeInfo`, Coinbase `products`, CoinGecko `coins/list`, Frankfurter currencies and the AMFI NAV file.
   - Optional sources: Alpha Vantage `LISTING_STATUS` (with a key) and a manual import of NSE files the user downloaded.
   - About 68,600 instruments on 2026-09-27. Every listed instrument is stored; there is no top-N filter.
   - Classification uses listing fields (Upstox series codes, AMFI scheme data), refined by OpenFIGI security types where it has run. `class_source` and `class_confidence` record how each class was decided.
@@ -52,7 +52,7 @@ All defaults are in `ml/config.py` and are **uncalibrated engineering defaults**
 - **Calendars** (`calendars.py`): `exchange_calendars` for exchanges (XNYS; **XBOM as the NSE proxy** because there is no XNSE calendar), plus explicit `24/7` and `24/5` rules. Everything is stored in UTC; trading dates are local exchange dates.
 - **Benchmarks**:
   - Indian equity/ETF/REIT/InvIT → `IDX:NSE-NIFTY`;
-  - Binance altcoins → `CRYPTO:BTC-USDT`;
+  - Binance altcoins → `CRYPTO:BTC-USDT`; Coinbase altcoins → `CRYPTO:CB-BTC-USD`;
   - CoinGecko coins → `CRYPTO:CG-bitcoin`;
   - everything else → none. None is invented; `relative_return` is then unavailable.
 
@@ -94,14 +94,24 @@ Feature sets (`ml/features/sets.py`, selected by `select_set(profile)`; the vers
 | Behavioural | fingerprint score | layer 2 |
 | ML | Isolation Forest (200 trees, seed 42) on the set's detector features, RobustScaler; fitted **only on observations before the scoring window** (last 250) | baseline 2 |
 | Ensemble | 0.35·statistical + 0.35·fingerprint + 0.30·IF (renormalised if a component is missing) | production score |
-| LOF | novelty LOF (k = 20), same protocol | evaluation only |
-| LSTM autoencoder | 20-step windows, 16 hidden units, 30 epochs, seed 42 | **experimental**, EXP-01 only |
+| LOF | novelty LOF (k = 20), same protocol | evaluation only (part of the calibrated weights tested in EXP-04, which the product does not use) |
+| LSTM autoencoder | 20-step windows, 16 hidden units, 30 epochs, seed 42 | **experimental**, EXP-01 and EXP-04 only |
 | Change points | ruptures PELT on the set's change-point columns | **retrospective** context only (uses the whole window, so it is excluded from detection and risk) |
 
 - ML scores are mapped to [0, 1] with the ECDF of *training* scores (0 below the 90th training percentile).
 - Severity: ≥ 0.85 CRITICAL; ≥ 0.65 HIGH, which is also the flag threshold; ≥ 0.40 MEDIUM.
 - `model_agreement` = 1 − (max − min) of the detector scores.
 - Contributing features are fingerprint dimensions with |robust z| ≥ 2, each with a plain-language explanation (percentages, or basis points for yields).
+
+### Temporal escalation (`ml/temporal/escalation.py`)
+
+The ensemble scores one observation at a time. The escalation channel adds up moderate fingerprint deviations over several observations.
+
+- **Channels:** directional robust z-scores, for example rising prices, falling prices, high volume, wide ranges.
+- **Statistic:** each value is limited to 2 units and standardised on past rows; then an EWMA with factor 0.4. Method and settings were chosen on validation data (EXP-04).
+- **Level:** every channel is divided by the 99th percentile of its own past values. The largest quotient, divided by its alert limit, is the level; 1.00 is the alert. The limit is one that at most 1 % of the days before the scoring window reached.
+- **Output:** stage (`quiet`, `building` from 0.5, `alert`, `insufficient_history`), driving channel, start (the day after the driver was last at or below zero) and number of observations.
+- It is reported in the result (`escalation`), in each assessment and in the evidence chain. It does **not** flag sessions and is **not** in the risk score.
 
 Artefacts are stored under `artifacts/models/<safe instrument key>/` with `trained_through`, the feature list, parameters, seed, feature-set version and a training-data hash. An artefact is reused only if it was trained strictly before the scoring window on identical data.
 
@@ -131,6 +141,7 @@ For a flagged observation D, candidate news is news on the same instrument publi
 - Temporal proximity is 1 inside the session, decaying linearly to 0 at the window edges.
 - Semantic relevance (all-MiniLM-L6-v2) is reported and used as a tie-breaker, not in the score.
 - Every match states its relation: before the open, during the session or after the close, with hours.
+- **Direction check** (`agreement.py`): compares the sign of the weighted sentiment with the sign of the return. States: `supports`, `contradicts`, `neutral_news`, `mixed_news` (articles are divided), `small_move`, `market_only`, `not_applicable` (forex, rates) and `unavailable`. It does not change the risk score.
 - Lead/lag: correlation of daily mean sentiment with returns at lags −3…+3 days, only with ≥ 20 news days.
 - Language is associative only ("temporally associated with").
 
@@ -143,7 +154,7 @@ For a flagged observation D, candidate news is news on the same instrument publi
 - Contributions are reported per component and decompose the score exactly.
 - Without news the basis is `market_only_no_aligned_news` or `market_only_news_unavailable`.
 - Levels: ≥ 75 HIGH, ≥ 50 ELEVATED, ≥ 25 MODERATE.
-- SHAP is not used: there is no trained risk model.
+- There is no trained risk model. Exact Shapley values explain the anomaly score (§8a), not the risk score.
 
 ## 8. Evidence chain (`ml/evidence/chain.py`)
 
@@ -158,11 +169,30 @@ Run-level versions (feature set, fingerprint, model, thresholds) are in the resu
 Items cover:
 - each contributing feature;
 - the ensemble;
+- the start of a build-up, when escalation is `building` or `alert`;
 - each aligned article, with its FinBERT output and correlation;
+- the direction check, when the news supports, contradicts or is divided;
 - any retrospective change point;
 - the final risk.
 
-`explanation` answers what / when / how unusual / which signals / which news / timing / why, and ends with the non-causal caveat. News is described as "temporally associated with".
+`explanation` answers what / when / how unusual / which signals / build-up / which news / news tone against price move / timing / why, and ends with the non-causal caveat. News is described as "temporally associated with".
+
+## 8a. Adaptive layer (`ml/adaptive`): additional signals, not validated
+
+It reads the results of the stages above and changes none of them: score, 0.65 threshold, flags and risk stay as they are (golden test: `ml/tests/test_golden_demo.py`). Everything compared with day *t* comes from rows before *t*; models fitted once use rows before the scoring window. Constants: `ml/config.py`, section "Adaptive layer". The limit's settings come from EXP-08 (validation data); the other constants are uncalibrated defaults. On test data the adaptive limit was worse than 0.65 on crypto (docs/17).
+
+| Part | Method |
+|---|---|
+| Vector (`vector.py`) | The fingerprint's robust z-scores, with the return divided by yesterday's EWMA volatility (λ = 0.94), clipped to ±8. Dimensions whose robust scale is below 5 % of their standard deviation are excluded in this layer and listed. A day with a missing signal gets no metrics. |
+| Regime (`regime.py`) | Rank of the previous day's 20-day volatility among the 250 values before it: calm < 0.25, turbulent ≥ 0.75. The ECB stress index (CISS, 7-day lag) is context only while `MACRO_WEIGHT` is 0. It is not an implied-volatility index. |
+| Adaptive limit (`limits.py`) | Conformal 98 % quantile of the ensemble scores of the previous 250 days × (1 ± 0.15 by regime), between 0.35 and 0.90. 2 % is a target share of days, not a guarantee. Scores before the scoring window contain an in-sample Isolation Forest part; they serve only as history and are never reported. |
+| Deviation metrics (`deviation.py`, `vae.py`) | Mahalanobis distance (Ledoit-Wolf covariance), cosine dissimilarity of the absolute deviations, and the reconstruction error of a variational autoencoder. Each has its own trailing limit. Consensus = at least 2 of 3 beyond. |
+| Attribution (`attribution.py`) | Exact Shapley values of the deployed ensemble score over at most 8 behaviour groups; background = training median. If base + contributions differ from the displayed score by 1e-6 or more, the status is `failed`. |
+| Map (`trajectory.py`) | PCA of the earlier days; the ellipse contains 95 % of them. `plane_share` says how much of the deviation the two axes can show. |
+| Sentiment dynamics (`sentiment.py`) | Polarity with a 24-hour half-life over 72 hours, its change per day, a news-volume spike rule and a checklist of conditions. GDELT headlines are used only here and only without a regular news source. |
+| Alerts (`alerts.py`) | One per scoring-window day with a trigger (fixed threshold, adaptive limit, consensus, first day of an escalation alert), at most 20 per run, with a fixed-template narrative. |
+
+The autoencoder needs PyTorch only for training (once per instrument and new trading day); the stored model is numpy. A failure of any part is reported in its `status` and never stops the analysis.
 
 ## 9. Reproducibility and leakage controls
 

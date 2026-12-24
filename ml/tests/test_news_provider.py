@@ -53,6 +53,7 @@ class NewsProviderTests(unittest.TestCase):
     def test_ticker_mapping_per_asset_class(self):
         self.assertEqual(av_tickers(instrument("XNAS:AAPL", "equity", "XNAS", "AAPL", "Apple")), ["AAPL"])
         self.assertEqual(av_tickers(instrument("CRYPTO:BTC-USDT", "crypto", "BINANCE", "BTCUSDT", "BTC / USDT")), ["CRYPTO:BTC"])
+        self.assertEqual(av_tickers(instrument("CRYPTO:CB-BTC-USD", "crypto", "COINBASE", "BTC-USD", "BTC / USD")), ["CRYPTO:BTC"])
         self.assertEqual(av_tickers(instrument("FX:USDINR", "forex", "FX", "USDINR", "USD/INR")), ["FOREX:USD", "FOREX:INR"])
         self.assertIsNone(av_tickers(instrument("XNSE:RELIANCE", "equity", "XNSE", "RELIANCE", "Reliance")))
         self.assertIsNone(av_tickers(instrument("MF-IN:1", "mutual_fund", "AMFI", "1", "Fund")))

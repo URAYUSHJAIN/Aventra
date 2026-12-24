@@ -1,0 +1,135 @@
+/* Company families: search, detail card, map and list. Tokens from tokens.css. */
+.company-search { display: flex; gap: var(--s-3); max-width: 640px; margin-bottom: var(--s-6); }
+.company-search .search-field { flex: 1; min-width: 0; height: 48px; padding-inline: 18px; font-weight: 400; }
+.company-search .search-field input { font-size: 1rem; }
+.company-search .button { min-height: 48px; padding-inline: 24px; }
+.page-companies:has(.company-crumbs) { padding-top: calc(var(--nav-h) + var(--s-6)); }
+.page-companies:has(.company-crumbs) .company-search { margin-bottom: var(--s-4); }
+.company-start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.company-start > p { margin: 0 var(--s-2) 0 0; color: var(--text-3); font-size: .84rem; }
+.company-start > .note { flex-basis: 100%; margin-top: var(--s-4); }
+
+/* Search results */
+.company-results-title { margin: 0; font: 400 1.75rem/1.2 var(--font-display); }
+.company-results { max-width: 820px; margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+.company-results li { border-top: 1px solid var(--line); }
+.company-results li:last-child { border-bottom: 1px solid var(--line); }
+.company-results a { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; align-items: center; gap: var(--s-4); min-height: 64px; padding: 10px var(--s-3); border-radius: var(--r-sm); }
+.company-results a > span:first-child { display: grid; gap: 4px; }
+.company-results strong { font-weight: 500; font-size: .95rem; line-height: 1.35; overflow-wrap: anywhere; }
+.company-results small { color: var(--text-3); font-size: .8rem; }
+.company-results svg { color: var(--text-3); }
+.company-results-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-2); }
+
+/* Path */
+.company-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-2); margin: 0 0 var(--s-4); padding: 0; list-style: none; color: var(--text-3); font-size: .84rem; }
+.company-crumbs li { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 32px; max-width: 100%; }
+.company-crumbs a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 4px; }
+.company-crumbs li[aria-current] { color: var(--text); overflow-wrap: anywhere; }
+
+/* Detail card */
+.company-card { padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--bg-1); }
+.company-card > header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-5); }
+.company-card .display-title { font-size: var(--fs-display-sm); line-height: 1.12; overflow-wrap: anywhere; }
+.company-card .display-title:focus-visible { box-shadow: none; }
+.company-legal { margin: var(--s-2) 0 0; color: var(--text-2); font-size: .9rem; }
+.company-badges { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-3) 0 0; }
+.company-actions { display: flex; flex: none; align-items: center; gap: var(--s-4); }
+.company-actions p { margin: 0; color: var(--text-2); font-size: .86rem; }
+.company-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); margin: var(--s-5) 0 0; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.company-facts dt { margin-bottom: 4px; color: var(--text-3); font-size: .78rem; }
+.company-facts dd { margin: 0; color: var(--text); font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }
+.company-facts dd > span { display: block; margin-top: 4px; color: var(--text-2); font-size: .82rem; }
+.company-facts code { font: .82rem var(--font-mono); }
+.company-facts .is-quiet dd { color: var(--text-2); }
+
+/* Family */
+.family-panel { margin-top: var(--s-5); }
+.family-lead { max-width: 80ch; margin: calc(-1 * var(--s-3)) 0 var(--s-4); color: var(--text-2); font-size: .9rem; line-height: 1.6; }
+.family-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
+.family-tools .search-field { flex: 0 1 300px; font-weight: 400; }
+.family-tools p { margin: 0; color: var(--text-3); font-size: .82rem; }
+.family-tools .chip-button { min-height: 40px; }
+.family-figure { display: none; min-width: 0; margin: 0; }
+.family-figure figcaption { position: sticky; z-index: 1; top: var(--nav-h); min-height: 4.8em; padding-top: var(--s-2); background: var(--bg-1); color: var(--text-2); font-size: .84rem; line-height: 1.6; }
+.family-figure figcaption strong { color: var(--text); font-weight: 500; }
+.family-map { display: block; width: 100%; height: auto; overflow: visible; }
+.family-map text { fill: var(--text-2); font: 400 12.5px var(--font-ui); transition: fill var(--t-fast); }
+.map-links path { fill: none; stroke: var(--line-2); stroke-width: 1; transition: stroke var(--t-fast); }
+.map-links .map-parent-link { stroke: var(--line-3); }
+.map-links .is-active { stroke: var(--cyan); stroke-width: 1.75; }
+.map-centre rect { fill: var(--bg-4); stroke: var(--line-3); }
+.family-map .map-centre text { fill: var(--text); font-weight: 600; font-size: 13px; }
+.map-parent rect { fill: var(--bg-2); stroke: var(--line-2); transition: stroke var(--t-fast); }
+.family-map .map-parent text { fill: var(--text); }
+.family-map .map-parent .map-role { fill: var(--text-3); font: 500 12px var(--font-mono); letter-spacing: .04em; }
+.family-map .map-quiet { fill: var(--text-3); }
+.family-map .map-country text { fill: var(--text-3); font: 500 12px var(--font-mono); }
+.map-country circle { fill: var(--line-3); }
+.map-node rect, .map-more rect { fill: transparent; }
+.map-node circle { fill: var(--bg-1); stroke: var(--grey); stroke-width: 1.25; }
+.map-node.has-data circle { fill: var(--green); stroke: var(--green); }
+.family-map .map-node.has-data text { fill: var(--text); }
+.family-map a.is-active text:not(.map-role) { fill: var(--text); }
+.map-node.is-active rect { fill: var(--bg-3); }
+.map-parent.is-active rect { stroke: var(--cyan); }
+.family-map a:focus-visible { outline: none; box-shadow: none; }
+.family-map a:focus-visible rect { stroke: var(--green); stroke-width: 2; }
+.map-more { cursor: pointer; }
+.family-map .map-more text { fill: var(--cyan); }
+.family-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin: var(--s-4) 0 0; color: var(--text-3); font-size: .78rem; }
+.family-legend i { width: 9px; height: 9px; border: 1.25px solid var(--grey); border-radius: 50%; }
+.family-legend i.has-data { border-color: var(--green); background: var(--green); }
+.family-legend i:not(:first-child) { margin-left: var(--s-3); }
+
+.family-list section + section { margin-top: var(--s-5); }
+.family-list h3 { display: flex; gap: var(--s-2); margin: 0; padding-bottom: var(--s-2); color: var(--text-2); font: 500 .84rem var(--font-ui); letter-spacing: 0; text-transform: none; }
+.family-list h3 span { color: var(--text-3); }
+.family-list ul { margin: 0; padding: 0; list-style: none; }
+.family-row { display: flex; align-items: center; gap: var(--s-3); border-top: 1px solid var(--line); transition: background var(--t-fast); }
+.family-row.is-active { background: var(--bg-3); }
+.family-row-open { flex: 1; display: grid; align-content: center; gap: 3px; min-width: 0; min-height: 56px; padding: 9px 8px; border-radius: var(--r-sm); }
+.family-row-open strong { font-weight: 500; font-size: .86rem; line-height: 1.35; overflow-wrap: anywhere; }
+.family-row-open span { color: var(--text-2); font-size: .82rem; }
+.family-row-open small { color: var(--text-3); font-size: .76rem; line-height: 1.45; }
+.family-row-analysis { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 44px; padding-inline: 8px; border-radius: var(--r-sm); color: var(--green); font-size: .8rem; font-weight: 500; }
+.family-all { margin-top: var(--s-4); min-height: 44px; }
+
+.company-source { margin-top: var(--s-6); color: var(--text-2); font-size: .84rem; line-height: 1.65; }
+.company-source h2 { margin: 0 0 var(--s-2); font: 500 .95rem var(--font-ui); color: var(--text); }
+.company-source p { margin: 0; }
+.company-source a { text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; }
+.company-source ul { margin: var(--s-3) 0 0; padding-left: 1.2em; list-style: disc; color: var(--text-3); }
+.company-link svg { flex: none; }
+
+@media (hover: hover) {
+  .company-results a:hover { background: var(--bg-1); }
+  .company-crumbs a:hover, .company-source a:hover { color: var(--green); }
+  .family-row-analysis:hover { text-decoration: underline; }
+  .map-more:hover text { text-decoration: underline; }
+}
+/* The map needs 760 px so that its text stays readable; the list has the same companies. */
+@media (min-width: 900px) { .family-figure { display: block; max-width: 900px; margin-bottom: var(--s-6); } }
+@media (min-width: 1240px) {
+  .family-views:not(.is-map-only) { display: grid; grid-template-columns: 760px minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+  .family-figure { max-width: none; margin-bottom: 0; }
+  .family-list { position: sticky; top: calc(var(--nav-h) + var(--s-2)); max-height: min(640px, 100svh - var(--nav-h) - var(--s-5)); overflow-y: auto; padding: 2px var(--s-2) 2px 2px; }
+}
+@media (max-width: 899px) { .family-views.is-map-only { display: none; } }
+@media (max-width: 980px) { .company-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .company-card > header { flex-direction: column; }
+  .company-card, .family-panel { padding: var(--s-5) var(--s-4); }
+}
+@media (max-width: 560px) {
+  .company-search { gap: var(--s-2); }
+  .company-search .button { padding-inline: 18px; }
+  .company-facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .company-results a { grid-template-columns: minmax(0, 1fr) 16px; gap: var(--s-2) var(--s-3); }
+  .company-results-tags { grid-row: 2; justify-content: flex-start; }
+  .family-tools .search-field { flex-basis: 100%; height: 44px; }
+  .family-row { flex-wrap: wrap; gap: 0; }
+  .family-row-open { flex-basis: 100%; }
+  .family-row-analysis { margin-top: -6px; }
+}
+@media (pointer: coarse) { .page-companies .family-tools .chip-button { min-height: 44px; } .company-crumbs a, .page-companies .text-link { display: inline-flex; align-items: center; min-height: 44px; } }

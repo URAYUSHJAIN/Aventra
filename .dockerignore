@@ -1,7 +1,10 @@
 .git
+.github
+.gstack
 **/__pycache__
 **/*.pyc
 **/node_modules
+**/.env
 frontend/dist
 backend/models
 data/aventra.sqlite3*
@@ -10,4 +13,8 @@ data/raw
 data/external
 artifacts
 context
-.env
+docs
+experiments
+publications
+*.mp4
+.venv

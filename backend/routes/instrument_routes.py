@@ -1,6 +1,7 @@
 """Instrument discovery: search is the primary entry point (GET /api/instruments/search)."""
 from flask import Blueprint, request
 
+from backend.services import instrument_service
 from backend.utils.responses import ApiError, choice_arg, int_arg, ok, require_instrument_id
 from ml.data import store
 from ml.instruments import master
@@ -19,7 +20,7 @@ def search():
     asset_class = choice_arg(request.args.get("asset_class"), set(ASSET_CLASSES), "asset_class")
     exchange = (request.args.get("exchange") or "").strip().upper() or None
     country = (request.args.get("country") or "").strip().upper()[:2] or None
-    result = master.search(query, asset_class=asset_class, exchange=exchange, country=country,
+    result = instrument_service.search(query, asset_class=asset_class, exchange=exchange, country=country,
                            limit=int_arg(request.args.get("limit"), 20, 1, 50), cursor=request.args.get("cursor"))
     total = store.count_instruments()
     return ok({**result, "query": query, "master_size": total,
