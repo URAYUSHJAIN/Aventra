@@ -41,6 +41,16 @@ describe('alerts list', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['December 2026', 'November 2026'])
   })
 
+  it('reads the older alerts of the chosen instrument when the list is full', async () => {
+    window.history.replaceState(null, '', '/alerts?instrument=MF-IN:122639')
+    const full = Array.from({ length: 100 }, (_, i) => make('FX:USDINR', 'US Dollar / Indian Rupee', new Date(Date.UTC(2026, 11, 20) - i * 86_400_000).toISOString().slice(0, 10)))
+    mockFetch((url) => ok({ alerts: String(url).includes('instrument=') ? [make('MF-IN:122639', 'Parag Parikh', '2025-01-15')] : full, latest_event_id: null }))
+    render(<AlertsPage />)
+    await screen.findByText(/Parag Parikh/, { selector: 'h3 span' })
+    expect(rows()).toHaveLength(1)
+    expect(screen.queryByText(/No stored alert matches/)).toBeNull()
+  })
+
   it('opens the first row only, and opens and closes the others in place', async () => {
     await load()
     expect(openRows()).toHaveLength(1)

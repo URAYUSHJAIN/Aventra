@@ -3,7 +3,7 @@ legal name in the same country. Similar names are never linked."""
 from __future__ import annotations
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from sqlalchemy import select
 
@@ -54,11 +54,14 @@ def link(companies: list[dict], isins: dict[str, list[str]] | None = None) -> di
         if countries:
             for row in conn.execute(listed.where(i.c.country.in_(sorted(countries)))):
                 names[(row.country, name_key(row.name))].append(row)
+    # A dissolved company, or one of two companies with the same name, must not get another company's share.
+    namesakes = Counter((c.get("country"), name_key(c["legal_name"])) for c in {c["lei"]: c for c in companies}.values())
     links = {}
     for company in companies:
         by_isin = _single([row for isin in (isins or {}).get(company["lei"], []) for row in codes[isin]])
         key = name_key(company["legal_name"])
-        by_name = _single(names.get((company.get("country"), key), [])) if len(key) >= MIN_KEY_LENGTH else None
+        clear = len(key) >= MIN_KEY_LENGTH and company.get("status") == "ACTIVE" and namesakes[(company.get("country"), key)] == 1
+        by_name = _single(names.get((company.get("country"), key), [])) if clear else None
         if by_isin or by_name:
             links[company["lei"]] = {"instrument_id": by_isin or by_name, "matched_by": "isin" if by_isin else "name"}
     return links

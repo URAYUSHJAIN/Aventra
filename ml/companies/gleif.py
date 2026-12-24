@@ -19,6 +19,14 @@ ISIN_PATTERN = re.compile(r"[A-Z]{2}[0-9A-Z]{9}[0-9]")
 PARENT_KINDS = ("direct", "ultimate")
 
 
+def is_valid_isin(text: str) -> bool:
+    """12 characters with the ISO 6166 check digit (letters as numbers, then the Luhn rule). A company name can look like an ISIN."""
+    if not ISIN_PATTERN.fullmatch(text or ""):
+        return False
+    digits = [int(d) for d in "".join(str(int(char, 36)) for char in text)][::-1]
+    return sum(d if i % 2 == 0 else sum(divmod(2 * d, 10)) for i, d in enumerate(digits)) % 10 == 0
+
+
 def is_valid_lei(text: str) -> bool:
     """20 characters with the ISO 17442 check digits (letters as numbers A=10 … Z=35, the whole number modulo 97 is 1)."""
     return bool(LEI_PATTERN.fullmatch(text or "")) and int("".join(str(int(char, 36)) for char in text)) % 97 == 1
@@ -99,7 +107,9 @@ def _day(stamp: str | None) -> str | None:
     if not stamp:
         return None
     try:
-        return (datetime.fromisoformat(stamp.replace("Z", "+00:00")) + timedelta(hours=12)).date().isoformat()
+        at = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        end_of_day = (at.hour, at.minute) == (23, 59)      # already the last minute of the right day
+        return (at if end_of_day else at + timedelta(hours=12)).date().isoformat()
     except ValueError as error:
         raise MalformedResponse("GLEIF returned an unreadable date.", PROVIDER) from error
 

@@ -41,8 +41,8 @@ export function tunnelPoints(series: readonly AdaptiveDay[], region: MapRegion):
   }))
 }
 
-/** Which days raised a signal, and how many of them lie inside the normal region. Signals have their own limits, so both happen. */
-export function signalPlaces(points: ReadonlyArray<TunnelPoint | null>): { total: number; inside: number } {
-  const signals = points.filter((p) => p?.signal)
-  return { total: signals.length, inside: signals.filter((p) => !p!.outside).length }
+/** Which days raised a signal, how many of them lie inside the normal region, and how many cannot be drawn. Signals have their own limits, so all of this happens. */
+export function signalPlaces(series: readonly AdaptiveDay[]): { total: number; inside: number; unplaced: number } {
+  const signals = series.filter((d) => d.triggers.length > 0), placed = signals.filter((d) => d.x !== null && d.y !== null)
+  return { total: placed.length, inside: placed.filter((d) => d.outside !== true).length, unplaced: signals.length - placed.length }
 }

@@ -59,7 +59,7 @@ describe('event replay', () => {
     expect(screen.getByRole('img', { name: 'Score 0.90; fixed limit 0.65; adaptive limit 0.40' })).toBeTruthy()
   })
 
-  it('plays to the end and stops; there is no autoplay with reduced motion', async () => {
+  it('plays to the end and stops; an earlier day does not start it again, and Play stays with reduced motion', async () => {
     window.localStorage.setItem('aventra-motion', 'on')
     window.dispatchEvent(new StorageEvent('storage', { key: 'aventra-motion' }))
     await visit()
@@ -69,8 +69,13 @@ describe('event replay', () => {
     for (let i = 0; i < 6; i++) act(() => { vi.advanceTimersByTime(700) })
     expect(slider().value).toBe('4')
     expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
+    fireEvent.change(slider(), { target: { value: '1' } })
+    act(() => { vi.advanceTimersByTime(2100) })
+    expect(slider().value).toBe('1')
     act(() => { window.localStorage.setItem('aventra-motion', 'off'); window.dispatchEvent(new StorageEvent('storage', { key: 'aventra-motion' })) })
-    expect(screen.queryByRole('button', { name: 'Play' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy()
+    act(() => { vi.advanceTimersByTime(2100) })
+    expect(slider().value).toBe('1')
   })
 
   it('changes the event, keeps it in the address and reports an unavailable one', async () => {

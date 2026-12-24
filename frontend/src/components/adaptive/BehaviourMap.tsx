@@ -111,12 +111,13 @@ function Body({ adaptive, latestDate, date }: { adaptive: AdaptiveReady; latestD
   const [Tunnel, setTunnel] = useState<Tunnel | null>(null)      // three.js is fetched only when the reader asks for this view
   const [view, setView] = useState<'map' | 'loading' | 'tunnel' | 'leaving'>('map')
   const [supported, setSupported] = useState(() => typeof WebGL2RenderingContext !== 'undefined')
-  const [failed, setFailed] = useState(false)
-  const fail = () => { setSupported(false); setFailed(true); setView('map') }
+  const [failed, setFailed] = useState<'device' | 'load' | null>(null)
+  const fail = () => { setSupported(false); setFailed('device'); setView('map') }
+  const notLoaded = () => { setFailed('load'); setView('map') }      // the button stays, so the reader can try again
   const showTunnel = () => {
     if (Tunnel) { setView('tunnel'); return }
-    setView('loading')
-    import('./BehaviourTunnel').then((module) => { setTunnel(() => module.BehaviourTunnel); setView((v) => (v === 'loading' ? 'tunnel' : v)) }).catch(fail)
+    setView('loading'); setFailed(null)
+    import('./BehaviourTunnel').then((module) => { setTunnel(() => module.BehaviourTunnel); setView((v) => (v === 'loading' ? 'tunnel' : v)) }).catch(notLoaded)
   }
   const showMap = () => setView((v) => (v === 'tunnel' || v === 'leaving' ? 'leaving' : 'map'))
   const { trajectory, series, deviations } = adaptive
@@ -134,7 +135,7 @@ function Body({ adaptive, latestDate, date }: { adaptive: AdaptiveReady; latestD
             <button type="button" aria-pressed={view === 'map' || view === 'leaving'} onClick={showMap}>Map</button>
             <button type="button" aria-pressed={view === 'tunnel' || view === 'loading'} aria-busy={view === 'loading'} onClick={showTunnel}>Through time</button>
           </div>}
-          {failed && <p className="note" role="status">The view through time could not be shown on this device. The map shows the same days.</p>}
+          {failed && <p className="note" role="status">{failed === 'device' ? 'The view through time could not be shown on this device.' : 'The view through time could not be loaded. Check the connection and try again.'} The map shows the same days.</p>}
           {inTunnel && Tunnel ? <Tunnel series={series} region={trajectory.region!} axes={[trajectory.axes![0].label, trajectory.axes![1].label]} day={cursor} progress={replay ?? date} leaving={view === 'leaving'}
             onHover={setHover} onPick={setReplay} onLeft={() => setView('map')} onFail={fail} /> : <><figure className="map-figure">
             <span className="map-axis-y">{trajectory.axes![1].label}</span>

@@ -183,7 +183,7 @@ cd frontend
 npm.cmd test
 ```
 
-Last run on 2026-12-25: 281 ML tests (1 skipped, needs PostgreSQL), 70 backend tests and 269 frontend tests, all passing.
+Last run on 2026-12-25: 284 ML tests (1 skipped, needs PostgreSQL), 70 backend tests and 273 frontend tests, all passing.
 
 ## Limitations
 

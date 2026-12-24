@@ -56,6 +56,16 @@ describe('LineChart crosshair', () => {
     expect(readout(1)).toBe(`${fmtDate('2026-12-01')} is outside this chart`)
   })
 
+  it('draws a gap for a missing day', () => {
+    render(<LineChart points={points} ariaLabel="Price" />)
+    expect([...document.querySelectorAll('.chart-series')].map((l) => l.getAttribute('points')!.split(' ').length)).toEqual([2, 2])
+  })
+
+  it('names the band as the caller asks', () => {
+    render(<LineChart points={DAYS.map((label) => ({ label, value: 0.1, lower: 0, upper: 0.5 }))} ariaLabel="Score" rangeText={(_, upper) => `adaptive limit ${upper}`} />)
+    expect(readout()).toContain('adaptive limit 0.50'); expect(readout()).not.toContain('usual range')
+  })
+
   it('gives the usual range where the chart has a band', () => {
     render(<LineChart points={points.map((p) => ({ ...p, value: p.value ?? 12, lower: 5, upper: 20 }))} ariaLabel="Volume" bandLabel="baseline" />)
     expect(readout()).toContain('usual range 5.00 – 20.00')

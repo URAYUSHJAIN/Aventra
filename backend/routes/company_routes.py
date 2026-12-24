@@ -34,6 +34,8 @@ def search():
     query = " ".join((request.args.get("q") or "").split())
     if not MIN_QUERY <= len(query) <= MAX_QUERY:
         raise ApiError(f"Search query must be {MIN_QUERY}–{MAX_QUERY} characters.", 400)
+    if not query.isprintable():
+        raise ApiError("The search query contains characters that cannot be searched.", 400)
     return ok(company_service.search(query))
 
 

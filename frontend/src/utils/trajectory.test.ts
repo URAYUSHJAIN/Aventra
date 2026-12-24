@@ -53,8 +53,8 @@ describe('tunnelPoints', () => {
     expect(points[1]).toBeNull()
     expect(points[2]!.z).toBe(-TUNNEL_LENGTH / 2)
   })
-  it('counts the days with a signal that lie inside the region', () => {
-    const points = tunnelPoints([day('2026-12-01', false, { triggers: ['escalation'] }), day('2026-12-02', true, { triggers: ['adaptive_limit'] }), day('2026-12-03', true), day('2026-12-04', null, { triggers: ['escalation'] })], region)
-    expect(signalPlaces(points)).toEqual({ total: 2, inside: 1 })
+  it('counts the days with a signal: inside the region, and without a place on the map', () => {
+    const series = [day('2026-12-01', false, { triggers: ['escalation'] }), day('2026-12-02', true, { triggers: ['adaptive_limit'] }), day('2026-12-03', true), day('2026-12-04', null, { triggers: ['escalation'] })]
+    expect(signalPlaces(series)).toEqual({ total: 2, inside: 1, unplaced: 1 })
   })
 })

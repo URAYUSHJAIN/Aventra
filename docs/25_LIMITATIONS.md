@@ -33,7 +33,7 @@
 - **Uncalibrated defaults.** The ensemble, severity, correlation and risk weights and thresholds in the product are defaults. EXP-04 tested ensemble weights chosen on validation data (they include LOF and differ per asset class), but the product does not use them. With the default weights the ensemble finds only 8 % of single-day volume spikes and 16 % of range spikes on crypto (calibrated: 53 % and 55 %).
 - **Escalation** settings were chosen on validation data (EXP-04). The channel helps on crypto only, does not help on funds, and has its own alert state: an escalation alert without an ensemble flag does not create a stored event.
 - **Alarm limits drift.** Limits set in calm months are too low for turbulent ones: in EXP-04 a 2 % budget became 9.3 % on mutual funds.
-- **Adaptive alert limit** (EXP-08): worse than the fixed limit on crypto, better on forex and mutual funds with more false alarms. It is an additional signal and does not change the score, the 0.65 flag or the risk.
+- **Adaptive alert limit** (EXP-08): finds fewer inserted anomalies than the fixed limit on crypto, and more on forex and mutual funds with more false alarms. At an equal 2 % false-alarm rate it finds fewer on those two as well. It is an additional signal and does not change the score, the 0.65 flag or the risk.
 - **Order-book patterns** (spoofing-like, layering-like, quote stuffing) are rules checked with simulated data only. Normal market making also triggers them; they are not evidence of manipulation.
 - **News/price direction check** is not defined for forex and rates (`not_applicable`) and has not been evaluated.
 - **EXP-01** is a v0.1 record on Yahoo-era NSE data and cannot be reproduced with current providers without an Upstox token.

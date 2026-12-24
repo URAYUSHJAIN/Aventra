@@ -11,11 +11,12 @@ const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(
 /** Close to the --ease token: a quick start and a soft end. */
 const ease = (t: number) => 1 - (1 - t) ** 3
 
-function signalText({ total, inside }: { total: number; inside: number }) {
-  if (total === 0) return 'No day in this window raised a signal.'
+function signalText({ total, inside, unplaced }: ReturnType<typeof signalPlaces>) {
+  const missing = unplaced === 0 ? '' : ` ${unplaced} ${total > 0 ? 'more ' : ''}${unplaced === 1 ? 'day' : 'days'} raised a signal but ${unplaced === 1 ? 'has' : 'have'} no position on the map.`
+  if (total === 0) return missing.trim() || 'No day in this window raised a signal.'
   const why = 'Signals have their own limits, so this picture does not decide them.'
-  if (total === 1) return `The one day that raised a signal lies ${inside ? 'inside' : 'outside'} the tube. ${why}`
-  return `${inside === 0 ? 'None' : inside} of the ${total} days that raised a signal ${inside === 1 ? 'lies' : 'lie'} inside the tube. ${why}`
+  if (total === 1) return `The one day that raised a signal lies ${inside ? 'inside' : 'outside'} the tube.${missing} ${why}`
+  return `${inside === 0 ? 'None' : inside} of the ${total} days that raised a signal ${inside === 1 ? 'lies' : 'lie'} inside the tube.${missing} ${why}`
 }
 
 /**
@@ -30,7 +31,7 @@ export function BehaviourTunnel({ series, region, axes, day, progress, leaving, 
   const box = useRef<HTMLDivElement>(null), oldest = useRef<HTMLSpanElement>(null), newest = useRef<HTMLSpanElement>(null)
   const scene = useRef<TunnelScene | null>(null), pose = useRef<TunnelPose>({ ...START }), side = useRef({ ...SIDE }), frame = useRef(0)
   const points = useMemo(() => tunnelPoints(series, region), [series, region])
-  const signals = useMemo(() => signalPlaces(points), [points])
+  const signals = useMemo(() => signalPlaces(series), [series])
   const latest = useRef({ onHover, onPick, onLeft, onFail, reduced, leaving })
   latest.current = { onHover, onPick, onLeft, onFail, reduced, leaving }
 
@@ -99,6 +100,7 @@ export function BehaviourTunnel({ series, region, axes, day, progress, leaving, 
   const drag = useRef<{ x: number; y: number; yaw: number; pitch: number; moved: boolean } | null>(null)
   const dayAt = (event: React.PointerEvent) => { const r = event.currentTarget.getBoundingClientRect(), i = scene.current?.nearest(event.clientX - r.left, event.clientY - r.top, REACH); return typeof i === 'number' ? series[i].date : null }
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.buttons === 0) drag.current = null      // the button was released outside the plot
     const from = drag.current
     if (!from) { if (event.pointerType === 'mouse') onHover(dayAt(event)); return }
     const dx = event.clientX - from.x, dy = event.clientY - from.y

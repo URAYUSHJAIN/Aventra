@@ -38,7 +38,7 @@ export function FamilyExplorer({ family, onOpen }: { family: CompanyFamily; onOp
 
   return <Panel eyebrow="COMPANY FAMILY" titleId="family-title" className="family-panel" title={counts.direct_children === 0 ? 'No subsidiaries reported' : plural(counts.direct_children, 'direct subsidiary', 'direct subsidiaries')}>
     {counts.direct_children > 0 && <p className="family-lead">{counts.ultimate_children !== null && counts.ultimate_children > 0 && <>{plural(counts.ultimate_children, 'company names', 'companies name')} {name} as the top of the group. </>}
-      {withData > 0 ? `${withData} of the ${children.length}${family.truncated ? ' loaded' : ''} ${withData === 1 ? 'is a listed share' : 'are listed shares'} in Aventra and come${withData === 1 ? 's' : ''} first.` : 'None of them is linked to a listed share in Aventra.'}
+      {withData > 0 ? `${withData} of the ${children.length}${family.truncated ? ' loaded' : ''} ${withData === 1 ? 'is a listed share' : 'are listed shares'} in Aventra and come${withData === 1 ? 's' : ''} first within ${withData === 1 ? 'its' : 'their'} country.` : 'None of them is linked to a listed share in Aventra.'}
       {family.truncated && ` The register has ${counts.direct_children.toLocaleString()}; only ${children.length} are loaded here.`}</p>}
     {children.length === 0 && <EmptyState message="No company in this register names it as its direct parent. It may still have subsidiaries: those without an LEI, or that did not report their parent, are not listed." />}
     {children.length > FIRST_VIEW / 2 && <div className="family-tools">

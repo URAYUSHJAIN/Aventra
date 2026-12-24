@@ -13,6 +13,7 @@ const NEAR_MOUSE = 10, NEAR_TOUCH = 22      // px around a marker that count as 
 const known = (v: number | null | undefined): v is number => typeof v === 'number' && Number.isFinite(v)
 const labelText = (label: string) => (/^\d{4}-\d{2}-\d{2}$/.test(label) ? fmtDate(label) : label)
 const twoDigits: Format = (v) => v.toFixed(2)
+const usualRange = (lower: string, upper: string) => `usual range ${lower} – ${upper}`
 
 function geometry(points: ChartPoint[], H: number) {
   const values = points.flatMap((p) => [p.value, p.lower, p.upper]).filter(known)
@@ -25,9 +26,11 @@ type Geometry = NonNullable<ReturnType<typeof geometry>>
 /** Everything that does not follow the pointer, so moving it never recomputes the paths. */
 const Series = memo(function Series({ points, geo: { x, y }, H, focusIndex }: { points: ChartPoint[]; geo: Geometry; H: number; focusIndex: number }) {
   const gradient = `chart-fill-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
-  const coords = points.flatMap((p, i) => (known(p.value) ? [[x(i), y(p.value)] as const] : []))
-  const line = coords.map(([cx, cy]) => `${cx},${cy}`).join(' ')
-  const area = coords.length > 1 ? `M ${coords[0][0]},${H - PAD} L ${line.replace(/ /g, ' L ')} L ${coords[coords.length - 1][0]},${H - PAD} Z` : null
+  // One line per run of known values: a missing day is a gap, never a drawn value.
+  const runs: Array<Array<readonly [number, number]>> = []
+  points.forEach((p, i) => { if (!known(p.value)) return; const at = [x(i), y(p.value)] as const; if (i > 0 && known(points[i - 1].value)) runs[runs.length - 1].push(at); else runs.push([at]) })
+  const lines = runs.map((run) => (run.length > 1 ? run : [run[0], run[0]]).map(([cx, cy]) => `${cx},${cy}`).join(' '))
+  const area = runs.map((run, i) => (run.length > 1 ? `M ${run[0][0]},${H - PAD} L ${lines[i].replace(/ /g, ' L ')} L ${run[run.length - 1][0]},${H - PAD} Z` : '')).filter(Boolean).join(' ')
   const band = points.every((p) => known(p.lower) && known(p.upper))
     ? `M ${points.map((p, i) => `${x(i)},${y(p.upper as number)}`).join(' L ')} L ${[...points].reverse().map((p, i) => `${x(points.length - 1 - i)},${y(p.lower as number)}`).join(' L ')} Z` : null
   return <>
@@ -36,14 +39,14 @@ const Series = memo(function Series({ points, geo: { x, y }, H, focusIndex }: { 
     {band && <path className="chart-band" d={band} />}
     {area && !band && <path d={area} fill={`url(#${gradient})`} />}
     {focusIndex >= 0 && <line className="chart-focus" x1={x(focusIndex)} x2={x(focusIndex)} y1={0} y2={H} />}
-    <polyline className="chart-series" points={line} />
+    {lines.map((line, i) => <polyline key={i} className="chart-series" points={line} strokeLinecap="round" />)}
     {points.map((p, i) => (p.highlight && known(p.value) ? <circle key={i} className={`chart-marker${i === focusIndex ? ' is-focus' : ''}`} cx={x(i)} cy={y(p.value)} r={i === focusIndex ? 7 : 5} /> : null))}
   </>
 })
 
-/** `highlightText` names what a highlighted point means. `onSelect` receives the label of a highlighted point that was clicked or chosen with Enter. */
-export function LineChart({ points, ariaLabel, format = twoDigits, bandLabel, focusLabel, height = 220, compact = false, highlightText = 'flagged', onSelect }:
-  { points: ChartPoint[]; ariaLabel: string; format?: Format; bandLabel?: string; focusLabel?: string; height?: number; compact?: boolean; highlightText?: string; onSelect?: (label: string) => void }) {
+/** `highlightText` names what a highlighted point means, `rangeText` what the shaded band means. `onSelect` receives the label of a highlighted point that was clicked or chosen with Enter. */
+export function LineChart({ points, ariaLabel, format = twoDigits, bandLabel, focusLabel, height = 220, compact = false, highlightText = 'flagged', rangeText = usualRange, onSelect }:
+  { points: ChartPoint[]; ariaLabel: string; format?: Format; bandLabel?: string; focusLabel?: string; height?: number; compact?: boolean; highlightText?: string; rangeText?: (lower: string, upper: string) => string; onSelect?: (label: string) => void }) {
   const shared = useOptionalDayCursor()
   const [own, setOwn] = useState<{ hover: string | null; pinned: string | null }>({ hover: null, pinned: null })
   const [onMarker, setOnMarker] = useState(false)
@@ -61,7 +64,7 @@ export function LineChart({ points, ariaLabel, format = twoDigits, bandLabel, fo
   const cursor = active === null ? -1 : points.findIndex((p) => p.label === active)
   const shownIndex = cursor >= 0 ? cursor : active === null ? (focusIndex >= 0 ? focusIndex : last) : -1
   const shown = shownIndex >= 0 ? points[shownIndex] : null
-  const range = shown && banded ? ` · usual range ${format(shown.lower as number)} – ${format(shown.upper as number)}` : ''
+  const range = shown && banded ? ` · ${rangeText(format(shown.lower as number), format(shown.upper as number))}` : ''
   const reading = !shown ? null : `${known(shown.value) ? format(shown.value) : 'no value'}${range}${shown.highlight ? ` · ${highlightText}` : ''}`
 
   /** The marker under the pointer, or else the day at its horizontal position. */

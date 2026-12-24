@@ -38,6 +38,7 @@ export function GlobalSearch({ onSelect, placeholder = 'Search Bitcoin, USD/INR‚
   const [active, setActive] = useState(0)
   const [more, setMore] = useState<{ query: string; status: 'loading' | 'error' } | null>(null)
   const [earlyEnter, setEarlyEnter] = useState<string | null>(null)      // the text for which Enter was pressed before its results arrived
+  const [attempt, setAttempt] = useState(0)      // raised to repeat a failed search
   const listId = useId()
   const box = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -55,7 +56,7 @@ export function GlobalSearch({ onSelect, placeholder = 'Search Bitcoin, USD/INR‚
         .catch((reason: unknown) => { if (controller.signal.aborted) return; setResults(null); setEarlyEnter(null); setError(reason instanceof Error ? reason.message : 'Search is unavailable.') })
     }, DEBOUNCE_MS)
     return () => { clearTimeout(timer); controller.abort() }
-  }, [q])
+  }, [q, attempt])
 
   // Results belong to the query they were fetched for. Once the text changes they stay in place, dimmed, but can no longer be chosen.
   const pending = q !== '' && error === null && results?.query !== q
@@ -100,6 +101,7 @@ export function GlobalSearch({ onSelect, placeholder = 'Search Bitcoin, USD/INR‚
     if (event.key !== 'Enter') setEarlyEnter(null)
     if (event.key === 'ArrowDown') { event.preventDefault(); moveTo(open ? active + 1 : active) }
     else if (event.key === 'ArrowUp') { event.preventDefault(); moveTo(active - 1) }
+    else if (event.key === 'Enter' && error !== null) { event.preventDefault(); setOpen(true); setAttempt((n) => n + 1) }
     else if (event.key === 'Enter' && pending) { event.preventDefault(); setOpen(true); setEarlyEnter(q) }
     else if (event.key === 'Enter' && open && items[active]) { event.preventDefault(); choose(items[active]) }
   }
@@ -123,13 +125,14 @@ export function GlobalSearch({ onSelect, placeholder = 'Search Bitcoin, USD/INR‚
       <p className={shown.length || error !== null ? 'sr-only' : 'search-state'} role="status">{pending ? 'Searching‚Ä¶' : error !== null || !results ? '' : results.masterEmpty ? 'The instrument master is empty. Run the listing sync on the server.'
         : items.length === 0 ? `No instruments match ‚Äú${q}‚Äù.` : `${items.length}${results.next ? ' or more' : ''} ${items.length === 1 && !results.next ? 'result' : 'results'}`}</p>
       {error !== null && <p className="search-state error" role="alert">{error}</p>}
+      {error !== null && <button type="button" className="search-more" onClick={() => { setAttempt((n) => n + 1); input.current?.focus() }}>Try again</button>}
       {results && !pending && !results.masterEmpty && items.length === 0 && <div className="search-suggestions"><span>Try a symbol:</span>
         {SUGGESTIONS.map((term) => <button type="button" className="chip-button" key={term} aria-label={`Try ${term}`} onClick={() => { setQuery(term); input.current?.focus() }}>{term}</button>)}</div>}
       <div id={listId} role="listbox" aria-label="Instruments" aria-hidden={stale || undefined} className={stale ? 'is-stale' : undefined}>
         {shown.map((item, index) => {
           const availability = item.availability ? AVAILABILITY[item.availability] : undefined
           return <button type="button" role="option" tabIndex={-1} disabled={stale} id={`${listId}-${index}`} aria-selected={!stale && index === active} key={item.instrument_id}
-            className={`search-option ${!stale && index === active ? 'active' : ''}`} onMouseEnter={() => setActive(index)} onClick={() => choose(item)}>
+            className={`search-option ${!stale && index === active ? 'active' : ''}`} onMouseMove={(event) => { if (event.movementX || event.movementY) setActive(index) }} onClick={() => choose(item)}>
             <span className="search-name"><span><Matched text={item.name} query={results!.query} /></span>{item.recommended && <Badge tone="info">Recommended</Badge>}</span>
             <span className="search-meta"><Matched text={describeInstrument(item)} query={results!.query} /></span>
             <span className="search-tags"><span className={`class-badge class-${item.asset_class}`}>{ASSET_CLASS_LABEL[item.asset_class] ?? item.asset_class}</span>

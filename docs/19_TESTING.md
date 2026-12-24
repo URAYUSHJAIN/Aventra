@@ -41,9 +41,9 @@ All automated suites run offline:
 
 ## Results on 2026-12-25
 
-- ML: 281 tests, OK (1 skipped: PostgreSQL variant).
+- ML: 284 tests, OK (1 skipped: PostgreSQL variant).
 - Backend: 70 tests, OK.
-- Frontend: 269 tests, OK; typecheck clean. Production build made in the Docker image.
+- Frontend: 273 tests, OK; typecheck clean. Production build made in the Docker image.
 - Browser: 22 addresses at 1366 and 360 px against the Docker stack, no overflow or page error. Shares answer 503 without a provider key, as designed.
 
 ## Results on 2026-12-23

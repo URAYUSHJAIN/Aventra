@@ -94,6 +94,17 @@ class ParsingTests(CompanyTestCase):
 
     def test_period_dates_sent_as_local_midnight(self):
         self.assertEqual([gleif._day(d) for d in ("2024-03-31T18:30:00Z", "2024-04-01T00:00:00Z", "2024-04-01T05:00:00Z", None)], ["2024-04-01"] * 3 + [None])
+        self.assertEqual(gleif._day("2025-12-31T23:59:59Z"), "2025-12-31")
+
+    def test_isin_check_digit(self):
+        self.assertEqual([gleif.is_valid_isin(t) for t in ("US0378331005", "INE002A01018", "US0378331006", "BERKSHIRE123", "")], [True, True, False, False, False])
+
+    def test_long_keys_fit_the_column(self):
+        key = "search:" + "ss" * 100
+        cache.write(key, {"a": 1})
+        self.assertEqual(cache.read(key)[0], {"a": 1})
+        self.assertLessEqual(len(cache._column(key)), 200)
+        self.assertNotEqual(cache._column(key), cache._column(key + "s"))
 
     def test_name_in_another_script_keeps_the_legal_name(self):
         with patch("requests.request", side_effect=fake_gleif):
@@ -151,8 +162,8 @@ class CacheTests(CompanyTestCase):
 
 
 class MatchingTests(CompanyTestCase):
-    def company(self, name, country="IN", lei="L"):
-        return {"lei": lei, "legal_name": name, "country": country}
+    def company(self, name, country="IN", lei="L", status="ACTIVE"):
+        return {"lei": lei, "legal_name": name, "country": country, "status": status}
 
     def test_name_key(self):
         self.assertEqual(matching.name_key("Reliance Industries Ltd."), matching.name_key("RELIANCE INDUSTRIES LIMITED"))
@@ -171,6 +182,13 @@ class MatchingTests(CompanyTestCase):
     def test_same_name_with_different_securities_is_not_linked(self):
         store.upsert_instruments([share("XNAS:GOOG", "Alphabet Inc.", "US"), share("XNAS:GOOGL", "Alphabet Inc.", "US")])
         self.assertEqual(matching.link([self.company("Alphabet Inc.", "US")]), {})
+
+    def test_dissolved_companies_and_namesakes_are_not_linked_by_name(self):
+        store.upsert_instruments([share("XNSE:ONE", "One Limited")])
+        self.assertEqual(matching.link([self.company("ONE LIMITED", status="INACTIVE")]), {})
+        self.assertEqual(matching.link([self.company("ONE LIMITED", lei="A"), self.company("One Ltd", lei="B")]), {})
+        twice = self.company("ONE LIMITED", lei="A")      # the same company as direct and as ultimate parent
+        self.assertEqual(matching.link([twice, dict(twice)])["A"]["instrument_id"], "XNSE:ONE")
 
     def test_isin_comes_before_the_name(self):
         store.upsert_instruments([share("XNSE:NEW", "New Brand Ltd", isin="INE000000001"), share("XNSE:OLD", "Old Brand Ltd", isin="INE000000002")])

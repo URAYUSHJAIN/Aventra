@@ -53,7 +53,7 @@ def search(query: str) -> dict:
     code = query.upper().replace(" ", "")
     if gleif.is_valid_lei(code):
         kind, answer = "lei", cache.cached(f"lei:{code}", lambda: gleif.by_lei(code))
-    elif gleif.ISIN_PATTERN.fullmatch(code):
+    elif gleif.is_valid_isin(code):
         kind, answer = "isin", cache.cached(f"isin:{code}", lambda: gleif.by_isin(code))
     else:
         kind, answer = "name", cache.cached(f"search:{query.casefold()}", lambda: gleif.search(query))
@@ -94,7 +94,7 @@ def by_instrument(instrument_id: str) -> dict:
     if instrument["asset_class"] != "equity":
         raise CompanyNotFound(f"{instrument['name']} is not a company share, so it has no company family.")
     isin = (instrument["isin"] or "").upper()
-    if gleif.ISIN_PATTERN.fullmatch(isin):
+    if gleif.is_valid_isin(isin):
         answer = cache.cached(f"isin:{isin}", lambda: gleif.by_isin(isin))
         if len(answer["payload"]["companies"]) == 1:
             return _found(instrument, answer, answer["payload"]["companies"][0], "isin")

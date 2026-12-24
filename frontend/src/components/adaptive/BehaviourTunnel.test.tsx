@@ -18,7 +18,7 @@ const show = (day = LATEST, block = adaptive) => <DayCursorProvider day={day}><B
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
 const reduceMotion = (matches: boolean) => vi.stubGlobal('matchMedia', () => ({ matches, addEventListener: () => {}, removeEventListener: () => {} }))
 const lead = () => document.querySelector('.adaptive-lead')?.textContent
-const open = async () => { press('Through time'); await waitFor(() => expect(document.querySelector('.tunnel-plot')).toBeTruthy()) }
+const open = async () => { press('Through time'); await waitFor(() => expect(document.querySelector('.tunnel-plot canvas')).toBeTruthy(), { timeout: 5000 }) }      // the canvas comes after the plot; the first import is slow
 
 beforeEach(() => {
   fake.broken = false
@@ -55,7 +55,7 @@ describe('behaviour map through time', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     render(show())
     press('Through time')
-    expect((await screen.findByText(/could not be shown on this device/)).getAttribute('role')).toBe('status')
+    expect((await screen.findByText(/could not be shown on this device/, {}, { timeout: 5000 })).getAttribute('role')).toBe('status')
     expect(document.querySelector('.map-plot')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Through time' })).toBeNull()
   })
@@ -81,7 +81,9 @@ describe('behaviour map through time', () => {
     render(show())
     await open()
     const plot = document.querySelector('.tunnel-plot')!
-    fireEvent.pointerDown(plot, { button: 0, clientX: 10, clientY: 10 }); fireEvent.pointerMove(plot, { clientX: 60, clientY: 10 }); fireEvent.pointerUp(plot, { clientX: 60, clientY: 10 })
+    fireEvent.pointerDown(plot, { button: 0, clientX: 10, clientY: 10 }); fireEvent.pointerMove(plot, { buttons: 1, clientX: 60, clientY: 10 }); fireEvent.pointerUp(plot, { clientX: 60, clientY: 10 })
+    expect(lead()).toContain(fmtDate(LATEST))
+    fireEvent.pointerDown(plot, { button: 0, clientX: 10, clientY: 10 }); fireEvent.pointerMove(plot, { buttons: 0, clientX: 60, clientY: 10 }); fireEvent.pointerUp(plot, { clientX: 60, clientY: 10 })      // released outside the plot
     expect(lead()).toContain(fmtDate(LATEST))
     fireEvent.pointerDown(plot, { button: 0, clientX: 10, clientY: 10 }); fireEvent.pointerUp(plot, { clientX: 10, clientY: 10 })
     expect(lead()).toContain(fmtDate('2026-12-04'))

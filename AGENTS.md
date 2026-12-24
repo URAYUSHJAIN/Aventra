@@ -70,7 +70,7 @@ Aventra/
 │   ├── pipelines/                intelligence (orchestrator), run, batch, artifacts
 │   ├── jobs/                     queue, worker (handlers, scheduler, CLI)
 │   ├── evaluation/               research_data + controlled(_report) (EXP-04), known_events (EXP-05), news_branch (EXP-06), run_time (EXP-07), adaptive_limit (EXP-08), orderbook_simulation (rule check), event_replay (day-by-day data for `/replay`); earlier: run_experiments (EXP-03), finbert_phrasebank (EXP-02)
-│   └── tests/                    281 unittest cases (1 PostgreSQL-only, skipped without AVENTRA_TEST_DATABASE_URL)
+│   └── tests/                    284 unittest cases (1 PostgreSQL-only, skipped without AVENTRA_TEST_DATABASE_URL)
 ├── backend/
 │   ├── app.py                    app factory; runs migrations; typed error handlers; /api/health
 │   ├── routes/                   instrument_routes, market_routes, intelligence_routes, news_routes, alert_routes (REST + SSE), orderbook_routes, company_routes, today_routes, replay_routes
@@ -194,7 +194,7 @@ Legend: **REAL** = working code exists · **PARTIAL** = works only in some condi
 | Patent page | REAL; every claim part is marked Implemented, Partial or Not implemented | `data/patentClaims.ts`, `PatentPage` |
 | Evaluation | PARTIAL | EXP-04 (77 instruments), EXP-05 (41 documented events), EXP-06 (news branch), EXP-07 (run time), EXP-08 (adaptive limit against the fixed limit); earlier records EXP-01 to EXP-03. Equities, entity-linking quality, news/price direction, risk calibration, analyst study: PLANNED |
 | Docker / Compose | REAL | Verified 2026-09-27: postgres + backend + worker + frontend; migrations, listing sync, scheduled analyses, nginx |
-| Tests | REAL | ML 281 (1 PostgreSQL-only skipped by default), backend 70, frontend 269. CI: `.github/workflows/ci.yml` |
+| Tests | REAL | ML 284 (1 PostgreSQL-only skipped by default), backend 70, frontend 273. CI: `.github/workflows/ci.yml` |
 | Synthetic data | TEST-ONLY | `TEST:DEMO` only with `AVENTRA_ENABLE_SYNTHETIC_TEST_DATA=1`; never a production fallback |
 | Contact form | PARTIAL | `mailto:` only if `VITE_CONTACT_EMAIL` is set |
 

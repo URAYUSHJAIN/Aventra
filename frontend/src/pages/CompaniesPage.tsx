@@ -27,6 +27,7 @@ const plainClick = (event: MouseEvent) => !(event.metaKey || event.ctrlKey || ev
 
 function SearchForm({ initial, onSearch }: { initial: string; onSearch: (q: string) => void }) {
   const [text, setText] = useState(initial)
+  useEffect(() => setText(initial), [initial])      // Back and Forward change the search
   const submit = (event: FormEvent) => { event.preventDefault(); if (text.trim().length >= MIN_QUERY) onSearch(text.trim()) }
   return <form className="company-search" role="search" onSubmit={submit}>
     <label className="search-field"><Search size={18} aria-hidden="true" /><span className="sr-only">Company name, ISIN or LEI</span><input type="search" value={text} maxLength={100} placeholder="Company name, ISIN or LEI" onChange={(event) => setText(event.target.value)} /></label>
@@ -89,13 +90,14 @@ export function CompaniesPage() {
     go(companyHref(company.lei), at >= 0 ? path.slice(0, at) : path)
   }, [go, trail])
   const onName = useCallback((text: string) => { if (lei) { setName({ lei, name: text }); document.title = `${text} · Company family | Aventra` } }, [lei])
+  useEffect(() => { document.title = 'Company Families | Aventra' }, [lei])      // the name follows when the company is loaded
   const onFound = useCallback((found: string) => go(companyHref(found), [], true), [go])
   const crumb = (href: string, text: string, path: Crumb[]) => <li key={href}><a href={href} onClick={(event) => { if (plainClick(event)) { event.preventDefault(); go(href, path) } }}>{text}</a><ChevronRight size={14} aria-hidden="true" /></li>
 
   return <main id="main" className="page page-companies"><div className="wrap">
     {!lei && <header className="page-intro"><p className="eyebrow">COMPANIES</p><h1 className="display-title">Who belongs to <em>whom.</em></h1>
       <p className="section-intro">Search a company to see its parent and its subsidiaries, each one open to explore. The data comes from the public register of legal entities (GLEIF).</p></header>}
-    <SearchForm key={q} initial={q} onSearch={(text) => go(`/companies?${new URLSearchParams({ q: text })}`)} />
+    <SearchForm initial={q} onSearch={(text) => go(`/companies?${new URLSearchParams({ q: text })}`)} />
     {lei ? <>
       <nav className="company-crumbs" aria-label="Path"><ol>{crumb('/companies', 'Companies', [])}{trail.map((c, i) => crumb(companyHref(c.lei), c.name, trail.slice(0, i)))}<li aria-current="page">{name?.lei === lei ? name.name : lei}</li></ol></nav>
       <Family key={lei} lei={lei} focus={moved} onOpen={open} onName={onName} />

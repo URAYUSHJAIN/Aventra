@@ -6,6 +6,8 @@ import { ScoreBar } from '../components/adaptive/ScoreBar'
 import { Badge, severityTone, type Tone } from '../components/common/Badge'
 import { Button } from '../components/common/Button'
 import { ErrorState, LoadingState } from '../components/intelligence/StateViews'
+import { useApiResource } from '../hooks/useApiResource'
+import { getAlerts } from '../services/alertsApi'
 import { useAlertStream, type AlertConnection } from '../hooks/useAlertStream'
 import type { MarketAlert } from '../types/api'
 import { fmtDate } from '../utils/format'
@@ -69,11 +71,17 @@ function AlertRow({ alert, fresh, open, others, onToggle, onRead }: { alert: Mar
 
 export function AlertsPage() {
   const list = useRef<HTMLDivElement>(null)
-  const { alerts, waiting, status, error, connection, fresh, retry, release, settle } = useAlertStream({ limit: LIMIT, hold: () => (list.current?.getBoundingClientRect().top ?? 0) < 0 })
+  const { alerts: loaded, waiting, status, error, connection, fresh, retry, release, settle } = useAlertStream({ limit: LIMIT, hold: () => (list.current?.getBoundingClientRect().top ?? 0) < 0 })
   const [filters, setFilters] = useState(readFilters)
   const [toggled, setToggled] = useState<Record<string, boolean>>({})
   const [lead, setLead] = useState<{ key: string; id: string } | null>(null)      // the row that starts open; a later arrival does not take its place
   const [target, setTarget] = useState<string | null>(null)
+
+  // The list holds the newest alerts of all instruments. When it is full, the chosen instrument may have older ones, so they are read as well.
+  const wanted = loaded.length >= LIMIT ? filters.instrument : null
+  const { state: extra, reload } = useApiResource((signal) => (wanted ? getAlerts({ instrument: wanted, limit: LIMIT, signal }) : Promise.resolve(null)), [wanted])
+  const known = new Set(loaded.map((a) => a.alert_id)), older = wanted && extra.status === 'success' ? (extra.data?.alerts ?? []).filter((a) => a.instrument_id === wanted && !known.has(a.alert_id)) : []
+  const alerts = older.length ? [...loaded, ...older].sort((a, b) => b.trading_date.localeCompare(a.trading_date)) : loaded
 
   const change = (next: Partial<Filters>) => {
     const all = { ...filters, ...next }, url = new URL(window.location.href)
@@ -125,11 +133,13 @@ export function AlertsPage() {
           <button type="button" className="chip-button" aria-pressed={!filters.severity} onClick={() => change({ severity: null })}>All {inInstrument.length}</button>
           {SEVERITIES.map((s) => <button type="button" key={s} className="chip-button" aria-pressed={filters.severity === s} onClick={() => change({ severity: filters.severity === s ? null : s })}>{capital(s.toLowerCase())} {inInstrument.filter((a) => a.severity === s).length}</button>)}
         </div>
-        <p className="note" role="status">{shown.length === alerts.length ? `${alerts.length} alert${alerts.length === 1 ? '' : 's'}.` : `${shown.length} of ${alerts.length} alerts.`}{alerts.length >= LIMIT && ` Only the ${LIMIT} alerts stored last are loaded.`}</p>
+        <p className="note" role="status">{shown.length === alerts.length ? `${alerts.length} alert${alerts.length === 1 ? '' : 's'}.` : `${shown.length} of ${alerts.length} alerts.`}{loaded.length >= LIMIT && !wanted && ` Only ${LIMIT} alerts are loaded. Choose an instrument to see all of its alerts.`}</p>
       </div>
       <div className="alert-list" ref={list}>
         {waiting.length > 0 && <div className="alerts-waiting"><button type="button" onClick={showWaiting}><ArrowUp size={14} aria-hidden="true" /> {waiting.length} new alert{waiting.length > 1 ? 's' : ''}</button></div>}
-        {shown.length === 0 && <div className="alerts-empty"><p>No stored alert matches these filters.</p><Button variant="secondary" onClick={() => change({ instrument: null, severity: null })}>Show all alerts</Button></div>}
+        {wanted && extra.status === 'loading' && <LoadingState message="Loading the alerts of this instrument…" hint={null} />}
+        {wanted && extra.status === 'error' && <ErrorState message={extra.error} onRetry={reload} />}
+        {shown.length === 0 && (!wanted || extra.status === 'success') && <div className="alerts-empty"><p>No stored alert matches these filters.</p><Button variant="secondary" onClick={() => change({ instrument: null, severity: null })}>Show all alerts</Button></div>}
         {months.map((month) => <section key={month.name} aria-label={month.name}><h2 className="alert-month">{month.name}</h2>
           <ul>{month.items.map((a) => <AlertRow key={a.alert_id} alert={a} fresh={fresh.has(a.alert_id)} open={isOpen(a.alert_id)} others={sameDayListings(a, alerts)} onRead={settle}
             onToggle={() => setToggled((previous) => ({ ...previous, [a.alert_id]: !isOpen(a.alert_id) }))} />)}</ul></section>)}

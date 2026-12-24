@@ -17,7 +17,7 @@ export function TodayRowItem({ row, action }: { row: TodayRow; action?: ReactNod
       <p>{ASSET_CLASS_LABEL[row.asset_class] ?? row.asset_class}{venue && ` · ${venue}`}{row.asset_class === 'crypto' && ` · ${row.symbol}`}</p>
     </div>
     {row.ratio !== null && row.score !== null && row.adaptive_limit !== null
-      ? <><p className="today-ratio"><b>{fmtScore(row.ratio)}×</b><small>its limit</small></p>
+      ? <><p className="today-ratio"><b>{fmtScore(row.ratio < 1 ? Math.min(row.ratio, 0.99) : row.ratio)}×</b><small>its limit</small></p>
         <div className="today-score"><ScoreBar score={row.score} limits={[{ kind: 'fixed', value: row.fixed_limit }, { kind: 'adaptive', value: row.adaptive_limit }]} compact />
           <p aria-hidden="true">score <b>{fmtScore(row.score)}</b> · own {fmtScore(row.adaptive_limit)} · fixed {fmtScore(row.fixed_limit)}</p></div></>
       : <p className="today-reason">{row.no_limit_reason}{row.score !== null && ` Score ${fmtScore(row.score)}, fixed limit ${fmtScore(row.fixed_limit)}.`}</p>}

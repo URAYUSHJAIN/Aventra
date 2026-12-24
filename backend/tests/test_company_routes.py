@@ -40,7 +40,7 @@ class CompanyRouteTests(CompanyTestCase):
         self.assertEqual((body["searched_by"], body["items"][0]["instrument_id"], body["items"][0]["matched_by"]), ("isin", "XNAS:AAPL", "isin"))
 
     def test_search_validates_the_query(self):
-        for query in ("", "?q=", "?q=a", "?q=" + "a" * 101):
+        for query in ("", "?q=", "?q=a", "?q=" + "a" * 101, "?q=abc%00"):
             self.assertEqual(self.get(f"search{query}")[0], 400)
         self.assertEqual(self.calls, 0)
 

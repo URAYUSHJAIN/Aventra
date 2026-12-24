@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play } from 'lucide-react'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
 import type { ReplayDay, ReplayDetail, ReplayReady, ReplayRule } from '../../types/api'
 import { fmtDate, fmtScore } from '../../utils/format'
 import { DayCursorProvider, useDayCursor } from '../adaptive/DayCursor'
@@ -32,14 +31,13 @@ export function outcomeText(event: Ready) {
 
 function Player({ event, fixedLimit }: { event: Ready; fixedLimit: number }) {
   const { replay, day, setReplay, setHover } = useDayCursor()
-  const reduced = useReducedMotion()
   const [playing, setPlaying] = useState(false)
   const { days } = event, last = days.length - 1
   const index = Math.max(0, days.findIndex((d) => d.date === (replay ?? day)))
-  const now = days[index], running = playing && !reduced && index < last
+  const now = days[index], running = playing && index < last
   const go = (to: number) => { setHover(null); setReplay(days[Math.min(last, Math.max(0, to))].date) }
   useEffect(() => {
-    if (!running) return
+    if (!running) { setPlaying(false); return }      // the end was reached: choosing an earlier day must not start it again
     const timer = setTimeout(() => setReplay(days[index + 1].date), STEP_MS)
     return () => clearTimeout(timer)
   }, [running, index, days, setReplay])
@@ -63,11 +61,11 @@ function Player({ event, fixedLimit }: { event: Ready; fixedLimit: number }) {
       <div>
         <button type="button" className="chip-button" onClick={() => step(index - 1)} disabled={index === 0}><ChevronLeft size={16} aria-hidden="true" /> Previous</button>
         <button type="button" className="chip-button" onClick={() => step(index + 1)} disabled={index === last}>Next <ChevronRight size={16} aria-hidden="true" /></button>
-        {!reduced && <button type="button" className="chip-button" onClick={() => { if (!running && index === last) go(0); setPlaying(!running) }}>{running ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />} {running ? 'Pause' : 'Play'}</button>}
+        <button type="button" className="chip-button" onClick={() => { if (!running && index === last) go(0); setPlaying(!running) }}>{running ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />} {running ? 'Pause' : 'Play'}</button>
         <button type="button" className="chip-button" onClick={() => step(eventIndex)} disabled={index === eventIndex}>Event day</button>
       </div>
     </div>
-    <LineChart points={points} focusLabel={event.observation} height={200} bandLabel="up to the adaptive limit" highlightText="signal" ariaLabel={`Score of ${countOf(days.length)} around the event. The vertical line marks the event day.`} />
+    <LineChart points={points} focusLabel={event.observation} height={200} bandLabel="up to the adaptive limit" rangeText={(_, upper) => `adaptive limit ${upper}`} highlightText="signal" ariaLabel={`Score of ${countOf(days.length)} around the event. The vertical line marks the event day.`} />
   </>
 }
 

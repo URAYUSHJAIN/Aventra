@@ -1,6 +1,7 @@
 """Database cache of GLEIF answers. A stale copy is served, and marked, only when GLEIF cannot be reached."""
 from __future__ import annotations
 
+import hashlib
 import logging
 from datetime import timedelta
 from typing import Callable
@@ -14,16 +15,21 @@ from ml.providers.base import ProviderError
 logger = logging.getLogger(__name__)
 
 
+def _column(key: str) -> str:
+    """Fits the 200 characters of the column; PostgreSQL refuses longer values."""
+    return key if len(key) <= 200 else f"{key[:120]}#{hashlib.sha256(key.encode()).hexdigest()}"
+
+
 def read(key: str) -> tuple[dict, object] | None:
     with db.get_engine().connect() as conn:
-        row = conn.execute(select(db.company_cache.c.payload, db.company_cache.c.fetched_at).where(db.company_cache.c.cache_key == key)).first()
+        row = conn.execute(select(db.company_cache.c.payload, db.company_cache.c.fetched_at).where(db.company_cache.c.cache_key == _column(key))).first()
     return (row.payload, store.utc(row.fetched_at)) if row else None
 
 
 def write(key: str, payload: dict):
     stamp = store.now_utc()
     with store.begin() as conn:
-        store._upsert(conn, db.company_cache, [{"cache_key": key, "payload": payload, "fetched_at": stamp}], ["cache_key"])
+        store._upsert(conn, db.company_cache, [{"cache_key": _column(key), "payload": payload, "fetched_at": stamp}], ["cache_key"])
         conn.execute(delete(db.company_cache).where(db.company_cache.c.fetched_at < stamp - timedelta(days=config.COMPANY_CACHE_KEEP_DAYS)))
     return stamp
 

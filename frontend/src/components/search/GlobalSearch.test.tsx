@@ -185,6 +185,17 @@ describe('GlobalSearch', () => {
     await waitFor(() => expect(fetchMock.mock.calls.some(([url]) => String(url).includes('q=USDINR'))).toBe(true))
   })
 
+  it('searches again after an error', async () => {
+    let down = true
+    mockFetch(() => down ? fail(503, 'Search is down') : ok({ items: [apple], next_cursor: null, query: 'app', master_size: 2, master_status: 'ok' }))
+    render(<GlobalSearch onSelect={() => {}} />)
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'app' } })
+    const again = await screen.findByRole('button', { name: 'Try again' })
+    down = false
+    fireEvent.click(again)
+    expect(await screen.findByRole('option', { name: /Apple Inc/ })).toBeTruthy()
+  })
+
   it('reports search errors', async () => {
     mockFetch(() => fail(400, 'Query too long.'))
     render(<GlobalSearch />)

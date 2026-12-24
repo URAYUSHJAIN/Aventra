@@ -17,10 +17,10 @@ export const CLAIMS: Claim[] = [
   { id: 'Claim 1', title: 'The system: data in, fingerprint, deviation, alert', elements: [
     { element: 'Market data, news and sentiment ingestion', status: 'partial', note: 'Daily market data for the supported asset classes. News only where a permitted source exists. A live stream for Binance crypto, on demand.', href: live('news'), linkLabel: 'News panel' },
     { element: 'Low-latency sockets and continuous streams', status: 'partial', note: 'A real WebSocket stream, but in captures of 10 to 60 seconds, not a permanent feed.', href: live('orderbook'), linkLabel: 'Order book panel' },
-    { element: 'Features extracted into unified vectors', status: 'implemented', note: 'Returns, volume, volatility, range and more, one vector per day.', href: page('/behavioural-fingerprint'), linkLabel: 'Behavioural fingerprint' },
+    { element: 'Features extracted into unified vectors', status: 'partial', note: 'One vector per day from market data: returns and volatility, with volume and range where the data has them. News and order-book features are kept separate.', href: page('/behavioural-fingerprint'), linkLabel: 'Behavioural fingerprint' },
     { element: 'Fingerprint that adapts over rolling windows', status: 'implemented', note: 'Each asset is compared with its own recent past.', href: page('/behavioural-fingerprint'), linkLabel: 'Behavioural fingerprint' },
     { element: 'Statistical and neural deviation metrics', status: 'implemented', note: 'Computed once per day, not in real time.', href: live('map'), linkLabel: 'Behaviour map panel' },
-    { element: 'Alerts with ranked reasons', status: 'implemented', note: 'Each alert lists what drove the score, in percent. Alerts raised only by distance explain the distance, not the score.', href: '/alerts', linkLabel: 'Alerts' },
+    { element: 'Alerts with ranked reasons', status: 'implemented', note: 'Each alert lists what drove the score, in percent. Alerts raised only by distance explain the distance. Build-up alerts name the build-up; their percentages explain only that day’s score.', href: '/alerts', linkLabel: 'Alerts' },
   ] },
   { id: 'Claim 2', title: 'Order-book features', elements: [
     { element: 'Level 2 data: spread, depth imbalance, quote volatility', status: 'implemented', note: 'For Binance crypto pairs.', href: live('orderbook'), linkLabel: 'Order book panel' },
@@ -37,7 +37,7 @@ export const CLAIMS: Claim[] = [
     { element: 'Continuous updating', status: 'partial', note: 'Refitted when a new trading day arrives. The newest 250 days are kept out of training.' },
   ] },
   { id: 'Claim 5', title: 'Tolerance that adapts to the market', elements: [
-    { element: 'Tolerance adjusted to the volatility regime', status: 'implemented', note: 'Tested in EXP-08. Better than a fixed limit on forex and mutual funds, with more false alarms; worse on crypto.', day: 'adaptive_only', href: live('limit'), linkLabel: 'Adaptive limit panel' },
+    { element: 'Tolerance adjusted to the volatility regime', status: 'implemented', note: 'Tested in EXP-08. The adaptive limit finds more inserted anomalies than the fixed limit on forex and mutual funds, with more false alarms, and fewer on crypto. The volatility scaling itself lowered recall on turbulent days.', day: 'adaptive_only', href: live('limit'), linkLabel: 'Adaptive limit panel' },
     { element: 'Macroeconomic volatility index', status: 'not_implemented', note: 'Shown as context only; it does not change the tolerance.', href: live('limit'), linkLabel: 'Adaptive limit panel' },
     { element: 'Intraday volume profiles', status: 'not_implemented', note: 'The analysis uses daily data.' },
   ] },

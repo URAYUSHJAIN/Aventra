@@ -61,7 +61,7 @@ function buildSteps({ data, adaptive, own, big }: Facts): Step[] {
         <ScoreBar score={own.score!} limits={pair(fixed, limit)} />
         <p className="demo-caveat">This is one day, and an extra flag is not proof that the flag is correct. {tested(data.asset.asset_class)}</p></> },
     { short: 'Reasons', title: drivers.length === 2 ? `Why: ${drivers.map((d) => `${d.label.toLowerCase()} ${d.percent.toFixed(0)}%`).join(' and ')} of the ${own.attribution.explains === 'mahalanobis_sq' ? 'distance' : 'score'}.` : 'Why this day was flagged.', link: { href: href('drivers', own.trading_date), text: 'Open the drivers of this day' },
-      body: <><p>Every alert says what drove it. The shares explain how the score was built, not why the market moved.</p><AttributionDetail attribution={own.attribution} /></> },
+      body: <><p>This alert says what drove it. The shares explain how the score was built, not why the market moved.</p><AttributionDetail attribution={own.attribution} /></> },
     { short: 'It moves', title: current.limit === null ? 'The limit moves with the market.' : `The limit moves with the market: on the latest day it is ${fmtScore(current.limit)}.`, link: { href: href('limit'), text: 'Open the limit chart' },
       body: <><p>{limitReason(adaptive)} {verdict}</p>
         <div className="demo-compare"><div><h4>{day}</h4><ScoreBar score={own.score!} limits={pair(fixed, limit)} /></div>
