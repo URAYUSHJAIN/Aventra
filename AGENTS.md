@@ -3,7 +3,7 @@
 Repository-wide rules for any coding agent (Claude Code, Codex, Cursor, Copilot, etc.) working on Aventra.
 Claude Code additionally follows [CLAUDE.md](CLAUDE.md), which adds a mandatory workflow on top of these rules.
 
-Last verified against the repository: **2026-12-24** (§4 structure, §7 status and test counts, §32 C9–C27).
+Last verified against the repository: **2027-01-01** (§7 NSE rows and test counts, §32 C28; the rest 2026-12-24).
 If you find this file out of date with the repository, the repository wins — then fix this file (see §28).
 
 ---
@@ -60,8 +60,8 @@ Aventra/
 ├── ml/
 │   ├── config.py                 thresholds/weights/windows (uncalibrated defaults), env reads
 │   ├── instruments/              ids (canonical IDs), profiles (capabilities per class), master (search, seed, manual NSE import), sync (listing CLI)
-│   ├── providers/                base, http (rate limit/retry/circuit/budget/log), registry (router), upstox, alpha_vantage, crypto (Binance, Coinbase, CoinGecko), reference_rates, funds_and_reference, synthetic_test
-│   ├── data/                     db (tables), store (upserts/reads), migrate (Alembic), market_data, validation, calendars, sessions, cache
+│   ├── providers/                base, http (rate limit/retry/circuit/budget/log), registry (router), upstox, nse_mcp (local only), alpha_vantage, crypto (Binance, Coinbase, CoinGecko), reference_rates, funds_and_reference, synthetic_test
+│   ├── data/                     db (tables), store (upserts/reads), migrate (Alembic), market_data, validation, calendars, sessions, cache, corporate_actions, transient (memory-only results)
 │   ├── features/                 engineering (past-only), sets (feature sets + versions)
 │   ├── fingerprint/, anomaly/, news/ (Alpha Vantage and GDELT news, FinBERT, entity, events, ingest), correlation/ (incl. agreement), temporal/ (incl. escalation), risk/, evidence/
 │   ├── adaptive/                 additional signals: regime, own alert limit, Mahalanobis/cosine/VAE, attribution, trajectory map, sentiment dynamics, alerts
@@ -70,7 +70,7 @@ Aventra/
 │   ├── pipelines/                intelligence (orchestrator), run, batch, artifacts
 │   ├── jobs/                     queue, worker (handlers, scheduler, CLI)
 │   ├── evaluation/               research_data + controlled(_report) (EXP-04), known_events (EXP-05), news_branch (EXP-06), run_time (EXP-07), adaptive_limit (EXP-08), orderbook_simulation (rule check), event_replay (day-by-day data for `/replay`); earlier: run_experiments (EXP-03), finbert_phrasebank (EXP-02)
-│   └── tests/                    284 unittest cases (1 PostgreSQL-only, skipped without AVENTRA_TEST_DATABASE_URL)
+│   └── tests/                    305 unittest cases (1 PostgreSQL-only, skipped without AVENTRA_TEST_DATABASE_URL)
 ├── backend/
 │   ├── app.py                    app factory; runs migrations; typed error handlers; /api/health
 │   ├── routes/                   instrument_routes, market_routes, intelligence_routes, news_routes, alert_routes (REST + SSE), orderbook_routes, company_routes, today_routes, replay_routes
@@ -170,7 +170,8 @@ Legend: **REAL** = working code exists · **PARTIAL** = works only in some condi
 | Provider registry / router / rate limits / circuit breaker / budget | REAL | `ml/providers/`; `GET /api/providers` |
 | Market data: crypto, forex, Indian mutual funds | REAL (keyless) | Binance, Coinbase, CoinGecko, Frankfurter/ECB, AMFI + mfapi |
 | Market data: US/BSE equities & ETFs, NSE equities/ETFs/REITs/InvITs/bonds/indices, rates | KEY-GATED | Alpha Vantage, Upstox, FRED; without keys → `PROVIDER_UNAVAILABLE` with attempts |
-| Yahoo Finance, Google News RSS, automated NSE downloads | REMOVED | terms / robots.txt (docs/06, C22, C23); manual NSE import only |
+| NSE equities, ETFs and indices via NSE's official MCP service, with corporate actions | REAL (keyless), local use only, off by default; nothing stored, no model fitted | `ml/providers/nse_mcp.py`, `ml/data/corporate_actions.py`, `ml/data/transient.py`, docs/06, C28 |
+| Yahoo Finance, Google News RSS, automated downloads from NSE's website | REMOVED | terms / robots.txt (docs/06, C22, C23); manual NSE import only |
 | Validation, calendars, UTC alignment | REAL | `ml/data/validation.py` (capability-aware), `calendars.py` (XBOM = NSE proxy) |
 | Feature sets + versions | REAL | `ml/features/sets.py` (`ohlcv`, `ohlcv_continuous`, `close_volume`, `close`, `yield`) |
 | Behavioural fingerprint | REAL | `ml/fingerprint/baseline.py` |
@@ -194,7 +195,7 @@ Legend: **REAL** = working code exists · **PARTIAL** = works only in some condi
 | Patent page | REAL; every claim part is marked Implemented, Partial or Not implemented | `data/patentClaims.ts`, `PatentPage` |
 | Evaluation | PARTIAL | EXP-04 (77 instruments), EXP-05 (41 documented events), EXP-06 (news branch), EXP-07 (run time), EXP-08 (adaptive limit against the fixed limit); earlier records EXP-01 to EXP-03. Equities, entity-linking quality, news/price direction, risk calibration, analyst study: PLANNED |
 | Docker / Compose | REAL | Verified 2026-09-27: postgres + backend + worker + frontend; migrations, listing sync, scheduled analyses, nginx |
-| Tests | REAL | ML 284 (1 PostgreSQL-only skipped by default), backend 70, frontend 273. CI: `.github/workflows/ci.yml` |
+| Tests | REAL | ML 305 (1 PostgreSQL-only skipped by default), backend 72, frontend 277. CI: `.github/workflows/ci.yml` |
 | Synthetic data | TEST-ONLY | `TEST:DEMO` only with `AVENTRA_ENABLE_SYNTHETIC_TEST_DATA=1`; never a production fallback |
 | Contact form | PARTIAL | `mailto:` only if `VITE_CONTACT_EMAIL` is set |
 
@@ -381,6 +382,7 @@ All backend variables are listed, with comments, in the root `.env.example` (the
 | `AVENTRA_JOB_MODE`, `AVENTRA_INLINE_JOB_THREADS`, `AVENTRA_WORKER_POLL_SECONDS` | backend | `inline` (default, local) / `external` (Docker worker) / `sync` (tests) |
 | `AVENTRA_DEFAULT_WATCHLIST` | backend | Canonical IDs for the home page and scheduled analysis (empty by default) |
 | `AVENTRA_ENABLE_SYNTHETIC_TEST_DATA` | backend | Tests only; enables `TEST:DEMO` |
+| `AVENTRA_NSE_MCP` | backend | `1` = NSE's MCP service on a local computer (default off; ignored with `AVENTRA_JOB_MODE=external`) |
 | `FINBERT_MODEL_PATH`, `CORS_ORIGINS`, `AVENTRA_ARTIFACT_DIR`, `AVENTRA_DATA_DIR`, `AVENTRA_ANOMALY_THRESHOLD`, `AVENTRA_SEMANTIC_MODEL`, `HOST`, `PORT`, `FLASK_DEBUG` | backend | Paths, CORS, pipeline settings, dev server |
 | `POSTGRES_PASSWORD` (required), `POSTGRES_USER`, `POSTGRES_DB`, `FRONTEND_PORT`, `BACKEND_PORT`, `FINBERT_HOST_PATH` | Docker Compose | Stack configuration |
 | `VITE_API_BASE_URL`, `VITE_CONTACT_EMAIL` | frontend | Public build-time values (never secrets) |
@@ -533,6 +535,7 @@ Full list: docs/25_LIMITATIONS.md. The ones agents trip over most:
 - Without keys, only crypto, forex and Indian mutual funds return data. Equities, ETFs, indices, rates and the news used for correlation and risk are KEY-GATED. That is correct behaviour, not a bug.
 - Indian equities have no news source for correlation or risk; GDELT gives additional sentiment context for some companies. Alpha Vantage news timestamps are assumed to be UTC.
 - NSE uses the XBOM calendar as a proxy (no XNSE calendar).
+- NSE MCP results live in memory: they vanish on restart and do not appear in alerts or "Unusual today". Never write them to the database, and never fit a model on them (C28).
 - The product's ensemble, correlation and risk weights and the 0.65 threshold are uncalibrated defaults; only the escalation settings were chosen on validation data. The calibrated weights in EXP-04 are an experiment, so do not describe the product as calibrated. With the default weights the ensemble misses most single-day volume and range spikes on crypto, and no ensemble is significantly best on every class.
 - Classification is rule-based (listing fields, name rules). OpenFIGI refinement has not run over the whole master.
 - FinBERT: 64-token sentence inputs, unweighted sentence mean, English only, about 2 GB RAM together with MiniLM. The PhraseBank result overlaps with its training data.
@@ -576,4 +579,5 @@ Record new conflicts here. On 2026-09-27 the user authorised autonomous decision
 | C22 | **Provider terms (Phase 0, 2026-09-27):** Yahoo's Terms of Service §2.4(i) prohibit automated data collection without permission, and the NSE Terms of Use prohibit automated collection from the NSE website. | **Resolved by the user (master implementation instruction):** Yahoo removed from production (no fallback); legacy Yahoo rows excluded from reads. NSE: no automated download; manual import only (`ml.instruments.sync --import-nse`). |
 | C23 | Google News RSS (v0.1 news source) vs robots.txt: `news.google.com/robots.txt` disallows `/rss/search` | **Resolved 2026-09-27:** removed. News comes only from Alpha Vantage `NEWS_SENTIMENT` (key; US tickers, crypto, forex). Indian equities have no permitted news source and report `unavailable`. Legacy RSS rows are excluded from production reads. |
 | C24 | NSE calendar | **Resolved:** exchange_calendars has no XNSE; XBOM is the proxy for session logic, historical sessions come from observed bars (docs/06 §3). |
+| C28 | NSE's official MCP service vs C22 (no automated NSE collection) | **Resolved 2027-01-01 (the user left the choice to the agent):** the MCP service is allowed, the website ban stays. Its terms forbid redistribution, commercial use and model training, so: off by default, local only, memory only, no fitted model, no scheduled scan, no real NSE prices in tests. A public deployment needs NSE's written permission (docs/06). |
 | C21 | ML Pipeline §77 lists 26 doc files | **Open:** 8 docs with real content exist. The others are added when their subject has content, with no placeholder documents (Final Plan §23). |

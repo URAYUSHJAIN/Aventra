@@ -37,6 +37,8 @@ METRICS = {
 METRIC_LIMITS = {"mahalanobis": (0.0, float("inf")), "cosine": (0.0, 1.0), "vae": (0.0, float("inf"))}     # floor, cap
 TONES = {"calm_usual": "positive", "turbulent_usual": "warning", "calm_unusual": "elevated", "turbulent_unusual": "negative", "not_scored": "neutral",
          "flagged_fixed_only": "elevated", "escalation_alert": "elevated"}
+TERMS_REASON = "the terms of the data source do not allow fitting a model on its data."
+NOT_PERMITTED = f"Not used: {TERMS_REASON}"
 NO_VARIATION = "Every signal was constant or almost constant in the baseline period, so there is no normal variation to compare the latest day with."
 
 
@@ -102,7 +104,7 @@ def day_state(score: float, rank: float, unusual: bool, fixed: bool = False, esc
 
 
 def build_verdict(name: str, state: str, regime: str, rank: float, observations: int, score: float, limit: float, beyond: int, consensus: bool, in_progress: bool,
-                  metrics_missing: bool = False, since: str | None = None) -> dict:
+                  metrics_missing: bool = False, since: str | None = None, learning: bool = True) -> dict:
     """metrics_missing: too few deviation metrics for a consensus; since: start of the build-up behind an escalation alert."""
     period = {"calm": ", in an otherwise calm period", "normal": ", in a normal period"}.get(regime, "")
     headline = {"calm_usual": f"{name}'s score is within its normal range." if metrics_missing else f"Nothing unusual: {name} is behaving normally.",
@@ -125,10 +127,10 @@ def build_verdict(name: str, state: str, regime: str, rank: float, observations:
         if consensus:
             detail.append(f"{beyond} of 3 deviation metrics are beyond their limits.")
     if metrics_missing:
-        detail.append("Deviation metrics could not be evaluated today.")
+        detail.append("Deviation metrics could not be evaluated today." if learning else "The metrics that need a fitted model are not used for this data source.")
     if in_progress:
         detail.append("The day is still in progress.")
-    return {"state": state, "headline": headline, "detail": " ".join(detail), "tone": "neutral" if metrics_missing and TONES[state] == "positive" else TONES[state]}
+    return {"state": state, "headline": headline, "detail": " ".join(detail), "tone": "neutral" if metrics_missing and learning and TONES[state] == "positive" else TONES[state]}
 
 
 # --- attribution of the existing assessments --------------------------------------------------------------------------------
@@ -145,17 +147,18 @@ def attach_attributions(assessed: list[tuple[int, dict]], feats, fp, dims, weigh
 
 # --- the layer --------------------------------------------------------------------------------------------------------------
 def build_adaptive(instrument: dict, feats: pd.DataFrame, fp: pd.DataFrame, dims: list[str], stat: pd.DataFrame, ens: pd.DataFrame, detector, feature_set: dict, start: int,
-                   escalation: dict, build_ups: list, news: dict, assess, assessments: dict[int, dict] | None = None, source: str = "unknown", now: datetime | None = None) -> dict:
-    """The `adaptive` block. assess(i): existing assessment of one row; assessments: those already computed (events and current day)."""
+                   escalation: dict, build_ups: list, news: dict, assess, assessments: dict[int, dict] | None = None, source: str = "unknown", now: datetime | None = None, learning: bool = True) -> dict:
+    """The `adaptive` block. assess(i): existing assessment of one row; assessments: those already computed (events and current day).
+    learning=False leaves out everything that fits a model (config.UNTRAINED_PROVIDERS)."""
     try:
         return _build(instrument, feats.reset_index(drop=True), fp.reset_index(drop=True), dims, stat.reset_index(drop=True), ens.reset_index(drop=True), detector, feature_set, start,
-                      escalation, build_ups, news, assess, dict(assessments or {}), source, now or datetime.now(timezone.utc))
+                      escalation, build_ups, news, assess, dict(assessments or {}), source, now or datetime.now(timezone.utc), learning)
     except Exception:
         logger.exception("Adaptive layer failed for %s", instrument.get("instrument_id"))
         return _header("failed", "internal_error")
 
 
-def _build(instrument, feats, fp, dims, stat, ens, detector, feature_set, start, escalation, build_ups, news, assess, assessments, source, now) -> dict:
+def _build(instrument, feats, fp, dims, stat, ens, detector, feature_set, start, escalation, build_ups, news, assess, assessments, source, now, learning) -> dict:
     n, last, dates = len(feats), len(feats) - 1, feats["trading_date"]
     days = [d.strftime("%Y-%m-%d") for d in dates]
     settings = LimitSettings()
@@ -176,8 +179,9 @@ def _build(instrument, feats, fp, dims, stat, ens, detector, feature_set, start,
     used, complete = meta["dimensions"], meta["complete"]
     u = vectors.to_numpy(dtype=float)
     first = max(0, start - settings.window)
-    distance, cosine = deviation_paths(u, complete, first)
-    vae_errors, vae_status, vae_reason, vae_model = _vae_errors(instrument, vectors, complete, dates, start, source)
+    distance, cosine = deviation_paths(u, complete, first, learning=learning)
+    vae_errors, vae_status, vae_reason, vae_model = (_vae_errors(instrument, vectors, complete, dates, start, source) if learning
+                                                     else (np.full(n, np.nan), "disabled", NOT_PERMITTED, None))
     values = {"mahalanobis": distance, "cosine": cosine, "vae": vae_errors}
     percentile = {k: trailing_rank(v, first=start) for k, v in values.items()}
     metric_limits = {k: adaptive_limits(v, regime["position"], LimitSettings(floor=METRIC_LIMITS[k][0], cap=METRIC_LIMITS[k][1]), first=start)["limit"].to_numpy() for k, v in values.items()}
@@ -191,9 +195,9 @@ def _build(instrument, feats, fp, dims, stat, ens, detector, feature_set, start,
     triggers = {i: [name for name in flags if flags[name][i]] for i in range(start, n)}
     escalating = {i for i in range(start, n) if flags["escalation"][i] or (build_ups[i] or {}).get("stage") == "alert"}      # the first day of an alert and every day it lasts
     states = {i: day_state(scores[i], rank[i], bool(flags["adaptive_limit"][i] or flags["deviation_consensus"][i]), bool(flags["fixed_threshold"][i]), i in escalating) for i in range(start, n)}
-    deviations = _deviations(u, complete, used, meta["excluded_dimensions"], last, values, percentile, metric_limits, beyond, int(beyond_count[last]), vae_status, vae_reason, vae_model)
+    deviations = _deviations(u, complete, used, meta["excluded_dimensions"], last, values, percentile, metric_limits, beyond, int(beyond_count[last]), vae_status, vae_reason, vae_model, learning)
 
-    points, trajectory = _trajectory(u, complete, used, start)
+    points, trajectory = _trajectory(u, complete, used, start) if learning else (None, {"status": "not_available", "reason": TERMS_REASON, "axes": [], "region": None, "plane_share": None})
     in_progress = instrument.get("calendar_code") == "24/7" and days[last] == now.strftime("%Y-%m-%d")
     window = np.arange(start, n)
     judged = window[~np.isnan(limit[window]) & ~np.isnan(scores[window])]
@@ -204,7 +208,7 @@ def _build(instrument, feats, fp, dims, stat, ens, detector, feature_set, start,
         **_header("ok"),
         "verdict": build_verdict(al.display_name(instrument), states[last], regime["regime"].iloc[last], rank[last], observations, scores[last], limit[last], int(beyond_count[last]),
                                  bool(flags["deviation_consensus"][last]), in_progress,
-                                 metrics_missing=sum(m["status"] == "ok" for m in deviations["metrics"]) < config.CONSENSUS_MIN, since=(build_ups[last] or {}).get("started") or days[last]),
+                                 metrics_missing=sum(m["status"] == "ok" for m in deviations["metrics"]) < config.CONSENSUS_MIN, since=(build_ups[last] or {}).get("started") or days[last], learning=learning),
         "current": {"date": days[last], "in_progress": in_progress, "score": _num(scores[last]), "score_status": "not_scored" if np.isnan(scores[last]) else "scored",
                     "fixed_limit": config.ANOMALY_THRESHOLD, "limit": _num(limit[last]), "base_quantile": _num(limits["base_quantile"].iloc[last]),
                     "ewma_return_z": _num(_return_z(vectors)[last], 2), "triggers": triggers[last]},
@@ -250,10 +254,12 @@ def _point(points: dict | None, i: int) -> dict:
     return {"x": None, "y": None, "outside": False} if k is None else {"x": round(float(points["x"][k]), 3), "y": round(float(points["y"][k]), 3), "outside": bool(points["outside"][k])}
 
 
-def _deviations(u, complete, used, excluded, last, values, percentile, limits, beyond, count, vae_status, vae_reason, vae_model) -> dict:
+def _deviations(u, complete, used, excluded, last, values, percentile, limits, beyond, count, vae_status, vae_reason, vae_model, learning=True) -> dict:
     metrics = []
     for name, (label, note) in METRICS.items():
         status, reason = ("ok", None) if name != "vae" else (vae_status, vae_reason)
+        if name == "mahalanobis" and not learning:
+            status, reason = "disabled", NOT_PERMITTED
         if status == "ok" and not used:
             status, reason = "not_scored", NO_VARIATION
         if status == "ok" and np.isnan(values[name][last]):

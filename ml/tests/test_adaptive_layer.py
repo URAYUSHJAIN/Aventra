@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import threading
 import time
 import unittest
 from datetime import datetime, timezone
@@ -330,8 +331,12 @@ class LayerTests(unittest.TestCase):
             with patch("ml.providers.reference_rates.fetch_ciss", side_effect=OSError("down")), self.assertLogs("ml.adaptive.regime", "WARNING"):
                 a = build(self.ctx, us)
             self.assertEqual((a["status"], a["regime"]["macro"]["status"], a["regime"]["macro"]["value"]), ("ok", "unavailable", None))
-            with patch("ml.providers.reference_rates.fetch_ciss", side_effect=lambda area: time.sleep(1)), patch.object(config, "MACRO_WAIT_SECONDS", 0.0):
-                self.assertIn("in time", build(self.ctx, us)["regime"]["macro"]["reason"])
+            answered = threading.Event()      # the service stays silent until the analysis is done, however slow the computer is
+            try:
+                with patch("ml.providers.reference_rates.fetch_ciss", side_effect=lambda area: answered.wait(60)), patch.object(config, "MACRO_WAIT_SECONDS", 0.0):
+                    self.assertIn("in time", build(self.ctx, us)["regime"]["macro"]["reason"])
+            finally:
+                answered.set()
         self.assertEqual(build(self.ctx, us)["regime"]["macro"]["status"], "disabled")
 
     def test_ciss_csv_is_parsed_in_date_order(self):

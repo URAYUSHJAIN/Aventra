@@ -45,6 +45,9 @@ def build_evidence(assessment: dict, market_source: dict | str, change_points: l
         items.append({"timestamp": session_close, "type": FEATURE_TYPES.get(feature["feature"], "market"), "signal": feature["feature"],
                       "description": feature["explanation"], "value": feature["robust_z"], "source": f"market:{source['provider']}",
                       "provenance": {**market_provenance, "derived": "robust z-score vs the instrument's own behavioural baseline"}})
+    for action in assessment.get("corporate_actions", []):
+        items.append({"timestamp": session_open, "type": "corporate_action", "signal": action["type"], "description": action["description"], "value": action["factor"],
+                      "source": f"market:{source['provider']}", "provenance": {**market_provenance, "treatment": action["treatment"]}})
     scores = anomaly["scores"]
     detector_text = ", ".join(f"{name.replace('_', ' ')} {value:.2f}" for name, value in scores.items() if value is not None)
     items.append({"timestamp": session_close, "type": "anomaly", "signal": "anomaly_ensemble",

@@ -33,6 +33,9 @@ class DataUnavailable(RuntimeError):
 def _build() -> dict[str, Provider]:
     providers: list[Provider] = [UpstoxProvider(), AlphaVantageProvider(), BinanceProvider(), CoinbaseProvider(), CoinGeckoProvider(), FrankfurterProvider(), EcbProvider(),
                                  FredProvider(), MfapiProvider(), AmfiProvider(), OpenFigiProvider(), SecListingProvider()]
+    if config.nse_mcp_enabled():      # local use only, see its terms
+        from ml.providers.nse_mcp import NseMcpProvider
+        providers.append(NseMcpProvider())
     if config.synthetic_test_data_enabled():
         from ml.providers.synthetic_test import SyntheticTestProvider
         providers.append(SyntheticTestProvider())

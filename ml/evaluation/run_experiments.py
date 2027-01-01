@@ -53,11 +53,16 @@ def main(argv: list[str] | None = None) -> int:
             skipped[raw] = {"reason": getattr(error, "code", type(error).__name__), "detail": str(error)[:200]}
             continue
         iid = instrument["instrument_id"]
+        if source["provider"] in config.UNTRAINED_PROVIDERS:
+            skipped[iid] = {"reason": "NOT_PERMITTED", "detail": "the terms of the data source do not allow fitting models on its data"}
+            continue
         if len(bars) < MIN_BARS:
             skipped[iid] = {"reason": "INSUFFICIENT_HISTORY", "detail": f"{len(bars)} observations < {MIN_BARS}"}
             continue
         profile = capability_profile(instrument)
         benchmark, bench_info = load_benchmark(instrument)
+        if (bench_info or {}).get("provider") in config.UNTRAINED_PROVIDERS:
+            benchmark, bench_info = None, {**bench_info, "status": "not_permitted"}
         digest = hashlib.sha1(bars[["close"]].to_numpy(dtype=float).tobytes()).hexdigest()[:16]
         provenance[iid] = {"asset_class": instrument["asset_class"], "feature_set": select_set(profile), "provider": source["provider"],
                            "provider_symbol": source["provider_symbol"], "fetched_at": source.get("fetched_at"), "rows_after_validation": report["rows_out"],

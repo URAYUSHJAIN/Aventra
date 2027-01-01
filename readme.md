@@ -44,6 +44,7 @@ The app has a Patent page (`/patent`) that lists each claimed element and says w
 | Instrument search (~68,600 instruments, canonical IDs like `XNAS:AAPL`, `CRYPTO:BTC-USDT`) | ✅ Implemented |
 | Crypto, forex, Indian mutual funds (Binance, Coinbase, CoinGecko, Frankfurter/ECB, AMFI, mfapi) | ✅ Works without API keys |
 | US/BSE/NSE equities, ETFs, REITs, InvITs, bonds, indices, rates (Alpha Vantage, Upstox, FRED) | 🔑 Implemented, needs provider key |
+| NSE stocks, ETFs and indices from NSE's official MCP service, corrected for bonuses and splits | ✅ Works without a key, **local use only**, off by default (docs/06) |
 | News + FinBERT sentiment (Alpha Vantage NEWS_SENTIMENT) | 🔑 Implemented, needs key; feeds correlation and risk |
 | News mood from GDELT, including Indian companies | ✅ Works without a key; shown separately, never changes the risk score |
 | Behavioural fingerprint, anomaly ensemble, temporal escalation, correlation with news/price direction check, risk, evidence chain | ✅ Implemented (ensemble, correlation and risk weights uncalibrated) |

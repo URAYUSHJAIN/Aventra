@@ -22,7 +22,10 @@ export interface SearchResult { items: InstrumentSummary[]; next_cursor: string 
 export interface DataSource {
   provider: string; provider_symbol?: string | null; is_demo: boolean; stale?: boolean; fetched_at?: string | null; notes?: string[]
   currency?: string | null; value_kind?: ValueKind; adjusted?: boolean; attribution?: string; attempts?: ProviderAttempt[]
+  corporate_actions?: { status: string; items: CorporateAction[] }      // only from providers that publish them
 }
+/** A bonus, split, dividend or demerger. `adjusted`: earlier prices were corrected; `estimated`: no official factor exists, so the day is not scored. */
+export interface CorporateAction { date: string; type: string; purpose: string; treatment: 'adjusted' | 'not_adjusted' | 'estimated' | 'none'; factor: number | null; description: string }
 
 export interface Snapshot {
   instrument: Pick<InstrumentSummary, 'instrument_id' | 'symbol' | 'name' | 'asset_class' | 'exchange' | 'country' | 'currency' | 'timezone' | 'capabilities'>
@@ -69,7 +72,7 @@ export interface Explanation { what: string; when: string; how_unusual: string; 
 
 export interface Assessment {
   event_id: string; trading_date: string; anomaly: AnomalyResult; correlation: Correlation; risk: RiskAssessment
-  fingerprint_score: number | null; evidence: EvidenceItem[]; explanation: Explanation; escalation?: EscalationView | null; attribution?: Attribution
+  fingerprint_score: number | null; evidence: EvidenceItem[]; explanation: Explanation; escalation?: EscalationView | null; attribution?: Attribution; corporate_actions?: CorporateAction[]
 }
 
 export interface EscalationView { level: number | null; stage: 'quiet' | 'building' | 'alert' | 'insufficient_history'; driver: string | null; driver_label: string | null; signal_group: string | null; started: string | null; observations: number | null; explanation: string; started_at?: string }
@@ -103,7 +106,7 @@ export interface Intelligence {
   current_assessment: Assessment
   events: Assessment[]
   lead_lag: { status: string; days_with_news: number; required?: number; lags: Array<{ lag_days: number; correlation: number; n: number }> }
-  models: Record<string, unknown>
+  models: Record<string, unknown> & { isolation_forest?: { status?: string; reason?: string } | null }
   parameters: Record<string, unknown>
   disclaimer: string
 }

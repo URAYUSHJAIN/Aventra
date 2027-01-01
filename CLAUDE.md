@@ -123,6 +123,7 @@ Tests passing isn't the whole job. Verify the real integration path for whatever
 | News ingestion, entity linking, event categories | `ml/news/ingest.py`, `providers.py`, `entity.py`, `events.py`; `GET /api/news` |
 | Instrument search, IDs, listings | `ml/instruments/{ids,master,sync,profiles}.py`, `/api/instruments/*`, `frontend/src/components/search/GlobalSearch.tsx` |
 | Providers, rate limits, fallback | `ml/providers/` (`registry.py` router, `http.py`), `GET /api/providers` |
+| NSE data, bonuses, splits, demergers | `ml/providers/nse_mcp.py` (local only, AGENTS.md C28), `ml/data/corporate_actions.py`, `ml/data/transient.py` |
 | Market snapshots, history, watchlist | `ml/data/market_data.py` → `backend/services/market_service.py` → `/api/market/*`, `/api/watchlists/default` → `frontend/src/services/intelligenceApi.ts` |
 | Background jobs | `ml/jobs/{queue,worker}.py`, `POST /api/intelligence/<id>/runs`, `GET /api/jobs/<id>` |
 | Validation, calendars/timezones, database | `ml/data/validation.py`, `calendars.py`, `db.py`, `store.py`, `migrate.py`, `backend/migrations/` |

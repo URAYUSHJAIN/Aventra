@@ -43,14 +43,16 @@ def past_rows(u: np.ndarray, complete: np.ndarray, t: int, window: int = config.
 
 
 def deviation_paths(u: np.ndarray, complete: np.ndarray, first: int = 0, window: int = config.ADAPTIVE_WINDOW,
-                    min_history: int = config.ADAPTIVE_MIN_HISTORY) -> tuple[np.ndarray, np.ndarray]:
-    """(Mahalanobis distance, cosine dissimilarity) per row from `first` on; NaN for incomplete rows or too little history."""
+                    min_history: int = config.ADAPTIVE_MIN_HISTORY, learning: bool = True) -> tuple[np.ndarray, np.ndarray]:
+    """(Mahalanobis distance, cosine dissimilarity) per row from `first` on; NaN for incomplete rows or too little history.
+    learning=False leaves the distance out, because its covariance is a fitted model."""
     distance, cosine = np.full(len(u), np.nan), np.full(len(u), np.nan)
     for t in np.flatnonzero(complete):
         if t < first:
             continue
         history = past_rows(u, complete, t, window)
         if len(history) >= min_history:
-            distance[t] = MahalanobisBaseline.fit(history).distance(u[t])
+            if learning:
+                distance[t] = MahalanobisBaseline.fit(history).distance(u[t])
             cosine[t] = cosine_dissimilarity(u[t], np.clip(history, -config.BASELINE_CLIP, config.BASELINE_CLIP))
     return distance, cosine

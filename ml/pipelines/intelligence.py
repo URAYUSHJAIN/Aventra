@@ -176,6 +176,7 @@ def assess_bar(i: int, instrument: dict, feats, fp, stat, ens, dims, news_items,
     if build_up and build_up["started"]:
         build_up = {**build_up, "started_at": iso(session_bounds(pd.Timestamp(build_up["started"]), calendar)[0])}
     assessment["escalation"] = build_up
+    assessment["corporate_actions"] = [a for a in (market_source.get("corporate_actions") or {}).get("items", []) if a["date"] == date_str]
     assessment["evidence"] = build_evidence(assessment, market_source, change_points)
     assessment["explanation"] = build_explanation(assessment, instrument["name"])
     anomaly["explanation"] = assessment["explanation"]["signals"]
@@ -213,10 +214,17 @@ def run_intelligence(instrument_id: str, persist: bool = True, force_refresh: bo
     start = _scoring_window(n)
     stat = statistical_scores(feats, feature_set["statistical"])
     window_start_date = str(feats["trading_date"].iloc[start].date())
-    detector, detector_meta = fit_or_load_detector(ids.safe_key(iid), feats.iloc[:start], feature_set["detector"], window_start_date, market_source["provider"])
+    # The benchmark is part of the features, so its terms count as well.
+    learning = not {market_source["provider"], (bench_info or {}).get("provider")} & config.UNTRAINED_PROVIDERS
+    if learning:
+        detector, detector_meta = fit_or_load_detector(ids.safe_key(iid), feats.iloc[:start], feature_set["detector"], window_start_date, market_source["provider"])
+    else:
+        detector, detector_meta = None, {"model": "isolation_forest", "status": "not_permitted", "reason": "The terms of the data source do not allow fitting a model on its data."}
     if_scores = detector.score(feats) if detector is not None else np.full(n, np.nan)
     if_scores[:start] = np.nan   # in-sample scores are never reported
     components = pd.DataFrame({"statistical": stat["statistical_score"], "fingerprint": fp["fingerprint_score"], "isolation_forest": if_scores})
+    unclear = {a["date"] for a in (market_source.get("corporate_actions") or {}).get("items", []) if a["treatment"] == "estimated"}
+    components.loc[feats["trading_date"].dt.strftime("%Y-%m-%d").isin(unclear).to_numpy()] = np.nan      # not comparable: reported as not scored
     ens = combine(components)
     ens["_if"] = if_scores
     change = detect_change_points(feats.iloc[start:], CHANGE_POINT_COLUMNS[set_name])
@@ -239,7 +247,7 @@ def run_intelligence(instrument_id: str, persist: bool = True, force_refresh: bo
     assessed = [*zip(reversed(flagged), events), (n - 1, current)]
     attach_attributions(assessed, feats, fp, dims, fp_meta["weights"], stat, ens, detector, start)
     adaptive = build_adaptive(instrument, feats, fp, dims, stat, ens, detector, feature_set, start, escalation, build_ups, news, lambda i: assess_bar(i, *args),
-                              dict(assessed), market_source["provider"])
+                              dict(assessed), market_source["provider"], learning=learning)
     t = tick("adaptive_layer", t)
 
     trading_dates = list(feats["trading_date"])

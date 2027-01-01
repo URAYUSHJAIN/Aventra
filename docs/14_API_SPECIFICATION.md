@@ -65,7 +65,9 @@ InstrumentSummary = `{instrument_id, symbol, name, asset_class, exchange, countr
 | `GET /api/market/<id>/history?limit=250` | Validated daily observations `bars[] {timestamp, open, high, low, close, volume}` (null where the provider has no such field), `validation`, `data_source` |
 | `GET /api/watchlists/default` | `{name, items[] {instrument_id, symbol, name, asset_class, exchange, currency} or {instrument_id, status: not_in_master}, configured_by: "AVENTRA_DEFAULT_WATCHLIST"}` — empty unless configured |
 
-`data_source` = `{provider, provider_symbol, fetched_at, stale, currency, value_kind, adjusted, notes[], attribution?}`.
+`data_source` = `{provider, provider_symbol, fetched_at, stale, currency, value_kind, adjusted, notes[], attribution?, corporate_actions?}`.
+`corporate_actions` = `{status, items[] {date, type, purpose, treatment, factor, description}}`, only for providers that publish them. `treatment`: `adjusted`, `not_adjusted`, `estimated` (demerger: that day is not scored) or `none`. An assessment repeats the actions of its own day in `corporate_actions[]`.
+`models.isolation_forest.status` is `not_permitted` when the source's terms forbid fitting a model; `scores.isolation_forest` is then null.
 
 ## Intelligence (asynchronous)
 

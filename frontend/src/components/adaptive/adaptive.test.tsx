@@ -247,7 +247,7 @@ describe('adaptive limit, attribution and map', () => {
   it('keeps the other metrics when one failed', () => {
     const [first, second, vae] = adaptive.deviations.metrics
     renderBoth({ ...adaptive, deviations: { ...adaptive.deviations, vae_model: null, metrics: [first, second, { ...vae, status: 'disabled', value: null, percentile: null, limit: null }] } })
-    expect(screen.getByText('Switched off on this server.')).toBeTruthy()
+    expect(screen.getByText('Not used for this result.')).toBeTruthy()
     expect(screen.getAllByText('within its limit')).toHaveLength(2)
   })
 

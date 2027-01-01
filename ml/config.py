@@ -212,6 +212,19 @@ def orderbook_coinbase_enabled() -> bool:
     return os.getenv("AVENTRA_ORDERBOOK_COINBASE", "0").strip() == "1"
 # === end order-book monitor ============================================================================================
 
+# === Sources with restricted use ========================================================================================
+# NSE's MCP service (ml/providers/nse_mcp.py): its terms allow information use only, without storage, redistribution or model training.
+UNSTORED_PROVIDERS = frozenset({"nse_mcp"})      # ml/data/store.py refuses their prices; results are kept in memory (ml/data/transient.py)
+UNTRAINED_PROVIDERS = frozenset({"nse_mcp"})     # no model is fitted: Isolation Forest, autoencoder, covariance distance, behaviour map
+UNSTORED_TTL_SECONDS = 6 * 60 * 60
+NSE_HISTORY_MONTHS = 24                          # 250 scored sessions + 120 for the fingerprint + 100 for the adaptive limit; index history starts in January 2025
+
+
+def nse_mcp_enabled() -> bool:
+    """Off by default. Never with a separate worker (Docker): results stay in one process, and a deployed stack must not serve this data."""
+    return os.getenv("AVENTRA_NSE_MCP", "0").strip() == "1" and os.getenv("AVENTRA_JOB_MODE", "inline").strip().lower() != "external"
+# === end restricted sources =============================================================================================
+
 # === Today page (backend/services/today_service.py) ====================================================================
 # Engineering defaults, not validated. They only sort and compare stored results; no score, flag or risk value depends on them.
 TODAY_PUBLISH_HOURS = {"mutual_fund": 36, "rate": 96, "commodity": 240}     # a session's value is expected this long after its close (publication delay of the sources)

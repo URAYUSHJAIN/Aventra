@@ -39,6 +39,8 @@ TRACK_WINDOW = timedelta(days=7)
 def _analyze(job: dict) -> dict:
     from ml.pipelines.intelligence import run_intelligence
     result = run_intelligence(job["instrument_id"], persist=True, force_refresh=bool((job.get("payload") or {}).get("refresh")))
+    if store.is_unstored(result):      # the job table is part of the database
+        return {"run_id": result["run_id"]}
     return {"run_id": result["run_id"], "flagged": result["anomaly"]["flagged_count"], "risk": result["current_assessment"]["risk"]["score"]}
 
 
@@ -190,6 +192,7 @@ def dispatch() -> None:
 
 def main(argv: list[str]) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    os.environ.setdefault("AVENTRA_JOB_MODE", "external")      # this process is the separate worker; sources for local use only stay off
     from ml.data import migrate
     migrate.upgrade()
     worker = Worker()

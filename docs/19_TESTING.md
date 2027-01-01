@@ -19,6 +19,7 @@ All automated suites run offline:
 - **Instrument Master:** search ranking, filters, pagination and SQL-injection input; manual NSE import (classification, rejected files).
 - **Providers:** adapters with recorded responses; router fallback and typed states; rate limiter, retries, circuit breaker and budget.
 - **Data:** capability-aware validation; calendars and sessions.
+- **NSE MCP service:** protocol, chunks, corporate actions with hand-computed prices; nothing stored and no model fitted; off by default. All prices are invented.
 - **Features and ML:** hand-computed features; **leakage** (future rows cannot change past features or fingerprints); feature-set selection (including `ohlcv_continuous`); fingerprint guarded update; detectors and ensemble.
 - **News to evidence:** news provider states and entity linking; correlation and risk decomposition; evidence provenance.
 - **Escalation and agreement:** accumulation, driver, start and alert limit from past rows only; every direction state.
@@ -38,6 +39,11 @@ All automated suites run offline:
 - **Dashboard:** loading → every panel from the API; the search prompt when no ID is given; the "Data unavailable / insufficient source data" state with provider attempts; no retry for unknown instruments; backend unavailable → retry.
 - **Other pages:** capability page; NewsAnalysis.
 - **Formatting:** currency, yield and basis-point formatting.
+
+## Results on 2027-01-01
+
+- ML: 305 tests, OK (1 skipped: PostgreSQL variant). Backend: 72 tests, OK. Frontend: 277 tests, OK with `npx vitest run --maxWorkers=6`.
+- With one worker per processor core (the default) 3-4 frontend tests reached the 5 s limit on the development machine.
 
 ## Results on 2026-12-25
 

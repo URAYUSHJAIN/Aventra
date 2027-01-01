@@ -39,7 +39,9 @@ All defaults are in `ml/config.py` and are **uncalibrated engineering defaults**
   - daily budget (Alpha Vantage: 25);
   - every call logged to `provider_calls`;
   - timeouts `(5 s connect, n s read)`.
+- **Corporate actions** (`ml/data/corporate_actions.py`, NSE MCP data only): bonuses and splits are corrected, demerger days are not scored, dividends become evidence (docs/06).
 - **Market data** (`market_data.load_series`):
+  - sources whose terms forbid storage (`config.UNSTORED_PROVIDERS`, today NSE's MCP service) are held in memory for a few hours and never written to the database; no model is fitted on them (`UNTRAINED_PROVIDERS`, docs/06);
   - uses stored observations younger than 6 h;
   - otherwise fetches incrementally from the provider;
   - on provider failure, uses stored data marked `stale`;

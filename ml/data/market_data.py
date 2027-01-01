@@ -4,6 +4,7 @@
   stored bar of the same provider) and the result is stored with full provenance.
 - If every legitimate provider fails, previously stored data (never legacy/excluded providers) is used and marked
   `stale`; if nothing is stored, DataUnavailable propagates. Nothing is ever synthesised.
+- Series of config.UNSTORED_PROVIDERS never reach the database: they are held in memory for a few hours.
 """
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 import pandas as pd
 
 from ml import config
-from ml.data import store
+from ml.data import store, transient
 from ml.data.calendars import is_session_in_progress, local_trading_date
 from ml.data.validation import validate_series
 from ml.instruments.profiles import profile_for
@@ -57,8 +58,11 @@ def load_series(instrument: dict, force_refresh: bool = False) -> tuple[pd.DataF
     now = datetime.now(timezone.utc)
     source = {"stale": False, "notes": [], "attempts": []}
     fresh = not stored.empty and (now - stored["retrieved_at"].max().to_pydatetime()) < REFRESH_AFTER
+    held = None if fresh or force_refresh else transient.get("series", iid)
     if fresh and not force_refresh:
         frame, source["cache"] = stored, "database"
+    elif held:
+        (frame, source["meta"]), source["cache"] = held, "memory"
     else:
         start = None
         if not stored.empty:
@@ -68,11 +72,16 @@ def load_series(instrument: dict, force_refresh: bool = False) -> tuple[pd.DataF
         try:
             series, attempts = registry.fetch_history(instrument, start)
             source["attempts"] = attempts
-            if not stored.empty and series.provider != stored["provider"].iloc[0]:
+            unstored = series.provider in config.UNSTORED_PROVIDERS      # such a provider always returns its whole window
+            if not stored.empty and not unstored and series.provider != stored["provider"].iloc[0]:
                 series, attempts = registry.fetch_history(instrument, (now - timedelta(days=365 * HISTORY_YEARS)).date())   # full series from the new provider
                 source["attempts"] += attempts
-            store.upsert_prices(_to_rows(series, iid))
-            frame = _stored(iid)
+            if unstored:
+                frame = _to_rows(series, iid).assign(retrieved_at=pd.Timestamp(now))
+                transient.put("series", iid, (frame, series.meta), config.UNSTORED_TTL_SECONDS)
+            else:
+                store.upsert_prices(_to_rows(series, iid))
+                frame = _stored(iid)
             source["cache"] = "refreshed"
             source["meta"] = series.meta
         except registry.DataUnavailable as error:
@@ -88,6 +97,11 @@ def load_series(instrument: dict, force_refresh: bool = False) -> tuple[pd.DataF
     source.update(provider=first["provider"], provider_symbol=first["provider_symbol"], currency=first.get("currency") or instrument.get("currency"),
                   timezone=instrument.get("timezone") or first.get("timezone"), adjusted=bool(first.get("adjusted")), value_kind=profile["value_kind"],
                   fetched_at=store.iso(frame["retrieved_at"].max()), calendar=instrument.get("calendar_code"))
+    meta = source.get("meta") or {}
+    source["notes"] += meta.get("notes", [])
+    if "corporate_actions" in meta:
+        source["corporate_actions"] = meta["corporate_actions"]
+        source["meta"] = {k: v for k, v in meta.items() if k not in {"notes", "corporate_actions"}}
     if source["provider"] == "fred":
         from ml.providers.reference_rates import FRED_ATTRIBUTION
         source["attribution"] = FRED_ATTRIBUTION

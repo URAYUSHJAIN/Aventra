@@ -12,7 +12,8 @@ from typing import Iterable
 import pandas as pd
 from sqlalchemy import and_, delete, func, insert, select, update
 
-from ml.data import db
+from ml import config
+from ml.data import db, transient
 
 # Providers whose stored rows may be served to users. Rows from other providers (e.g. the v0.1 Yahoo data kept for
 # provenance) stay in the database but are never used as production data (Phase 0 decision, AGENTS.md C22).
@@ -201,6 +202,8 @@ def upsert_prices(frame: pd.DataFrame) -> int:
     provider_symbol, currency, timezone, adjusted, quality."""
     if frame.empty:
         return 0
+    if set(frame["provider"]) & config.UNSTORED_PROVIDERS:
+        raise ValueError("Prices of this provider must not be stored (config.UNSTORED_PROVIDERS).")
     stamp = now_utc()
     rows = [{
         "instrument_id": r.instrument_id, "interval": getattr(r, "interval", "1d"), "ts": utc(r.timestamp),
@@ -296,7 +299,17 @@ def upsert_sentiment(results: dict[str, dict]) -> None:
 
 
 # ============================================================ analysis results
+def is_unstored(result: dict) -> bool:
+    """True when a result contains data of config.UNSTORED_PROVIDERS, in its own prices or in its benchmark."""
+    sources = result.get("data_source") or {}
+    return bool({(sources.get(k) or {}).get("provider") for k in ("market", "benchmark")} & config.UNSTORED_PROVIDERS)
+
+
 def save_run(result: dict) -> None:
+    """Store a result. One that contains data of config.UNSTORED_PROVIDERS is kept in memory instead and never reaches the database."""
+    if is_unstored(result):
+        transient.put("run", result["instrument_id"], result, config.UNSTORED_TTL_SECONDS)
+        return
     instrument_id, run_id = result["instrument_id"], result["run_id"]
     with begin() as conn:
         conn.execute(insert(db.analysis_runs).values(
@@ -392,6 +405,9 @@ def latest_alert_key(instrument_id: str | None = None, include_test: bool = Fals
 
 
 def latest_run(instrument_id: str) -> dict | None:
+    held = transient.get("run", instrument_id)
+    if held:
+        return held
     with db.get_engine().connect() as conn:
         row = conn.execute(select(db.analysis_runs.c.result).where(db.analysis_runs.c.instrument_id == instrument_id)
                            .order_by(db.analysis_runs.c.created_at.desc()).limit(1)).first()
@@ -401,6 +417,10 @@ def latest_run(instrument_id: str) -> dict | None:
 def get_event_by(column: str, value: str) -> dict | None:
     if column not in {"event_id", "anomaly_id"}:
         raise ValueError("Unsupported lookup column")
+    for run in transient.values("run"):
+        for event in run["events"]:
+            if value == (event["event_id"] if column == "event_id" else event["anomaly"]["anomaly_id"]):
+                return event
     with db.get_engine().connect() as conn:
         row = conn.execute(select(db.events.c.detail).where(getattr(db.events.c, column) == value).limit(1)).first()
     return row[0] if row else None

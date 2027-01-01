@@ -4,8 +4,13 @@
 
 - **Keys decide coverage.** Without keys, analysis is limited to Binance/Coinbase/CoinGecko crypto, Frankfurter/ECB forex and Indian mutual funds (NAV). The following are *listed and searchable* but return `PROVIDER_UNAVAILABLE`:
   - US and BSE equities/ETFs (Alpha Vantage key; the free tier allows 25 requests a day);
-  - NSE equities, ETFs, REITs, InvITs, bonds and indices (Upstox token, personal use per Upstox);
+  - NSE equities, ETFs, REITs, InvITs, bonds and indices (Upstox token, personal use per Upstox). Equities, ETFs and indices also work without a key through NSE's MCP service, on a local computer only (`AVENTRA_NSE_MCP=1`);
   - rates and commodities (FRED key).
+- **NSE's MCP service** (docs/06) is for local use; a public site needs NSE's written permission.
+  - No fitted model is used on it, so the score rests on two detectors instead of three. This mix has not been evaluated on equities.
+  - Prices and results disappear when the program stops. Alerts, "Unusual today" and event pages that read the database do not include them.
+  - A demerger day is not scored, and removing its overnight gap also removes any real overnight move.
+  - NSE answers "0 actions" for a symbol it does not recognise, so a missed bonus after a renamed symbol is possible.
 - **News.** Alpha Vantage `NEWS_SENTIMENT` is the only news source for correlation and risk; it needs a key and covers US tickers, crypto and forex. GDELT headlines (no key) feed only the additional sentiment signals.
   - **Indian equities, mutual funds and rates have no news source for the risk score**, so their news status is `unavailable` and their risk basis is market-only.
   - Alpha Vantage timestamps carry no timezone and are **assumed to be UTC** (recorded in each item's provenance).

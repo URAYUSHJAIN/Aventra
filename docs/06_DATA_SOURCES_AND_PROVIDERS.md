@@ -12,6 +12,7 @@ The live matrix is served at `GET /api/providers`.
 | Provider (`ml/providers/`) | Role in Aventra | Credential | Limits enforced in code |
 |---|---|---|---|
 | `upstox` | Listing (public instrument file, keyless): NSE/BSE equities, ETFs (name rule), REITs (`RR`), InvITs (`IV`), government bonds (`GS/SG/TB/GB/N*`), indices. **Daily candles need a token.** | `UPSTOX_ACCESS_TOKEN` (personal use only per Upstox) | 300/min |
+| `nse_mcp` | Daily prices of NSE equities, ETFs and indices from NSE's official MCP service, with corporate actions. **Off by default, local use only** (see "NSE MCP service" below). | none; switch on with `AVENTRA_NSE_MCP=1` | 120/min |
 | `alpha_vantage` | US/BSE equity & ETF daily history, `LISTING_STATUS`, `SYMBOL_SEARCH`, **`NEWS_SENTIMENT` (the only news source)** | `ALPHAVANTAGE_API_KEY` | 5/min, 25/day budget (`AVENTRA_ALPHAVANTAGE_DAILY_BUDGET`) |
 | `binance` | Crypto listing (`exchangeInfo`) and daily OHLCV (1,000 per request, paginated), from the official market-data-only host `data-api.binance.vision` (`AVENTRA_BINANCE_BASE_URL`). **Non-commercial use only, with attribution** ([Dataset Terms v1.1](https://data.binance.vision/Binance_Vision-Terms_of_Use.pdf), CC BY-NC-SA 4.0) | none | 600/min, honours `Retry-After` |
 | `gdelt_gal` (`ml/news/gdelt.py`) | GDELT Article List: English headlines for instruments with a usable name, Indian equities included. **Only for the additional sentiment signals; never in correlation, risk or the news list**, because its times are the times at which GDELT saw an article. Searched periods are recorded. "Source: The GDELT Project" with a [link](https://www.gdeltproject.org/) is required | none | per analysis 8 s, 15 MB; worker polling (`AVENTRA_GDELT=1`) 400 MB/day |
@@ -45,6 +46,33 @@ Classes not claimed:
 - US mutual funds (no permitted listing or prices);
 - futures and MCX;
 - Indian corporate bonds beyond the Upstox listing.
+
+### NSE MCP service (added 2027-01-01)
+
+NSE publishes some of its website data through an official MCP service (`https://mcp.nseindia.in/bhavcopy/cm/mcp`, no key). This is separate from NSE's website, which Aventra still never downloads from automatically.
+
+**What the terms say** (MCP disclaimer and NSE Terms of Use, read on 2027-01-01), **and what Aventra does.** This is the project's reading, not legal advice.
+
+| The terms | In the code |
+|---|---|
+| Information only; no redistribution or commercial use | Off by default. Never available with a separate worker (`AVENTRA_JOB_MODE=external`), so the Docker stack cannot serve it. |
+| No permission to train or fine-tune "AI systems, models, algorithms" | No Isolation Forest, autoencoder, covariance distance or behaviour map (`config.UNTRAINED_PROVIDERS`). The statistical score, fingerprint, adaptive limit and build-up check remain: they are rolling statistics. |
+| Content may not be stored or displayed without written permission | Prices and results stay in memory (`ml/data/transient.py`); `store.upsert_prices` refuses them. They are displayed only on the local computer. Whether the MCP terms allow even that display is not stated; ask NSE before showing it to others. |
+| No systematic or automated collection on the website | A stock is requested only when someone opens it. There is no scheduled scan. |
+
+**Do not deploy this publicly without NSE's written permission.** The tests use invented prices, because real ones in the repository would be redistribution.
+
+**Measured on 2027-01-01:**
+- Stock history: at most 3 months per request. Index history: at most 12 months, and only from 2025-01-01.
+- Aventra loads 24 months. The first open of a stock took 12-28 s in the full app: about 3-6 s for NSE, most of the rest for the GDELT headline search and FinBERT. With `AVENTRA_GDELT=off` it was about 4-5 s (one of six runs took 16 s). A result younger than 15 minutes opens at once.
+- Prices are not adjusted. `get_corporate_actions` gives a factor for bonuses and splits, but 1.0 for demergers.
+- The corporate-action tool needs URL-encoded symbols (`M%26M`). For `M&M` it returns zero actions, not an error.
+
+**Corporate actions** (`ml/data/corporate_actions.py`):
+- bonus or split: earlier prices and volumes are corrected with NSE's factor, if the price really stepped on that day;
+- demerger: NSE gives no factor, so the overnight gap is removed from the series and that day is not scored;
+- dividend: shown as evidence, no correction;
+- failed look-up: stated in the notes, never read as "no actions".
 
 The sections below are the unchanged Phase 0 verification record.
 

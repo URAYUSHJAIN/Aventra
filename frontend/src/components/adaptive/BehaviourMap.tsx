@@ -15,7 +15,7 @@ import { MapPlot } from './MapPlot'
 const TRAIL_DAYS = 10
 const STEP_MS = 280, REDUCED_STEP_MS = 600, SIGNAL_REST_MS = 600
 type Tunnel = ComponentType<Parameters<typeof BehaviourTunnel>[0]>
-const METRIC_TEXT: Record<DeviationMetric['status'], string> = { ok: '', insufficient_history: 'Not enough earlier days for this metric.', not_scored: 'This day has a missing input, so it was not scored.', disabled: 'Switched off on this server.', failed: 'Could not be computed for this run.' }
+const METRIC_TEXT: Record<DeviationMetric['status'], string> = { ok: '', insufficient_history: 'Not enough earlier days for this metric.', not_scored: 'This day has a missing input, so it was not scored.', disabled: 'Not used for this result.', failed: 'Could not be computed for this run.' }
 /** A metric without a value or a limit was not compared with anything, so it is neither within nor beyond. */
 const isEvaluated = (m: DeviationMetric) => m.status === 'ok' && m.value !== null && m.limit !== null
 const placeText = (day: AdaptiveDay | undefined) => (!day || day.x === null || day.y === null ? 'no map position (an input is missing)' : day.outside ? 'outside the normal region' : 'inside the normal region')
@@ -146,13 +146,13 @@ function Body({ adaptive, latestDate, date }: { adaptive: AdaptiveReady; latestD
           <ul className="chart-legend" aria-label="Map legend"><li><i className="key key-region" aria-hidden="true" />Normal region ({Math.round(trajectory.region!.share * 100)}% of earlier days)</li><li><i className="key key-trail" aria-hidden="true" />Last {TRAIL_DAYS} days</li><li><i className="key key-now" aria-hidden="true" />Selected day</li><li><i className="key key-outside" aria-hidden="true" />Outside the region</li></ul></>}
           <Replay series={series} />
           {typeof trajectory.plane_share === 'number' && trajectory.plane_share < 0.5 && <p className="state-inline">The map shows only {Math.round(trajectory.plane_share * 100)}% of the latest day’s deviation. The day may be further from normal than it looks here.</p>}
-        </> : <p className="empty-note" role="status">The behaviour map is unavailable{trajectory.reason && !/^[a-z_]+$/.test(trajectory.reason) ? `: ${trajectory.reason}` : ' for this result'}.</p>}
+        </> : <p className="empty-note" role="status">The behaviour map is unavailable{trajectory.reason && !/^[a-z_]+$/.test(trajectory.reason) ? `: ${trajectory.reason.replace(/\.$/, '')}` : ' for this result'}.</p>}
       </div>
       <Metrics adaptive={adaptive} day={day} latestDate={latestDate} />
     </div>
     {deviations.mahalanobis_contributions.length > 0 && <details className="disclosure"><summary>What moved the Mahalanobis distance on the latest day</summary>
       <ContributionBars label="Contribution to the squared Mahalanobis distance" items={deviations.mahalanobis_contributions.map((c) => ({ ...c, key: c.feature }))} noun="distance" /></details>}
-    <p className="note">A day outside the normal region is not an alert by itself; the limits decide that. The region was fitted once, on the days before this window, so it is the same for every day shown. Each axis combines several behaviours; the caption names the two that weigh most.{ready ? ` Together the two axes cover ${Math.round((trajectory.axes![0].explained + trajectory.axes![1].explained) * 100)}% of the variation on earlier days.` : ''}{vae ? ` The autoencoder was trained on ${vae.n_train.toLocaleString()} earlier days.` : ''}</p>
+    {ready && <p className="note">A day outside the normal region is not an alert by itself; the limits decide that. The region was fitted once, on the days before this window, so it is the same for every day shown. Each axis combines several behaviours; the caption names the two that weigh most.{` Together the two axes cover ${Math.round((trajectory.axes![0].explained + trajectory.axes![1].explained) * 100)}% of the variation on earlier days.`}{vae ? ` The autoencoder was trained on ${vae.n_train.toLocaleString()} earlier days.` : ''}</p>}
   </>
 }
 

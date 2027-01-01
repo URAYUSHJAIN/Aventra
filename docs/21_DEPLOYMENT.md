@@ -81,3 +81,12 @@ py -3.12 -m scripts.verify_providers                     # Phase 0 provider evid
 ## Environment variables
 
 `.env.example` lists every variable the code reads: Compose, provider credentials, database/jobs, pipeline settings and the test-only synthetic flag. Keys are server-side only; never place a secret in a `VITE_*` variable.
+
+`AVENTRA_NSE_MCP=1` is for a local run only. Leave it unset on a public server (docs/06); the Docker stack ignores it. PowerShell, from the repository root:
+
+```powershell
+py -3.12 -m ml.instruments.sync            # once: all listings, about 2 min (add `upstox` for Indian listings only)
+$env:AVENTRA_NSE_MCP = "1"
+# $env:AVENTRA_GDELT = "off"               # optional: faster first open, without headlines
+py -3.12 -m backend.app                    # then, in a second window: cd frontend; npm run dev
+```
