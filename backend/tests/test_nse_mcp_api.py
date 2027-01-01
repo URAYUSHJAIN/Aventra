@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 
 from backend.app import create_app
 from ml.data import db
+from ml.jobs import queue
 from ml.tests.test_nse_mcp import FakeNse, NseTestCase
 
 IID = "XNSE:INVENTED"
@@ -32,8 +33,11 @@ class NseApiTests(NseTestCase):
             for event in data["events"]:
                 self.assertEqual(client.get(f"/api/evidence/{event['event_id']}").status_code, 200)
             self.assertEqual(client.get(f"/api/market/{IID}").get_json()["data"]["data_source"]["provider"], "nse_mcp")
+            job_id = first.get_json()["data"]["job"]["id"]      # the result is served a moment before the job itself is marked as done
+            while (job := queue.get(job_id))["status"] != "done" and time.monotonic() < deadline:
+                pause.wait(0.1)
+            self.assertEqual((job["status"], set(job["result"])), ("done", {"run_id"}))      # no score in the job summary either
         with db.get_engine().connect() as conn:
-            self.assertEqual(set(conn.execute(select(db.jobs.c.result)).scalar_one()), {"run_id"})      # no score in the job summary either
             for table in (db.prices, db.analysis_runs, db.events, db.alerts):
                 self.assertEqual(conn.execute(select(func.count()).select_from(table)).scalar(), 0, table.name)
 
